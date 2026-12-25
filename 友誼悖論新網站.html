@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>友誼悖論實驗室：你的朋友，真的比你多嗎？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f2f4f1;
+  --surface:#ffffff;
+  --ink:#182423;
+  --mute:#4d5f5c;
+  --line:#c4cfca;
+  --line-soft:#dde4e0;
+  --line-strong:#182423;
+  --jade:#146b5a;
+  --jade-soft:#e2f0ec;
+  --seal:#b3261e;
+  --seal-soft:#fbe9e8;
+  --amb:#a66308;
+  --amb-soft:#faf0df;
+  --sky:#1e6091;
+  --sky-soft:#e6f2fa;
+  --node:#5d7872;
+  --dim-node:#ced8d4;
+  --on:#ffffff;
+  --row-hl:#e6ece9;
+  --fd:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --fb:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --fm:"IBM Plex Mono","Noto Sans TC",ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1819;
+  --surface:#142123;
+  --ink:#e1ebe7;
+  --mute:#93aba5;
+  --line:#2c4144;
+  --line-soft:#1e2f32;
+  --line-strong:#e1ebe7;
+  --jade:#4dc2a6;
+  --jade-soft:#16332f;
+  --seal:#ef6255;
+  --seal-soft:#351b1b;
+  --amb:#e6a93c;
+  --amb-soft:#332712;
+  --sky:#67b4f0;
+  --sky-soft:#152a3a;
+  --node:#658c84;
+  --dim-node:#26393b;
+  --on:#0f1819;
+  --row-hl:#19282b;
+  color-scheme:dark;
+}
+html{scroll-padding-top:68px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--fb);
+  font-size:16px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none!important}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--seal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+kbd{
+  font-family:var(--fm);
+  font-size:11px;
+  font-weight:500;
+  padding:1px 5px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  color:var(--mute);
+  background:var(--surface);
+}
+
+/* 基礎按鈕 */
+.btn,button{
+  font-family:var(--fb);
+  font-size:14.5px;
+  font-weight:700;
+  line-height:1.25;
+  padding:9px 16px;
+  border:1px solid var(--seal);
+  border-radius:6px;
+  background:var(--seal);
+  color:var(--on);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  letter-spacing:.02em;
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.btn:hover,button:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(24,36,35,.13);
+}
+.btn:active,button:active:not(:disabled){transform:translateY(0) scale(.985)}
+.btn.jade,button.jade{background:var(--jade);border-color:var(--jade);color:var(--on)}
+.btn.alt,button.alt{background:var(--surface);color:var(--ink);border-color:var(--line-strong);font-weight:500}
+.btn.alt:hover,button.alt:hover:not(:disabled){background:var(--row-hl);color:var(--ink);border-color:var(--jade)}
+.btn.soft,button.soft{background:var(--jade-soft);color:var(--jade);border-color:color-mix(in srgb,var(--jade) 35%,var(--line));font-weight:700}
+.btn.soft:hover,button.soft:hover:not(:disabled){background:var(--jade);color:var(--on);border-color:var(--jade)}
+.btn.danger,button.danger{background:var(--seal-soft);color:var(--seal);border-color:color-mix(in srgb,var(--seal) 40%,var(--line))}
+.btn.danger:hover,button.danger:hover:not(:disabled){background:var(--seal);color:var(--on)}
+button:disabled{background:var(--line-soft);border-color:var(--line);color:var(--mute);cursor:not-allowed;transform:none;box-shadow:none}
+
+/* 頂部導覽列 */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1180px;
+  margin:0 auto;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb-brand{
+  font-family:var(--fd);
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:var(--ink);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.tb-brand:hover{color:var(--jade)}
+.tb-sep{color:var(--line);user-select:none}
+.tb-prog{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-prog b{font-family:var(--fm);font-weight:700;color:var(--jade);margin-right:6px}
+.tb-steps{display:flex;align-items:center;gap:4px}
+.tb-steps a{
+  font-size:13px;
+  font-weight:500;
+  color:var(--mute);
+  text-decoration:none;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid transparent;
+  white-space:nowrap;
+  transition:all .15s ease;
+}
+.tb-steps a:hover{color:var(--ink);background:var(--row-hl)}
+.tb-steps a[aria-current="page"]{
+  color:var(--on);
+  background:var(--jade);
+  font-weight:700;
+}
+.tb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.tb-icon-btn{
+  padding:6px 11px;
+  font-size:13px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  font-weight:500;
+}
+.tb-icon-btn:hover{background:var(--row-hl);border-color:var(--line-strong);color:var(--ink)}
+.tb-track{position:absolute;left:0;right:0;bottom:-1px;height:2.5px;background:transparent;pointer-events:none}
+.tb-bar{height:100%;width:20%;background:var(--jade);transition:width .28s ease}
+@media(max-width:980px){.tb-steps{display:none}}
+
+/* 目錄抽屜 */
+.toc-backdrop{position:fixed;inset:0;background:rgba(15,24,25,.42);z-index:40}
+.toc-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(350px,90vw);
+  background:var(--surface);border-left:1px solid var(--line-strong);
+  z-index:45;display:flex;flex-direction:column;
+}
+.toc-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}
+.toc-head h2{margin:0;font-family:var(--fd);font-size:17px;letter-spacing:.08em}
+.toc-list{list-style:none;margin:0;padding:10px 0;overflow-y:auto;flex:1}
+.toc-list a{
+  display:grid;grid-template-columns:2.4em 1fr;gap:2px 8px;
+  padding:12px 18px;text-decoration:none;color:var(--ink);
+  border-left:3px solid transparent;
+}
+.toc-list a:hover{background:var(--row-hl)}
+.toc-list a[aria-current="page"]{background:var(--row-hl);border-left-color:var(--jade)}
+.toc-num{grid-row:span 2;font-family:var(--fm);font-size:13px;font-weight:700;color:var(--jade);padding-top:2px}
+.toc-title{font-weight:700;font-size:15px;line-height:1.35}
+.toc-sub{font-size:12.5px;color:var(--mute);line-height:1.4}
+.toc-foot{padding:12px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 14px;background:var(--bg)}
+
+/* 頁面主容器 */
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 44px}
+@keyframes viewSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view-anim{animation:viewSlide .28s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.view-anim{animation:none}}
+
+.kicker{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--jade);text-transform:uppercase}
+h2.pt{font-family:var(--fd);font-size:clamp(26px,3.8vw,38px);font-weight:700;line-height:1.24;margin:0 0 8px;letter-spacing:.03em}
+h2.pt b{color:var(--seal);font-weight:700}
+h3.sh{font-family:var(--fd);font-size:20px;font-weight:700;margin:0 0 10px;line-height:1.35}
+.lead{max-width:62em;color:var(--mute);margin:0 0 18px;font-size:15.5px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.65}
+.cue{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;
+  padding:10px 0;margin:0 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;
+}
+.cue .cue-bench{font-size:13.5px;color:var(--mute)}
+.cue .cue-bench b{font-family:var(--fm);color:var(--seal)}
+
+/* 通用佈局與卡片 */
+.grid{display:grid;gap:24px;grid-template-columns:1fr;align-items:start}
+@media(min-width:920px){
+  .grid.lab{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .grid.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 20px;
+}
+.stage{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  position:relative;
+  overflow:hidden;
+}
+
+/* ==================== PAGE 1: 大主題 ==================== */
+.home-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:clamp(24px,4vw,52px);align-items:center;padding:12px 0 28px}
+.kicker-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--seal);margin:0 8px 1px 0;box-shadow:0 0 0 5px color-mix(in srgb,var(--seal) 15%,transparent)}
+.home-q{font-family:var(--fd);font-size:clamp(36px,5.2vw,60px);font-weight:900;line-height:1.14;margin:10px 0 12px;letter-spacing:.02em}
+.home-q em{font-style:normal;color:var(--seal);position:relative;white-space:nowrap}
+.home-q em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:7px;border-radius:8px;background:color-mix(in srgb,var(--seal) 22%,transparent);transform:rotate(-1.2deg)}
+.home-q2{font-family:var(--fd);font-size:clamp(18px,2.2vw,23px);font-weight:700;line-height:1.45;margin:0 0 18px}
+.home-thesis{
+  padding:16px 20px;border:1px solid var(--line-strong);border-left:5px solid var(--seal);
+  background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--seal) 6%,var(--surface)));
+  border-radius:12px;box-shadow:0 10px 26px rgba(20,35,30,.06);
+}
+.thesis-label{display:block;font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--jade);margin-bottom:6px}
+.home-thesis strong{display:block;font-family:var(--fd);font-size:clamp(19px,2.1vw,24px);line-height:1.35}
+.home-thesis strong span{color:var(--seal)}
+.home-thesis p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.home-keypoints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.home-point{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);background:var(--surface);border-radius:10px}
+.point-no{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--seal);padding-top:2px}
+.home-point b{display:block;font-size:14px;margin-bottom:2px}
+.home-point small{display:block;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.home-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.hero-stage{
+  border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--jade) 10%,var(--surface)),var(--surface) 70%);
+  position:relative;border-radius:18px;overflow:hidden;
+  box-shadow:0 16px 38px rgba(20,35,30,.08);
+}
+.hero-stage::before{content:"LIVE NETWORK / 01";position:absolute;top:14px;left:16px;font:700 10.5px var(--fm);letter-spacing:.15em;color:var(--mute);z-index:1}
+.hero-stage canvas{display:block;width:100%;height:330px;cursor:pointer}
+.hero-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--surface) 88%,var(--jade))}
+.hero-cap i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.data-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px}
+.data-compare article{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.data-compare small{display:block;color:var(--mute);font-size:12.5px}
+.data-compare strong{display:block;font:700 clamp(22px,3vw,30px) var(--fm);margin:3px 0}
+.data-compare .accent strong{color:var(--seal)}
+.data-compare .jade-acc strong{color:var(--jade)}
+
+.roadmap{margin-top:26px}
+.roadmap-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.road-card{
+  display:flex;flex-direction:column;gap:4px;padding:14px 13px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--ink);text-decoration:none;transition:all .16s ease;
+}
+.road-card:hover{border-color:var(--jade);background:var(--row-hl);transform:translateY(-3px);color:var(--ink)}
+.road-card span{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--jade)}
+.road-card b{font-family:var(--fd);font-size:15.5px;line-height:1.3}
+.road-card small{font-size:12.5px;color:var(--mute);line-height:1.45}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr}.roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.home-keypoints,.data-compare,.roadmap-grid{grid-template-columns:1fr}}
+
+/* ==================== PAGE 2: 動手連結關係網 ==================== */
+.builder-top{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:16px;
+}
+.topic-wrap{display:flex;align-items:center;gap:10px;flex:1 1 280px}
+.topic-wrap label{font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--jade)}
+.topic-wrap input{
+  flex:1;min-width:140px;font-family:var(--fb);font-size:15px;font-weight:700;
+  padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);
+}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px}
+.preset-row button{padding:7px 11px;font-size:13px}
+
+.mode-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg);
+}
+.seg-toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg-toggle button{
+  background:transparent;color:var(--mute);border:0;border-right:1px solid var(--line);border-radius:0;
+  padding:7px 13px;font-size:13.5px;font-weight:500;box-shadow:none;transform:none;
+}
+.seg-toggle button:last-child{border-right:0}
+.seg-toggle button:hover{background:var(--row-hl);color:var(--ink);transform:none;box-shadow:none}
+.seg-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+
+.add-bar{
+  display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:var(--surface);
+}
+.add-bar input{
+  flex:1 1 160px;min-width:0;font-family:var(--fb);font-size:14.5px;
+  padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);
+}
+#build-canvas{display:block;width:100%;height:460px;touch-action:none;cursor:pointer}
+.canvas-status{
+  padding:10px 14px;border-top:1px solid var(--line-soft);background:var(--bg);
+  font-size:13.5px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.canvas-status b{color:var(--seal)}
+.stat-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat-tile{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.stat-tile small{display:block;font-size:12px;color:var(--mute)}
+.stat-tile strong{display:block;font-family:var(--fm);font-size:24px;line-height:1.25;margin-top:2px}
+.ratio-banner{
+  padding:14px 16px;border-radius:12px;border:1px solid var(--jade);background:var(--jade-soft);
+  margin-bottom:14px;
+}
+.ratio-banner.neutral{border-color:var(--amb);background:var(--amb-soft)}
+.ratio-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ratio-head span{font-size:13px;font-weight:700;color:var(--jade)}
+.ratio-banner.neutral .ratio-head span{color:var(--amb)}
+.ratio-head strong{font-family:var(--fm);font-size:30px;color:var(--seal)}
+.ratio-banner p{margin:6px 0 0;font-size:13.5px;line-height:1.58;color:var(--ink)}
+
+.degree-box{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:14px}
+.degree-box h4{margin:0 0 8px;font-size:14px;font-family:var(--fd)}
+.degree-row{display:grid;grid-template-columns:62px 1fr 40px;gap:8px;align-items:center;font:12.5px var(--fm);margin:5px 0}
+.degree-track{height:9px;background:var(--row-hl);border-radius:99px;overflow:hidden}
+.degree-fill{height:100%;background:var(--jade);border-radius:99px;transition:width .35s ease}
+
+.inspect-box{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.inspect-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.inspect-name{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--seal);margin:0}
+.row{display:grid;grid-template-columns:8.2em 1fr 3.6em;align-items:center;gap:10px;font-size:13.5px;margin:7px 0}
+.trk{height:11px;background:var(--line-soft);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.row b{text-align:right;font-family:var(--fm)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.chips button.chip{
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;font-size:12.5px;font-weight:500;color:var(--ink);
+}
+.chips button.chip:hover{background:var(--jade-soft);border-color:var(--jade);color:var(--jade);transform:none;box-shadow:none}
+.chips button.chip.up{border-color:var(--jade);color:var(--jade);font-weight:700}
+.chips button.chip.dn{border-color:var(--amb);color:var(--amb)}
+.chips em{font-style:normal;font-family:var(--fm);font-weight:700;margin-left:3px}
+
+details.fold{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:16px;overflow:hidden}
+details.fold summary{
+  cursor:pointer;list-style:none;padding:12px 16px;font-family:var(--fd);font-size:15.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"＋";font-family:var(--fm);color:var(--jade);font-size:16px}
+details.fold[open] summary::after{content:"－";color:var(--seal)}
+.fold-body{padding:14px 16px;border-top:1px solid var(--line-soft)}
+.fold-body textarea{
+  width:100%;min-height:130px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);font:13.5px/1.65 var(--fm);resize:vertical;
+}
+
+/* ==================== PAGE 3: 故事例子 VS 數學原理 ==================== */
+.vs-switcher{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+  padding:10px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);
+  margin:0 0 22px;
+}
+.vs-tab{
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;
+  padding:14px 18px;border:2px solid transparent;border-radius:12px;background:var(--bg);color:var(--ink);
+  box-shadow:none;
+}
+.vs-tab:hover{background:var(--row-hl);border-color:var(--line);color:var(--ink);transform:none;box-shadow:none}
+.vs-tab[aria-selected="true"]{
+  background:var(--jade);border-color:var(--jade);color:var(--on);
+}
+.vs-tab[data-vs="math"][aria-selected="true"]{
+  background:var(--seal);border-color:var(--seal);color:var(--on);
+}
+.vs-tab span{font-family:var(--fm);font-size:11.5px;opacity:.85;letter-spacing:.08em}
+.vs-tab b{font-family:var(--fd);font-size:18px;line-height:1.3}
+.vs-tab small{font-size:12.5px;font-weight:400;opacity:.88}
+.vs-badge{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--fm);font-weight:700;font-size:15px;letter-spacing:.05em;
+  background:var(--ink);color:var(--bg);flex-shrink:0;
+}
+@media(max-width:720px){
+  .vs-switcher{grid-template-columns:1fr;gap:8px}
+  .vs-badge{margin:0 auto;width:38px;height:38px;font-size:13px}
+}
+
+/* 故事分頁列與畫布 */
+.pk{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pk button{
+  flex:1 1 170px;flex-direction:column;align-items:flex-start;text-align:left;
+  padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);
+}
+.pk button b{font-family:var(--fd);font-size:16.5px}
+.pk button span{font-size:12px;font-weight:400;color:var(--mute)}
+.pk button[aria-pressed="true"]{border-color:var(--seal);background:var(--seal-soft);color:var(--ink)}
+.pk button[aria-pressed="true"] b{color:var(--seal)}
+.story-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg);
+}
+.demo-pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.demo-pair span{font-size:12.5px;color:var(--mute)}
+.demo-btn{padding:6px 11px;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.demo-btn.hub{border-color:var(--seal);color:var(--seal)}
+.demo-btn.peer{border-color:var(--jade);color:var(--jade)}
+.story-stage canvas{display:block;width:100%;height:clamp(340px,52vh,520px);touch-action:none;cursor:grab}
+.zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.zb button{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-size:14px;min-width:36px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.bar input{flex:1 1 140px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-family:var(--fb);font-size:14px}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);padding:9px 14px;border-top:1px solid var(--line-soft);background:var(--surface)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.panel-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.panel-tabs button{
+  background:transparent;color:var(--mute);border:0;border-bottom:2.5px solid transparent;border-radius:0;
+  padding:8px 14px;margin-bottom:-1px;font-size:14.5px;font-weight:500;box-shadow:none;
+}
+.panel-tabs button:hover{color:var(--ink);transform:none;box-shadow:none}
+.panel-tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--seal)}
+.tab-cnt{font-family:var(--fm);font-size:12px;color:var(--jade);font-weight:700}
+.name{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--seal);margin:2px 0 8px;line-height:1.2}
+.verdict{padding:10px 0 0;margin:10px 0 0;border-top:2px solid var(--jade);font-size:14px;line-height:1.65}
+.bio{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line-soft);font-size:13.5px;color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 12px}
+.sum div{padding:10px 8px;border-right:1px solid var(--line-soft)}
+.sum div:first-child{padding-left:0}.sum div:last-child{border-right:0}
+.sum strong{display:block;font-family:var(--fm);font-size:22px;line-height:1.2}
+.sum small{color:var(--mute);font-size:12px}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:10px 0 0}
+.tw.scroll{max-height:280px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{position:sticky;top:0;background:var(--surface);color:var(--mute);font-weight:700;font-size:12.5px;border-bottom:2px solid var(--line-strong)}
+tbody td:not(:first-child){font-family:var(--fm)}
+.yes{color:var(--jade);font-weight:700}.no{color:var(--seal);font-weight:700}
+
+/* 數學原理：6人沙盒 ＋ 公式推演卡 */
+.px-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px;background:var(--surface)}
+.px-step-btn{
+  background:transparent;color:var(--mute);border:0;border-right:1px solid var(--line-soft);border-bottom:3px solid transparent;border-radius:0;
+  padding:10px 12px;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;box-shadow:none;
+}
+.px-step-btn:last-child{border-right:0}
+.px-step-btn:hover{background:var(--row-hl);color:var(--ink);transform:none;box-shadow:none}
+.px-step-btn[aria-selected="true"]{background:var(--row-hl);color:var(--ink);border-bottom-color:var(--seal)}
+.px-step-btn span{font-family:var(--fm);font-size:11px;color:var(--jade);font-weight:700}
+.px-step-btn[aria-selected="true"] span{color:var(--seal)}
+.px-step-btn b{font-family:var(--fd);font-size:14px}
+@media(max-width:720px){.px-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.px-svg{width:100%;max-width:430px;height:auto;display:block;margin:0 auto;user-select:none}
+.px-math{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:10px 0 12px;font-family:var(--fm);font-size:15px}
+.px-math .eq-main b{color:var(--seal)}.px-math .eq-main b.j{color:var(--jade)}
+.px-math .eq-sub{font-family:var(--fb);font-size:13.5px;color:var(--mute);margin-top:4px}
+.px-tally{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:10px 0 12px}
+.px-trow{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;padding:5px 0;font-size:14px}
+.px-trow .dots{display:flex;gap:5px}.px-trow .dots i{width:12px;height:12px;border-radius:50%;background:var(--node);display:inline-block}
+.px-trow.hub .dots i{background:var(--seal)}
+.px-trow b{font-family:var(--fm);font-size:13.5px;color:var(--mute)}.px-trow.hub b{color:var(--seal)}
+.px-pills{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font:12.5px var(--fm);color:var(--mute)}
+.px-pills span.hi b{color:var(--jade)}.px-pills span.hub b{color:var(--seal)}
+
+/* 公式推演步驟卡 */
+.proof-section{margin-top:26px}
+.proof-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:860px){.proof-steps{grid-template-columns:1fr}}
+.proof-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.proof-card.highlight{border-color:var(--seal);border-width:1.5px;background:linear-gradient(155deg,var(--surface),color-mix(in srgb,var(--seal) 5%,var(--surface)))}
+.proof-step-tag{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--jade);letter-spacing:.08em}
+.proof-card.highlight .proof-step-tag{color:var(--seal)}
+.proof-card h4{font-family:var(--fd);font-size:17.5px;margin:0;line-height:1.35}
+.proof-card p{margin:0;font-size:14px;color:var(--mute);line-height:1.65}
+.math-box{
+  margin:4px 0;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line-soft);
+  font-family:var(--fm);font-size:15.5px;line-height:1.75;color:var(--ink);overflow-x:auto;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+}
+.math-box .hl{color:var(--seal);font-weight:700}
+.math-box .hj{color:var(--jade);font-weight:700}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-size:.92em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px 2px}
+.frac>span:last-child{padding:2px 5px 0}
+
+/* 公式即時代入驗證器 */
+.verifier{
+  margin-top:20px;padding:20px;border:1.5px solid var(--jade);border-radius:14px;background:var(--surface);
+}
+.verifier-btns{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.verifier-btns button{padding:7px 12px;font-size:13px}
+.verifier-btns button[aria-pressed="true"]{background:var(--jade);color:var(--on);border-color:var(--jade)}
+.verifier-eq{
+  padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);
+  font-family:var(--fm);font-size:14.5px;line-height:1.85;
+}
+.verifier-eq b.s{color:var(--seal)}.verifier-eq b.j{color:var(--jade)}
+
+/* ==================== PAGE 4: 疫情應用模擬 ==================== */
+.epi-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:640px){.epi-tabs{grid-template-columns:1fr}}
+.epi-tab{
+  flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:14px 16px;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+}
+.epi-tab[aria-selected="true"]{border-color:var(--jade);background:var(--jade-soft);color:var(--ink)}
+.epi-tab span{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--jade)}
+.epi-tab b{font-family:var(--fd);font-size:17px}
+.epi-tab small{font-size:12.5px;font-weight:400;color:var(--mute)}
+
+.epi-ctrl{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:16px;
+}
+.epi-ctrl label{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.epi-ctrl input[type="range"]{accent-color:var(--jade);width:110px}
+.epi-day-badge{
+  margin-left:auto;font-family:var(--fm);font-size:15px;font-weight:700;
+  padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg);
+}
+.epi-canvas{display:block;width:100%;height:380px}
+.epi-chart{display:block;width:100%;height:240px}
+.epi-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.epi-dual{grid-template-columns:1fr}}
+.epi-dual canvas{display:block;width:100%;height:320px}
+.epi-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:600px){.epi-kpi{grid-template-columns:1fr}}
+.epi-kpi article{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.epi-kpi small{display:block;font-size:12px;color:var(--mute)}
+.epi-kpi strong{display:block;font-family:var(--fm);font-size:24px;margin-top:2px}
+
+.story-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:860px){.story-cards{grid-template-columns:1fr}}
+.info-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.info-card .tag{display:inline-block;font:700 11px var(--fm);letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:var(--jade-soft);color:var(--jade);margin-bottom:8px}
+.info-card.warn .tag{background:var(--seal-soft);color:var(--seal)}
+.info-card h3{font-family:var(--fd);font-size:17.5px;margin:0 0 8px;line-height:1.35}
+.info-card p{margin:0;font-size:14px;color:var(--mute);line-height:1.68}
+
+/* ==================== PAGE 5: 成就圖片檔案 ==================== */
+.ach-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:24px;align-items:start}
+@media(max-width:920px){.ach-layout{grid-template-columns:1fr}}
+.ach-frame{
+  border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface);
+  box-shadow:0 16px 40px rgba(20,35,30,.08);
+}
+.ach-frame img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line-soft)}
+.ach-panel{display:flex;flex-direction:column;gap:14px}
+.ach-field{display:flex;flex-direction:column;gap:5px}
+.ach-field label{font-size:13px;font-weight:700;color:var(--mute)}
+.ach-field input[type="text"]{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:14.5px;
+}
+.theme-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.theme-pick{
+  flex-direction:column;gap:4px;padding:10px 8px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+.theme-pick[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.swatch{width:28px;height:14px;border-radius:99px;border:1px solid rgba(0,0,0,.18)}
+.ach-checks{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.ach-checks label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.ach-checks input{accent-color:var(--jade);width:16px;height:16px}
+.milestone-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ms-pill{
+  font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--mute);
+}
+.ms-pill.done{border-color:var(--jade);background:var(--jade-soft);color:var(--jade);font-weight:700}
+
+/* 頁尾換頁導覽 */
+.nextbar{
+  max-width:1180px;margin:0 auto;padding:18px 20px 44px;
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.nextbar a{
+  color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);border-radius:8px;
+  padding:10px 18px;font-weight:700;font-size:14.5px;background:var(--surface);
+  transition:all .16s ease;
+}
+.nextbar a:hover{background:var(--row-hl);transform:translateY(-2px)}
+.nextbar a.nx{background:var(--jade);border-color:var(--jade);color:var(--on);margin-left:auto}
+.nextbar a.nx:hover{background:var(--seal);border-color:var(--seal);color:var(--on)}
+@media(max-width:600px){
+  .wrap{padding:18px 14px 32px}
+  .topbar-in{padding:9px 14px}
+  .tb-sep{display:none}
+  #build-canvas{height:360px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="tb-left">
+      <a class="tb-brand" href="#theme">友誼悖論實驗室</a>
+      <span class="tb-sep" aria-hidden="true">|</span>
+      <span class="tb-prog" id="tb-prog"><b>01 / 05</b>大主題</span>
+    </div>
+    <nav class="tb-steps" id="tb-steps" aria-label="主要頁面導覽">
+      <a href="#theme">1. 大主題</a>
+      <a href="#build">2. 動手連關係網</a>
+      <a href="#compare">3. 故事 vs 原理</a>
+      <a href="#epidemic">4. 疫情應用</a>
+      <a href="#achievement">5. 成就圖片</a>
+    </nav>
+    <div class="tb-right">
+      <button type="button" class="tb-icon-btn" id="theme-toggle" aria-label="切換深淺色模式">◐ 外觀</button>
+      <button type="button" class="tb-icon-btn" id="menu-btn" aria-expanded="false" aria-controls="toc-drawer">目錄 <kbd>M</kbd></button>
+    </div>
+  </div>
+  <div class="tb-track" aria-hidden="true"><div class="tb-bar" id="tb-bar"></div></div>
+</header>
+
+<div class="toc-backdrop" id="toc-backdrop" hidden></div>
+<aside class="toc-drawer" id="toc-drawer" role="dialog" aria-modal="true" aria-label="章節目錄" hidden>
+  <div class="toc-head">
+    <h2>網站五頁導覽</h2>
+    <button type="button" class="tb-icon-btn" id="toc-close">關閉 <kbd>Esc</kbd></button>
+  </div>
+  <ul id="toc-list" class="toc-list">
+    <li><a href="#theme"><span class="toc-num">01</span><span class="toc-title">大主題：友誼悖論</span><span class="toc-sub">認識核心概念、互動示意圖與五頁導覽</span></a></li>
+    <li><a href="#build"><span class="toc-num">02</span><span class="toc-title">動手連結自己的關係網</span><span class="toc-sub">直接點選連線、拖曳排版與即時悖論分析</span></a></li>
+    <li><a href="#compare"><span class="toc-num">03</span><span class="toc-title">小說故事 vs 數學原理</span><span class="toc-sub">神話與水滸實測對照 6 人模型與公式推演</span></a></li>
+    <li><a href="#epidemic"><span class="toc-num">04</span><span class="toc-title">生活應用：疫情預警與防疫</span><span class="toc-sub">朋友感測器提早預警與熟人疫苗模擬實驗</span></a></li>
+    <li><a href="#achievement"><span class="toc-num">05</span><span class="toc-title">專屬關係網成就圖片</span><span class="toc-sub">將第二步關係網生成高畫質成就 PNG 檔案</span></a></li>
+  </ul>
+  <div class="toc-foot">
+    <span><kbd>←</kbd> <kbd>→</kbd> 切換頁面</span>
+    <span><kbd>M</kbd> 開關目錄</span>
+    <span><kbd>Esc</kbd> 關閉</span>
+  </div>
+</aside>
+
+<!-- ==================== 01 大主題 ==================== -->
+<section id="v-theme" hidden>
+  <div class="wrap">
+    <div class="home-hero">
+      <div>
+        <p class="kicker"><span class="kicker-dot"></span>01 / 05 · 互動統計探究專題</p>
+        <h2 class="home-q">你的朋友，<br><em>真的比你多嗎？</em></h2>
+        <p class="home-q2">友誼悖論（Friendship Paradox）：平均而言，你朋友的朋友，通常比你還多。</p>
+        <div class="home-thesis">
+          <span class="thesis-label">一句話看懂核心概念</span>
+          <strong>朋友多的人，<span>更容易出現在你的朋友圈裡。</span></strong>
+          <p>這不是因為你人緣差，而是因為「從朋友名單往外看」本身就是一種加權抽樣——人氣王會被重複看見無數次。</p>
+        </div>
+        <div class="home-keypoints">
+          <div class="home-point">
+            <span class="point-no">01</span>
+            <div><b>結構現象，不是個人問題</b><small>社交樞紐連結眾多朋友，把「朋友的平均」自然往上拉高。</small></div>
+          </div>
+          <div class="home-point">
+            <span class="point-no">02</span>
+            <div><b>並非絕對，且能造福生活</b><small>人人朋友數相同時悖論會消失；善用它甚至能提前兩週預警疫情！</small></div>
+          </div>
+        </div>
+        <div class="home-cta">
+          <a class="btn jade" href="#build">開始動手連出自己的關係網 →</a>
+          <a class="btn alt" href="#compare">先看小說例子 vs 數學公式</a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <canvas id="hero-cv" role="img" aria-label="動態社交網路示意圖"></canvas>
+        <div class="hero-cap">
+          <span><i style="background:var(--seal)"></i>高連結樞紐（容易被認識）</span>
+          <span><i style="background:var(--node)"></i>一般節點</span>
+          <span id="hero-hover-tip">移動滑鼠可檢視節點連線數</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="kicker" style="margin-bottom:4px">LIVE SNAPSHOT · 即時數據預覽</p>
+      <p style="margin:0;font-size:15px"><b>什麼是友誼悖論？</b> 把網路中每個人各算一次，得到「全體平均朋友數」；再沿著每條友誼連線往外看，計算「朋友的平均朋友數」。下方數據會即時同步你在<b>第 2 頁</b>建立的關係網：</p>
+      <div class="data-compare" aria-live="polite">
+        <article><small>全體平均朋友數 (μ)</small><strong id="home-avg">—</strong><small>每個人等權重平均</small></article>
+        <article class="jade-acc"><small>朋友的平均朋友數 (μ<sub>f</sub>)</small><strong id="home-favg">—</strong><small>沿友誼連線加權平均</small></article>
+        <article class="accent"><small>友誼悖論倍率 (μ<sub>f</sub> / μ)</small><strong id="home-ratio">—</strong><small id="home-source">目前顯示預設範例網路</small></article>
+      </div>
+    </div>
+
+    <div class="roadmap">
+      <p class="kicker">EXPLORE · 本站五頁探索路線</p>
+      <div class="roadmap-grid">
+        <a class="road-card" href="#theme"><span>PAGE 01</span><b>大主題總覽</b><small>用視覺與關鍵數據，10 秒抓緊友誼悖論核心。</small></a>
+        <a class="road-card" href="#build"><span>PAGE 02</span><b>動手連關係網</b><small>親手新增人物、點擊連線，測出你圈子的悖論倍率。</small></a>
+        <a class="road-card" href="#compare"><span>PAGE 03</span><b>故事 vs 原理</b><small>一邊抽神話與水滸角色，一邊看數學公式完整推演。</small></a>
+        <a class="road-card" href="#epidemic"><span>PAGE 04</span><b>疫情超前應用</b><small>互動模擬朋友感測器與熟人疫苗，看悖論如何救命。</small></a>
+        <a class="road-card" href="#achievement"><span>PAGE 05</span><b>關係網成就圖</b><small>將第二步關係網打包成專屬高畫質 PNG 成就圖檔。</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 動手連結自己的關係網 ==================== -->
+<section id="v-build" hidden>
+  <div class="wrap">
+    <p class="kicker">02 / 05 · HANDS-ON NETWORK BUILDER</p>
+    <h2 class="pt">動手連結<b>自己的關係網</b></h2>
+    <p class="lead">新增人物、在畫布上直接點擊兩個人建立或取消連線（也可拖曳調整位置）。這張關係網會同步帶入<b>第 3 頁公式驗證</b>、<b>第 4 頁疫情模擬</b>，並在第 <b>5 頁</b>匯出成你的專屬成就圖片！</p>
+
+    <div class="builder-top">
+      <div class="topic-wrap">
+        <label for="build-title">關係網主題</label>
+        <input id="build-title" type="text" value="我的朋友圈實驗" maxlength="28" placeholder="例如：高二三班朋友圈、社團關係網">
+      </div>
+      <div class="preset-row" aria-label="快速套用關係網範本">
+        <button type="button" class="alt" data-bpreset="class">🏫 班級範例</button>
+        <button type="button" class="alt" data-bpreset="star">⭐ 星狀樞紐</button>
+        <button type="button" class="alt" data-bpreset="ring">⭕ 均等環狀</button>
+        <button type="button" class="alt" data-bpreset="clubs">🎭 雙社團橋接</button>
+        <button type="button" class="alt" id="b-random-gen">🎲 隨機生成</button>
+        <button type="button" class="danger" id="b-clear-all">清空</button>
+      </div>
+    </div>
+
+    <div class="grid lab">
+      <div>
+        <div class="stage">
+          <div class="mode-bar">
+            <div class="seg-toggle" role="group" aria-label="畫布操作模式">
+              <button type="button" id="mode-connect" aria-pressed="true">🔗 連線模式（點兩人連／斷線）</button>
+              <button type="button" id="mode-inspect" aria-pressed="false">🔍 觀察模式（點一人看朋友）</button>
+            </div>
+            <button type="button" class="alt" id="b-auto-layout" style="padding:6px 11px;font-size:12.5px">✨ 自動整理排版</button>
+          </div>
+
+          <div class="add-bar">
+            <input id="b-new-name" type="text" maxlength="16" placeholder="輸入人物名稱（例如：我、小明、社團學姊）後按 Enter">
+            <button type="button" class="jade" id="b-add-btn">＋ 加入人物</button>
+            <button type="button" class="danger" id="b-del-btn" disabled>× 刪除選取人物</button>
+          </div>
+
+          <canvas id="build-canvas" role="img" aria-label="自訂關係網互動畫布"></canvas>
+
+          <div class="canvas-status">
+            <span id="b-status">連線模式：依序點擊兩位人物即可建立或取消連線；按住人物拖曳可自由調整位置。</span>
+            <span style="font-size:12px">紅圈＝高連結樞紐｜拖曳可排版</span>
+          </div>
+        </div>
+
+        <details class="fold">
+          <summary>進階：用文字批次編輯，或匯入 CSV / TXT / JSON 檔案</summary>
+          <div class="fold-body">
+            <p class="note" style="margin:0 0 8px">每行輸入 <code>人物A,人物B</code>（或 <code>人物A:朋友1,朋友2</code>），也支援 JSON。所有資料僅在你的瀏覽器本地運算，不會上傳任何伺服器。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+              <input id="b-file" type="file" accept=".csv,.txt,.json,text/plain,text/csv,application/json" aria-label="匯入關係資料檔">
+            </div>
+            <textarea id="b-raw" spellcheck="false" aria-label="批次關係文字資料"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+              <button type="button" class="jade" id="b-apply-raw">套用文字到關係圖</button>
+              <span id="b-raw-msg" class="note" style="margin:0"></span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div>
+        <div class="ratio-banner" id="b-ratio-banner" aria-live="polite">
+          <div class="ratio-head">
+            <span id="b-verdict-tag">友誼悖論成立！</span>
+            <strong id="b-ratio">—</strong>
+          </div>
+          <p id="b-verdict-txt">建立至少 2 位人物與 1 段連線，即可即時分析友誼悖論。</p>
+        </div>
+
+        <div class="stat-grid4">
+          <div class="stat-tile"><small>人物數 (N)</small><strong id="b-n">0</strong></div>
+          <div class="stat-tile"><small>關係連線 (E)</small><strong id="b-e">0</strong></div>
+          <div class="stat-tile"><small>全體平均朋友數 (μ)</small><strong id="b-avg">—</strong></div>
+          <div class="stat-tile"><small>朋友平均朋友數 (μ<sub>f</sub>)</small><strong id="b-favg" style="color:var(--jade)">—</strong></div>
+        </div>
+
+        <div class="degree-box">
+          <h4>朋友數分布（度數統計）</h4>
+          <div id="b-deg-list" class="note" style="margin:0">尚無資料</div>
+        </div>
+
+        <div class="inspect-box" aria-live="polite">
+          <div class="inspect-head">
+            <h4 class="inspect-name" id="b-sel-name">點選人物或隨機驗證</h4>
+            <button type="button" class="soft" id="b-pick-random" style="padding:6px 12px;font-size:13px">🎲 隨機抽一人驗證</button>
+          </div>
+          <div id="b-sel-bars" hidden>
+            <div class="row"><span>他的朋友數</span><div class="trk"><div class="fill" id="b-f1" style="background:var(--seal)"></div></div><b id="b-v1"></b></div>
+            <div class="row"><span>朋友的平均</span><div class="trk"><div class="fill" id="b-f2" style="background:var(--jade)"></div></div><b id="b-v2"></b></div>
+          </div>
+          <p class="note" id="b-sel-detail" style="margin-top:6px">在畫布切換為「觀察模式」點選人物，或按上方「隨機抽一人驗證」，看看這個人是否感受到友誼悖論。</p>
+          <div class="chips" id="b-sel-chips" hidden></div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn jade" href="#achievement" style="flex:1">🏆 直接預覽我的成就圖片（第 5 頁）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 小說故事 VS 數學原理 ==================== -->
+<section id="v-compare" hidden>
+  <div class="wrap">
+    <p class="kicker">03 / 05 · STORIES VS. MATHEMATICS</p>
+    <h2 class="pt">看看他人例子<b>（小說故事）</b> vs 看原理<b>（數學＋公式推演）</b></h2>
+    <p class="lead">一邊從希臘、北歐、埃及神話與水滸傳的大規模人物網抽人實測；一邊走進 6 人直覺模型與嚴謹公式推演，親眼對照真實數據與公式 <code>μ<sub>f</sub> = μ(1 + CV²)</code>。</p>
+
+    <div class="vs-switcher" role="tablist" aria-label="故事實例與數學原理切換">
+      <button type="button" class="vs-tab" role="tab" data-vs="stories" aria-selected="true">
+        <span>TRACK A · 實戰觀察</span>
+        <b>📖 看看他人例子（小說與神話故事）</b>
+        <small>在希臘、北歐、埃及神話與水滸世界中抽人驗證樞紐效應</small>
+      </button>
+      <div class="vs-badge" aria-hidden="true">VS</div>
+      <button type="button" class="vs-tab" role="tab" data-vs="math" aria-selected="false">
+        <span>TRACK B · 底層機制</span>
+        <b>📐 看原理（數學原理 ＋ 公式推演）</b>
+        <small>從 6 人沙盒直覺出發，一步步推導 μ + σ²/μ 與柯西不等式證明</small>
+      </button>
+    </div>
+
+    <!-- TRACK A: 小說故事例子 -->
+    <div id="vs-pane-stories">
+      <div class="pk" id="pk">
+        <button type="button" data-k="greek" aria-pressed="true"><b>🏛️ 希臘神話</b><span id="pk-greek"></span></button>
+        <button type="button" data-k="norse" aria-pressed="false"><b>🛡️ 北歐神話</b><span id="pk-norse"></span></button>
+        <button type="button" data-k="egypt" aria-pressed="false"><b>𓂀 埃及神話</b><span id="pk-egypt"></span></button>
+        <button type="button" data-k="shuihu" aria-pressed="false"><b>📖 水滸世界</b><span id="pk-shuihu"></span></button>
+      </div>
+
+      <section id="v-greek" class="story-net" hidden></section>
+      <section id="v-norse" class="story-net" hidden></section>
+      <section id="v-egypt" class="story-net" hidden></section>
+      <section id="v-shuihu" class="story-net" hidden></section>
+
+      <div class="card" style="margin-top:22px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+          <h3 class="sh" style="margin:0">四組故事完整網路實測總表</h3>
+          <button type="button" class="soft" id="jump-to-math" style="padding:6px 12px;font-size:13px">為什麼倍率正好等於 1 + CV²？切到右側看推演 →</button>
+        </div>
+        <div class="tw" id="story-summary-table"></div>
+        <p class="note">判讀重點：「倍率」＝ 朋友的平均朋友數 ÷ 全網平均朋友數，數學上精準等於 <b>1 + CV²</b>（變異係數平方加一）。「個別符合」代表朋友平均比自己多的人所佔比例。</p>
+      </div>
+    </div>
+
+    <!-- TRACK B: 數學原理 ＋ 公式推演 -->
+    <div id="vs-pane-math" hidden>
+      <div class="card" style="margin-bottom:22px">
+        <p class="kicker">PART 1 · 先抓直覺（6 位同學四步驟互動模型）</p>
+        <h3 class="sh">為什麼平均 1.67 位朋友，換個視角竟暴增成 4.33 位？</h3>
+        <div class="px-steps" id="px-steps" role="tablist" aria-label="六人直覺步驟">
+          <button type="button" class="px-step-btn" role="tab" data-step="1" aria-selected="true"><span>STEP 01</span><b>每人有幾位朋友</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="2" aria-selected="false"><span>STEP 02</span><b>朋友各有幾位</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="3" aria-selected="false"><span>STEP 03</span><b>人氣王被算 5 次</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="4" aria-selected="false"><span>STEP 04</span><b>自由破除對稱沙盒</b></button>
+        </div>
+
+        <div class="grid two">
+          <div class="stage">
+            <div style="padding:12px 10px 4px">
+              <svg id="px-svg" class="px-svg" viewBox="0 0 420 300" role="img" aria-label="六位同學互動關係網"></svg>
+            </div>
+            <div class="canvas-status" id="px-status">步驟 1／4：圓圈內數字代表每個人自己的朋友數。</div>
+            <div class="bar" id="px-bar" hidden>
+              <button type="button" id="px-star" class="alt">恢復星狀網</button>
+              <button type="button" id="px-ring" class="alt">環狀均等（每人 2 友）</button>
+              <button type="button" id="px-full" class="alt">完全連通（每人 5 友）</button>
+              <button type="button" id="px-zero" class="alt">清空連線</button>
+            </div>
+          </div>
+
+          <div aria-live="polite">
+            <div id="px-p1">
+              <p class="kicker">步驟 1／4 · 先算全體平均</p>
+              <h3 class="sh">6 個人直接平均：每人 1.67 位朋友</h3>
+              <p>班上有 1 位超受歡迎的「人氣王甲」（認識另外 5 人），與 5 位只認識甲的同學（乙～己，每人各 1 位朋友）。</p>
+              <div class="px-math">
+                <div class="eq-main">( 5 + 1 + 1 + 1 + 1 + 1 ) ÷ 6 = <b>1.67 位</b></div>
+                <div class="eq-sub">每個人等權重計算一次，得出全體平均 μ = 1.67。</div>
+              </div>
+              <p>這很直覺——大多數人只有 1 位朋友。但平常我們感受「別人朋友多不多」，看的是自己的朋友！</p>
+            </div>
+
+            <div id="px-p2" hidden>
+              <p class="kicker">步驟 2／4 · 換成朋友的視角</p>
+              <h3 class="sh">問大家「你的朋友有幾位朋友」：暴增至 4.33 位！</h3>
+              <div class="px-math">
+                <div class="eq-sub" style="margin:0 0 6px">• <b>乙～己（5 人）</b>的唯一朋友是甲 → 看到的都是 <b style="color:var(--jade)">5</b><br>• <b>甲（1 人）</b>的朋友都是普通同學 → 看到的平均是 <b style="color:var(--seal)">1</b></div>
+                <div class="eq-main">( 1 + 5 + 5 + 5 + 5 + 5 ) ÷ 6 = <b class="j">4.33 位</b></div>
+                <div class="eq-sub">同一張關係網，換成朋友視角竟從 1.67 變 4.33（6 人裡有 5 人覺得朋友比自己多）！</div>
+              </div>
+            </div>
+
+            <div id="px-p3" hidden>
+              <p class="kicker">步驟 3／4 · 抽樣偏差的真相</p>
+              <h3 class="sh">人氣王甲出現在 5 份名單裡，被重複數了 5 次</h3>
+              <div class="px-tally">
+                <div class="px-trow hub"><span>甲（人氣王）</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><b>被算 5 次</b></div>
+                <div class="px-trow"><span>乙～己（各同學）</span><span class="dots"><i></i></span><b>各只被算 1 次</b></div>
+              </div>
+              <p>這在統計學稱為<b>按大小比例抽樣（Size-biased Sampling）</b>：連結越多的人，越容易被抽到、被看見；連結少的人則幾乎不被看見。</p>
+            </div>
+
+            <div id="px-p4" hidden>
+              <p class="kicker">步驟 4／4 · 什麼時候悖論會消失？</p>
+              <h3 class="sh">點擊左側任意兩位同學新增／刪除連線！</h3>
+              <p>試著按左下「環狀均等」或「完全連通」：當所有人的朋友數<b>完全一樣</b>（變異數 σ² = 0）時，倍率會瞬間歸零變成 <b>1.00×</b>！</p>
+              <div class="sum">
+                <div><strong id="px-avg">1.67</strong><small>全體平均 (μ)</small></div>
+                <div><strong id="px-favg" style="color:var(--jade)">4.33</strong><small>每人朋友均值平均</small></div>
+                <div><strong id="px-ratio">2.60×</strong><small id="px-share">5／6 人朋友較多</small></div>
+              </div>
+              <p id="px-explain" style="margin:8px 0 0;font-size:14px"></p>
+              <div class="px-pills" id="px-pills"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)">
+              <button type="button" id="px-prev" class="alt" hidden>← 上一步</button>
+              <button type="button" id="px-next" class="jade" style="margin-left:auto">換成朋友視角看看 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: 嚴謹數學公式推演 -->
+      <div class="proof-section">
+        <p class="kicker">PART 2 · 數學原理與公式推演（Scott Feld, 1991）</p>
+        <h3 class="sh">六個步驟，把直覺寫成顛撲不破的數學定理</h3>
+        <div class="proof-steps">
+          <article class="proof-card">
+            <span class="proof-step-tag">STEP 01 · 基本定義與握手定理</span>
+            <h4>設網路有 N 個人、E 段雙向友誼</h4>
+            <p>令第 i 個人的朋友數（節點度數 degree）為 <b>d<sub>i</sub></b>。因為每一段雙向友誼都有兩個端點，把所有人的朋友數加起來恰好等於連線數的兩倍（握手定理）：</p>
+            <div class="math-box">
+              <span>Σ d<sub>i</sub> = 2E</span>
+              <span style="color:var(--mute)">，</span>
+              <span>全體平均朋友數 <b class="hj">μ</b> = <span class="frac"><span>1</span><span>N</span></span> Σ d<sub>i</sub> = <span class="frac"><span>2E</span><span>N</span></span></span>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <span class="proof-step-tag">STEP 02 · 按大小比例抽樣</span>
+            <h4>隨機挑一段友誼、走到另一端，會遇到誰？</h4>
+            <p>所有友誼共有 <b>2E</b> 個「端點」（每人佔有 d<sub>i</sub> 個端點）。因此，隨機從某人的朋友名單選到第 i 個人的機率，不再是 1/N，而是正比於他的朋友數 d<sub>i</sub>：</p>
+            <div class="math-box">
+              <span>P(選到第 i 人) = <span class="frac"><span>d<sub>i</sub></span><span>2E</span></span> = <span class="frac"><span>d<sub>i</sub></span><span>Σ d<sub>k</sub></span></span></span>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <span class="proof-step-tag">STEP 03 · 計算朋友的平均朋友數</span>
+            <h4>將每個人的朋友數 d<sub>i</sub> 乘上被選中的機率</h4>
+            <p>依照期望值定義，朋友的平均朋友數（連線加權平均 <b>μ<sub>f</sub></b>）等於「每人朋友數 × 被當成朋友抽到的機率」之總和：</p>
+            <div class="math-box">
+              <span><b class="hl">μ<sub>f</sub></b> = Σ d<sub>i</sub> · <span class="frac"><span>d<sub>i</sub></span><span>2E</span></span> = <span class="frac"><span>Σ d<sub>i</sub>²</span><span>Σ d<sub>i</sub></span></span></span>
+            </div>
+          </article>
+
+          <article class="proof-card highlight">
+            <span class="proof-step-tag">STEP 04 · 核心主公式推演</span>
+            <h4>引入變異數 σ² 與變異係數 CV</h4>
+            <p>根據統計學變異數恆等式 <b>σ² = (1/N)Σ d<sub>i</sub>² − μ²</b>，移項得 <b>Σ d<sub>i</sub>² = N(μ² + σ²)</b>，代入 Step 03 立即得到著名公式：</p>
+            <div class="math-box">
+              <span><b class="hl">μ<sub>f</sub></b> = <span class="frac"><span>N(μ² + σ²)</span><span>Nμ</span></span> = <b class="hj">μ</b> + <span class="frac"><span>σ²</span><span>μ</span></span> = <b class="hj">μ (1 + CV²)</b></span>
+            </div>
+            <p>其中 <b>CV = σ / μ</b>（變異係數），衡量群體中朋友數懸殊的程度。</p>
+          </article>
+
+          <article class="proof-card">
+            <span class="proof-step-tag">STEP 05 · 必然成立與唯一例外</span>
+            <h4>柯西—施瓦茨不等式：為何 μ<sub>f</sub> 永遠 ≥ μ？</h4>
+            <p>因為變異數 <b>σ² ≥ 0</b> 恆不為負，所以必有 <b>μ<sub>f</sub> ≥ μ</b>（等價於柯西—施瓦茨不等式 <b>N·Σd<sub>i</sub>² ≥ (Σd<sub>i</sub>)²</b>）。</p>
+            <div class="math-box">
+              <span>μ<sub>f</sub> − μ = <span class="frac"><span>σ²</span><span>μ</span></span> ≥ 0</span>
+              <span style="color:var(--mute)">｜</span>
+              <span>等號成立 ⇔ <b class="hl">σ² = 0</b>（所有人朋友數完全相同）</span>
+            </div>
+            <p>只要網路中有人朋友多、有人朋友少（存在落差），友誼悖論就必定成立；落差越大，倍率越高！</p>
+          </article>
+
+          <article class="proof-card">
+            <span class="proof-step-tag">STEP 06 · 第二種平均的優雅證明</span>
+            <h4>先算每人「自己朋友的平均」，再對所有人平均呢？</h4>
+            <p>即使改用「先幫每個人算出他朋友的均值，再把 N 個人平均」，結果同樣不小於 μ！把每段友誼 (i, j) 兩端配對，利用算幾不等式 <b>x + 1/x ≥ 2</b>：</p>
+            <div class="math-box">
+              <span><span class="frac"><span>1</span><span>N</span></span> Σ<sub>(i,j)∈E</sub> (<span class="frac"><span>d<sub>j</sub></span><span>d<sub>i</sub></span></span> + <span class="frac"><span>d<sub>i</sub></span><span>d<sub>j</sub></span></span>) ≥ <span class="frac"><span>1</span><span>N</span></span> Σ<sub>(i,j)∈E</sub> 2 = <span class="frac"><span>2E</span><span>N</span></span> = <b class="hj">μ</b></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- PART 3: 公式即時代入驗證器 -->
+        <div class="verifier">
+          <p class="kicker" style="margin-bottom:2px">PART 3 · LIVE FORMULA VERIFIER</p>
+          <h3 class="sh" style="margin-bottom:4px">眼見為憑：把真實網路代入公式驗證！</h3>
+          <p class="note" style="margin-top:0">點選任一個網路（包含你第 2 頁自訂的關係網與第 3 頁小說網路），程式會即時計算左右兩式是否完全相等：</p>
+          <div class="verifier-btns" id="verifier-btns">
+            <button type="button" class="alt" data-vsrc="custom" aria-pressed="true">🧩 第 2 頁：我的關係網</button>
+            <button type="button" class="alt" data-vsrc="star">⭐ 六人星狀網</button>
+            <button type="button" class="alt" data-vsrc="ring">⭕ 六人環狀均等</button>
+            <button type="button" class="alt" data-vsrc="greek">🏛️ 希臘神話</button>
+            <button type="button" class="alt" data-vsrc="norse">🛡️ 北歐神話</button>
+            <button type="button" class="alt" data-vsrc="egypt">𓂀 埃及神話</button>
+            <button type="button" class="alt" data-vsrc="shuihu">📖 水滸世界</button>
+          </div>
+          <div class="verifier-eq" id="verifier-out" aria-live="polite">載入驗證資料中…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 生活上的應用：疫情角度 ==================== -->
+<section id="v-epidemic" hidden>
+  <div class="wrap">
+    <p class="kicker">04 / 05 · REAL-WORLD APPLICATION · EPIDEMIOLOGY</p>
+    <h2 class="pt">生活上你想不到的應用：<b>用友誼悖論超前部署疫情！</b></h2>
+    <p class="lead">友誼悖論不只解釋社群焦慮——流行病學家發現，只要「追蹤隨機對象的朋友」或「幫隨機對象的朋友打疫苗」，就能在<b>不需要掌握全社會社交圖譜</b>的前提下，提早約兩週預警疫情並精準阻斷超級傳播！</p>
+
+    <div class="epi-tabs" role="tablist" aria-label="疫情應用模擬模式">
+      <button type="button" class="epi-tab" role="tab" data-epi="warning" aria-selected="true">
+        <span>APPLICATION 01 · 疫情早期預警</span>
+        <b>📡 朋友感測器 vs 隨機監測組</b>
+        <small>模擬 2009 哈佛 H1N1 實驗：為什麼朋友組總是比隨機組更早出現感染高峰？</small>
+      </button>
+      <button type="button" class="epi-tab" role="tab" data-epi="vaccine" aria-selected="false">
+        <span>APPLICATION 02 · 有限疫苗最佳分配</span>
+        <b>💉 熟人免疫策略 vs 隨機接種</b>
+        <small>同樣只有 25% 疫苗劑量，為什麼「打在隨機對象的朋友身上」能大幅壓低感染總數？</small>
+      </button>
+    </div>
+
+    <div class="epi-ctrl">
+      <button type="button" class="jade" id="epi-play">▶ 開始模擬疫情</button>
+      <button type="button" class="alt" id="epi-step">⏭ 單步 (+1 天)</button>
+      <button type="button" class="alt" id="epi-reset">↺ 重新抽組與模擬</button>
+      <label>傳播率 <input type="range" id="epi-beta" min="15" max="45" value="28"><b id="epi-beta-val" style="font-family:var(--fm)">28%</b></label>
+      <label id="epi-vac-wrap" hidden>疫苗覆蓋 <input type="range" id="epi-vac" min="15" max="40" value="25"><b id="epi-vac-val" style="font-family:var(--fm)">25%</b></label>
+      <button type="button" class="soft" id="epi-net-toggle" style="padding:6px 11px;font-size:12.5px">🌐 目前：48 人社區網路</button>
+      <span class="epi-day-badge" id="epi-day">DAY 00</span>
+    </div>
+
+    <!-- 模式 A：疫情早期預警 -->
+    <div id="epi-pane-warning">
+      <div class="grid lab">
+        <div class="stage">
+          <canvas id="epi-warn-cv" class="epi-canvas" role="img" aria-label="疫情早期預警社區傳播模擬"></canvas>
+          <div class="legend">
+            <span><i style="background:var(--dim-node)"></i>尚未感染</span>
+            <span><i style="background:var(--seal)"></i>感染中</span>
+            <span><i style="background:var(--node)"></i>已康復</span>
+            <span>｜監測標記：</span>
+            <span><i style="background:var(--amb);border:2px solid var(--ink)"></i>朋友感測組（平均接觸 <b id="ew-fdeg">—</b> 人）</span>
+            <span><i style="background:var(--sky);border:2px solid var(--ink)"></i>隨機監測組（平均接觸 <b id="ew-rdeg">—</b> 人）</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="sh" style="margin-bottom:4px">即時感染曲線對照（累計感染率）</h3>
+          <p class="note" style="margin:0 0 10px">觀察橘色線（朋友感測組）是否比藍色線（隨機監測組）更早飆升！</p>
+          <canvas id="epi-warn-chart" class="epi-chart" role="img" aria-label="朋友感測組與隨機監測組累計感染曲線"></canvas>
+          <div class="epi-kpi">
+            <article><small>朋友感測組累計</small><strong id="ew-fpct" style="color:var(--amb)">0%</strong></article>
+            <article><small>隨機監測組累計</small><strong id="ew-rpct" style="color:var(--sky)">0%</strong></article>
+            <article><small>提早預警天數</small><strong id="ew-lead" style="color:var(--jade)">等待達標</strong></article>
+          </div>
+          <p class="note" id="ew-verdict" style="margin-top:4px">按下「▶ 開始模擬疫情」，觀察病毒如何先攻陷高接觸人數的「朋友感測組」，提前向公衛系統發出警報。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模式 B：熟人免疫策略 vs 隨機接種 -->
+    <div id="epi-pane-vaccine" hidden>
+      <div class="epi-kpi" style="margin-top:0">
+        <article><small>隨機接種｜最終累計感染</small><strong id="ev-r-inf" style="color:var(--seal)">—</strong><small id="ev-r-deg">接種者平均接觸 — 人</small></article>
+        <article><small>熟人免疫｜最終累計感染</small><strong id="ev-a-inf" style="color:var(--jade)">—</strong><small id="ev-a-deg">接種者平均接觸 — 人</small></article>
+        <article><small>熟人免疫策略效果</small><strong id="ev-diff" style="color:var(--jade)">尚未開始</strong><small>相同社區、相同零號病人與劑量</small></article>
+      </div>
+      <div class="epi-dual">
+        <div class="stage">
+          <div class="mode-bar"><b>方案 A：隨機挑選民眾接種疫苗</b><span id="ev-r-status" style="font:700 13px var(--fm);color:var(--seal)">感染 1 人</span></div>
+          <canvas id="epi-vac-r" role="img" aria-label="隨機接種疫情模擬"></canvas>
+        </div>
+        <div class="stage">
+          <div class="mode-bar"><b>方案 B：熟人免疫（幫隨機對象的朋友打疫苗）</b><span id="ev-a-status" style="font:700 13px var(--fm);color:var(--jade)">感染 1 人</span></div>
+          <canvas id="epi-vac-a" role="img" aria-label="熟人免疫疫情模擬"></canvas>
+        </div>
+      </div>
+      <div class="legend" style="border:1px solid var(--line);border-radius:10px;margin-top:10px">
+        <span><i style="background:var(--dim-node)"></i>易感者</span>
+        <span><i style="background:var(--seal)"></i>感染中</span>
+        <span><i style="background:var(--node)"></i>已康復</span>
+        <span><i style="background:var(--jade)"></i>🛡️ 已接種疫苗（阻斷傳播）</span>
+        <span style="margin-left:auto" id="ev-verdict">提示：注意右側綠色疫苗圓點明顯多落在較大的「社交樞紐」上！</span>
+      </div>
+    </div>
+
+    <!-- 真實科學與生活解讀卡片 -->
+    <div class="story-cards">
+      <article class="info-card">
+        <span class="tag">REAL STUDY · 哈佛 H1N1 實證</span>
+        <h3>提早 13.9 天發現流感高峰</h3>
+        <p>Christakis 與 Fowler（2010, <i>PLoS ONE</i>）在 2009 年 H1N1 流行期間追蹤 744 位哈佛大學生，分成「隨機抽樣組」與「他們各自提名的朋友組」。結果朋友組平均比隨機組<b>提早約兩週（13.9 天）</b>達到感染高峰——給了醫院與校園極寶貴的準備時間。</p>
+      </article>
+
+      <article class="info-card">
+        <span class="tag">SMART STRATEGY · 免隱私成本</span>
+        <h3>沒有全域人脈圖，怎麼找到超級傳播者？</h3>
+        <p>政府不可能調查全體國民「你認識誰」來畫出完整社交網。但 Cohen 等人（2003）提出的<b>熟人免疫法</b>運用友誼悖論：只要隨機找一個人，請他提名一位常接觸的朋友來打疫苗，不必知道全局，就能高機率打中超級樞紐，大幅壓低 R₀ 與感染規模！</p>
+      </article>
+
+      <article class="info-card warn">
+        <span class="tag">BEYOND EPIDEMICS · 延伸思考</span>
+        <h3>同一個原理：從假訊息預警到社群心態</h3>
+        <p>除了傳染病，研究也將「朋友感測器」用於提前偵測<b>假新聞擴散</b>與<b>金融系統風險</b>。回到日常，當你滑社群覺得「大家過得都比我精彩」，也別忘了——那只是演算法與友誼悖論共同放大了少數高曝光樞紐，不代表真實世界的平均。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 05 第二步關係網成就圖片檔案 ==================== -->
+<section id="v-achievement" hidden>
+  <div class="wrap">
+    <p class="kicker">05 / 05 · PERSONAL NETWORK ACHIEVEMENT</p>
+    <h2 class="pt">你的關係網<b>專屬成就圖片</b></h2>
+    <p class="lead">這張高解析度圖片直接呈現你在<b>第 2 頁</b>動手連結的關係網、關鍵樞紐與友誼悖論分析結果。你可以微調樣式與署名，立即下載成 PNG 成就檔案保存或分享！</p>
+
+    <div class="ach-layout">
+      <div class="ach-frame">
+        <canvas id="ach-canvas" width="1200" height="900" hidden></canvas>
+        <img id="ach-img" alt="第二步個人關係網成就圖片預覽">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <span class="note" id="ach-status" style="margin:0">高解析度 1200 × 900 PNG，已自動同步第 2 頁最新關係網（手機亦可長按圖片儲存）。</span>
+          <a class="btn alt" href="#build" style="padding:7px 12px;font-size:13px">✏️ 回第 2 頁修改關係網</a>
+        </div>
+      </div>
+
+      <div class="ach-panel card">
+        <h3 class="sh" style="margin-bottom:2px">客製化你的成就圖檔</h3>
+
+        <div class="ach-field">
+          <label for="ach-title-in">成就圖標題（與第 2 頁同步）</label>
+          <input id="ach-title-in" type="text" maxlength="28" placeholder="例如：我的朋友圈實驗">
+        </div>
+
+        <div class="ach-field">
+          <label for="ach-author-in">實驗者署名（選填）</label>
+          <input id="ach-author-in" type="text" maxlength="20" placeholder="例如：王小明">
+        </div>
+
+        <div class="ach-field">
+          <label>圖片視覺風格</label>
+          <div class="theme-picks" id="ach-themes">
+            <button type="button" class="theme-pick" data-atheme="classic" aria-pressed="true"><span class="swatch" style="background:linear-gradient(90deg,#f2f4f1 50%,#146b5a 50%)"></span>實驗室米白</button>
+            <button type="button" class="theme-pick" data-atheme="night" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#0f1c1e 50%,#4dc2a6 50%)"></span>深夜星圖</button>
+            <button type="button" class="theme-pick" data-atheme="editorial" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#b3261e 50%)"></span>簡約白報</button>
+          </div>
+        </div>
+
+        <div class="ach-checks">
+          <label><input type="checkbox" id="ach-show-names" checked> 顯示人物名稱標籤</label>
+          <label><input type="checkbox" id="ach-show-hub" checked> 特別標記最高連結樞紐（人氣王）</label>
+          <label><input type="checkbox" id="ach-show-ms" checked> 底部附帶全站探索里程碑</label>
+        </div>
+
+        <div style="border-top:1px solid var(--line-soft);padding-top:12px">
+          <div style="font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px">你的五頁探索里程碑</div>
+          <div class="milestone-list" id="ach-ms-list"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <button type="button" class="jade" id="ach-download" style="padding:12px 16px;font-size:15.5px">⬇ 下載成就圖片（PNG 檔案）</button>
+          <button type="button" class="alt" id="ach-share">🔗 使用裝置分享圖片</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* =========================================================================
+   全域共用狀態（串聯第 1～5 頁：使用者第 2 頁關係網、探索里程碑、四組故事）
+   ========================================================================= */
+window.FP = {
+  // 第 2 頁使用者關係網狀態
+  graph: { title: "我的朋友圈實驗", author: "", names: [], edges: [], pos: [] },
+  // 全站探索里程碑
+  milestones: { built: false, story: false, math: false, epidemic: false, card: false },
+  // 故事完整網路統計註冊表
+  storyNets: {},
+  listeners: [],
+  onGraphChange(fn) { this.listeners.push(fn); },
+  emitGraphChange() { this.listeners.forEach(fn => { try { fn(); } catch(e){} }); },
+  markMilestone(k) {
+    if (!this.milestones[k]) {
+      this.milestones[k] = true;
+      try { localStorage.setItem("fp-v2-ms", JSON.stringify(this.milestones)); } catch(e) {}
+      if (window.__renderAch) window.__renderAch();
+    }
+  }
+};
+try {
+  const ms = JSON.parse(localStorage.getItem("fp-v2-ms") || "null");
+  if (ms && typeof ms === "object") Object.assign(window.FP.milestones, ms);
+} catch(e) {}
+
+function computeGraphMetrics(names, edges) {
+  const N = names.length, E = edges.length;
+  const adj = Array.from({ length: N }, () => new Set());
+  edges.forEach(([a, b]) => { if (a >= 0 && b >= 0 && a < N && b < N && a !== b) { adj[a].add(b); adj[b].add(a); } });
+  const deg = adj.map(s => s.size);
+  const sumD = deg.reduce((s, d) => s + d, 0);
+  const avg = N ? sumD / N : 0;
+  const sumD2 = deg.reduce((s, d) => s + d * d, 0);
+  const friendAvg = sumD ? sumD2 / sumD : 0;
+  const variance = N ? (sumD2 / N) - avg * avg : 0;
+  const sd = Math.sqrt(Math.max(0, variance));
+  const cv = avg > 0 ? sd / avg : 0;
+  const ratio = avg > 0 ? friendAvg / avg : 0;
+  let higher = 0, active = 0, indivSum = 0;
+  const indivMean = deg.map((d, i) => {
+    if (!d) return null;
+    active++;
+    let t = 0; adj[i].forEach(j => t += deg[j]);
+    const m = t / d;
+    indivSum += m;
+    if (m > d + 1e-9) higher++;
+    return m;
+  });
+  const maxDeg = N ? Math.max(...deg) : 0;
+  const hubs = [];
+  if (maxDeg > 0) deg.forEach((d, i) => { if (d === maxDeg) hubs.push(i); });
+  return {
+    N, E, adj, deg, sumD, sumD2, avg, friendAvg, variance, sd, cv, ratio,
+    indivAvg: active ? indivSum / active : 0,
+    indivMean, higher, active,
+    sharePct: active ? Math.round(higher / active * 100) : 0,
+    maxDeg, hubs
+  };
+}
+
+function rrect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* 外觀深淺色切換 */
+(function(){
+  const btn = document.getElementById("theme-toggle");
+  const saved = localStorage.getItem("fp-v2-theme");
+  if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+  btn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("fp-v2-theme", next); } catch(e) {}
+    window.dispatchEvent(new Event("resize"));
+  });
+})();
+
+/* =========================================================================
+   PAGE 1: 首頁動態關係網示意圖
+   ========================================================================= */
+(function(){
+  const cv = document.getElementById("hero-cv"), ctx = cv.getContext("2d");
+  const tip = document.getElementById("hero-hover-tip");
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let W = 0, H = 0, P = [], hov = -1, lastPos = [], lastDeg = [];
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    W = w; H = h; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (!P.length) {
+      for (let i = 0; i < 26; i++) {
+        P.push({
+          x: .1 + Math.random() * .8, y: .14 + Math.random() * .74,
+          vx: (Math.random() - .5) * .00025, vy: (Math.random() - .5) * .00025
+        });
+      }
+    }
+  }
+  addEventListener("resize", size); size();
+
+  cv.addEventListener("mousemove", e => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    hov = -1;
+    for (let i = 0; i < lastPos.length; i++) {
+      if (Math.hypot(lastPos[i][0] - mx, lastPos[i][1] - my) <= 15) { hov = i; break; }
+    }
+    tip.textContent = hov >= 0 ? `此節點目前有 ${lastDeg[hov]} 條連線` : "移動滑鼠可檢視節點連線數";
+  });
+  cv.addEventListener("mouseleave", () => { hov = -1; tip.textContent = "移動滑鼠可檢視節點連線數"; });
+
+  function loop() {
+    if (cv.offsetParent) {
+      if (!W || !H) size();
+      const cs = getComputedStyle(cv), c = n => cs.getPropertyValue(n).trim();
+      ctx.clearRect(0, 0, W, H);
+      const q = P.map(p => {
+        if (!still) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < .07 || p.x > .93) p.vx *= -1;
+          if (p.y < .10 || p.y > .90) p.vy *= -1;
+        }
+        return [p.x * W, p.y * H];
+      });
+      const deg = q.map(() => 0), m = Math.min(96, Math.min(W, H) * .35), ed = [];
+      for (let i = 0; i < q.length; i++) {
+        for (let j = i + 1; j < q.length; j++) {
+          if (Math.hypot(q[i][0] - q[j][0], q[i][1] - q[j][1]) < m) {
+            deg[i]++; deg[j]++; ed.push([i, j]);
+          }
+        }
+      }
+      lastPos = q; lastDeg = deg;
+      const hubs = new Set(deg.map((d, i) => [d, i]).filter(v => v[0] >= 3).sort((a, b) => b[0] - a[0]).slice(0, 4).map(v => v[1]));
+      ed.forEach(([i, j]) => {
+        const hi = hov === i || hov === j;
+        ctx.strokeStyle = hi ? c("--seal") : c("--line");
+        ctx.lineWidth = hi ? 2.1 : 1;
+        ctx.beginPath(); ctx.moveTo(q[i][0], q[i][1]); ctx.lineTo(q[j][0], q[j][1]); ctx.stroke();
+      });
+      q.forEach((p, i) => {
+        const hub = hubs.has(i), r = Math.min(13, 3.8 + deg[i] * 1.25) + (hov === i ? 2.5 : 0);
+        ctx.fillStyle = hov === i ? c("--jade") : hub ? c("--seal") : c("--node");
+        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 1.8; ctx.strokeStyle = c("--surface"); ctx.stroke();
+      });
+    }
+    if (!still) requestAnimationFrame(loop);
+  }
+  loop();
+
+  window.FP.onGraphChange(() => {
+    const g = window.FP.graph;
+    const st = computeGraphMetrics(g.names, g.edges);
+    document.getElementById("home-avg").textContent = st.E ? st.avg.toFixed(2) : "—";
+    document.getElementById("home-favg").textContent = st.E ? st.friendAvg.toFixed(2) : "—";
+    document.getElementById("home-ratio").textContent = st.E ? st.ratio.toFixed(2) + "×" : "—";
+    document.getElementById("home-source").textContent = `即時同步第 2 頁「${g.title || "我的關係網"}」（${st.N} 人・${st.E} 段關係）`;
+  });
+})();
+
+/* =========================================================================
+   PAGE 2: 使用者動手連結自己的關係網（直接點擊連線＋拖曳＋分析）
+   ========================================================================= */
+(function(){
+  const $ = id => document.getElementById(id);
+  const cv = $("build-canvas"), ctx = cv.getContext("2d");
+  const titleIn = $("build-title"), newNameIn = $("b-new-name"), rawIn = $("b-raw");
+  const delBtn = $("b-del-btn"), statusEl = $("b-status");
+  const STORAGE_KEY = "fp-v2-user-graph";
+
+  let mode = "connect"; // "connect" | "inspect"
+  let selected = -1;
+  let dragging = -1, dragStart = null, moved = false;
+  let W = 0, H = 0;
+
+  const PRESETS = {
+    class: {
+      title: "班級朋友圈範例",
+      names: ["我", "小安", "小美", "阿哲", "小豪", "小凱", "小芸", "班長"],
+      edges: [[0,1],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[1,2],[2,3],[4,5]]
+    },
+    star: {
+      title: "單一核心星狀網",
+      names: ["人氣王", "小安", "小美", "阿哲", "小豪", "小凱", "小芸"],
+      edges: [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]]
+    },
+    ring: {
+      title: "均等環狀網（無悖論對照）",
+      names: ["成員A", "成員B", "成員C", "成員D", "成員E", "成員F", "成員G"],
+      edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]
+    },
+    clubs: {
+      title: "雙社團跨界關係網",
+      names: ["吉他社長", "主唱", "鼓手", "貝斯", "跨社橋梁", "熱舞社長", "編舞", "燈控", "美宣", "攝影"],
+      edges: [[0,1],[0,2],[0,3],[1,2],[0,4],[4,5],[5,6],[5,7],[5,8],[5,9],[6,7],[8,9]]
+    }
+  };
+
+  function runForceLayout(names, edges) {
+    const n = names.length;
+    if (!n) return [];
+    const pos = Array.from({ length: n }, (_, i) => ({
+      x: 0.5 + 0.36 * Math.cos(i * 2 * Math.PI / n - Math.PI / 2),
+      y: 0.5 + 0.36 * Math.sin(i * 2 * Math.PI / n - Math.PI / 2)
+    }));
+    if (n <= 2) return pos;
+    const iters = n > 60 ? 90 : 160;
+    for (let it = 0; it < iters; it++) {
+      const f = pos.map(() => ({ x: 0, y: 0 }));
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y;
+          const d = Math.hypot(dx, dy) || 0.002;
+          const rep = 0.0028 / (d * d + 0.015);
+          f[i].x += dx / d * rep; f[i].y += dy / d * rep;
+          f[j].x -= dx / d * rep; f[j].y -= dy / d * rep;
+        }
+      }
+      edges.forEach(([a, b]) => {
+        const dx = pos[b].x - pos[a].x, dy = pos[b].y - pos[a].y;
+        const d = Math.hypot(dx, dy) || 0.002;
+        const att = (d - 0.22) * 0.035;
+        f[a].x += dx / d * att; f[a].y += dy / d * att;
+        f[b].x -= dx / d * att; f[b].y -= dy / d * att;
+      });
+      pos.forEach((p, i) => {
+        p.x = Math.max(0.08, Math.min(0.92, p.x + f[i].x * 0.4 + (0.5 - p.x) * 0.012));
+        p.y = Math.max(0.10, Math.min(0.90, p.y + f[i].y * 0.4 + (0.5 - p.y) * 0.012));
+      });
+    }
+    return pos;
+  }
+
+  function saveGraph() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(window.FP.graph)); } catch(e) {}
+  }
+
+  function syncRawText() {
+    const g = window.FP.graph;
+    const connected = new Set();
+    const lines = g.edges.map(([a, b]) => { connected.add(a); connected.add(b); return `${g.names[a]},${g.names[b]}`; });
+    g.names.forEach((n, i) => { if (!connected.has(i)) lines.push(n); });
+    rawIn.value = lines.join("\n");
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("mode-connect").setAttribute("aria-pressed", m === "connect");
+    $("mode-inspect").setAttribute("aria-pressed", m === "inspect");
+    selected = -1;
+    updateUI();
+  }
+  $("mode-connect").onclick = () => setMode("connect");
+  $("mode-inspect").onclick = () => setMode("inspect");
+
+  function padXY(p) {
+    const padX = 46, padY = 44;
+    return { x: padX + p.x * (W - 2 * padX), y: padY + p.y * (H - 2 * padY) };
+  }
+  function invXY(cx, cy) {
+    const padX = 46, padY = 44;
+    return {
+      x: Math.max(0.04, Math.min(0.96, (cx - padX) / Math.max(1, W - 2 * padX))),
+      y: Math.max(0.06, Math.min(0.94, (cy - padY) / Math.max(1, H - 2 * padY)))
+    };
+  }
+
+  function nodeRadius(deg, maxDeg) {
+    return 12 + (maxDeg ? Math.sqrt(deg / maxDeg) * 12 : 0);
+  }
+
+  function hitNode(mx, my) {
+    const g = window.FP.graph, st = computeGraphMetrics(g.names, g.edges);
+    let best = -1, bestD = 1e9;
+    g.pos.forEach((p, i) => {
+      const pt = padXY(p), r = nodeRadius(st.deg[i], st.maxDeg) + 10;
+      const d = Math.hypot(pt.x - mx, pt.y - my);
+      if (d <= r && d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+
+  function sizeCanvas() {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width || !r.height) return;
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
+    const g = window.FP.graph, st = computeGraphMetrics(g.names, g.edges);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = c("--surface"); ctx.fillRect(0, 0, W, H);
+
+    if (!g.names.length) {
+      ctx.fillStyle = c("--mute"); ctx.font = "15px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("在上方輸入名稱加入人物，或點選一個範本開始！", W / 2, H / 2);
+      return;
+    }
+
+    const pts = g.pos.map(padXY);
+    const hubSet = new Set(st.hubs);
+    const selFriends = selected >= 0 ? st.adj[selected] : null;
+
+    // 連線
+    g.edges.forEach(([a, b]) => {
+      const hi = selected >= 0 && (a === selected || b === selected);
+      ctx.strokeStyle = hi ? c("--seal") : (selected >= 0 && mode === "inspect" ? c("--line-soft") : c("--line"));
+      ctx.lineWidth = hi ? 2.8 : 1.6;
+      ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+    });
+
+    // 節點
+    g.names.forEach((name, i) => {
+      const p = pts[i], d = st.deg[i], r = nodeRadius(d, st.maxDeg);
+      const isSel = i === selected;
+      const isFriend = selFriends && selFriends.has(i);
+      const isHub = hubSet.has(i) && st.ratio > 1.001;
+
+      let fill = c("--node");
+      if (isSel) fill = c("--seal");
+      else if (mode === "inspect" && isFriend) fill = d > st.deg[selected] ? c("--jade") : (d < st.deg[selected] ? c("--amb") : c("--ink"));
+      else if (mode === "inspect" && selected >= 0) fill = c("--dim-node");
+      else if (isHub) fill = c("--seal");
+
+      if (isSel) {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = c("--seal"); ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r + 6, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = fill;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = c("--surface"); ctx.stroke();
+
+      // 度數數字
+      ctx.fillStyle = (mode === "inspect" && selected >= 0 && !isSel && !isFriend) ? c("--mute") : "#ffffff";
+      ctx.font = `700 ${Math.min(14, Math.max(10, r * 0.72))}px "IBM Plex Mono",monospace`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(d), p.x, p.y + 0.5);
+
+      // 姓名標籤
+      ctx.textBaseline = "alphabetic";
+      ctx.font = `${(isSel || isHub || isFriend) ? "700" : "500"} 13px "Noto Sans TC",sans-serif`;
+      ctx.lineJoin = "round"; ctx.lineWidth = 3.5; ctx.strokeStyle = c("--surface");
+      ctx.strokeText(name, p.x, p.y + r + 15);
+      ctx.fillStyle = (mode === "inspect" && selected >= 0 && !isSel && !isFriend) ? c("--mute") : c("--ink");
+      ctx.fillText(name, p.x, p.y + r + 15);
+    });
+  }
+
+  function inspectPerson(i) {
+    const g = window.FP.graph, st = computeGraphMetrics(g.names, g.edges);
+    if (i < 0 || i >= g.names.length) {
+      $("b-sel-name").textContent = "點選人物或隨機驗證";
+      $("b-sel-bars").hidden = true;
+      $("b-sel-chips").hidden = true;
+      $("b-sel-detail").textContent = "在「觀察模式」點選任一圓點，或按「🎲 隨機抽一人驗證」，比較他的朋友數與朋友的平均朋友數。";
+      return;
+    }
+    const name = g.names[i], d = st.deg[i], m = st.indivMean[i];
+    const friends = [...st.adj[i]].sort((a, b) => st.deg[b] - st.deg[a]);
+    $("b-sel-name").textContent = name;
+    if (m === null) {
+      $("b-sel-bars").hidden = true;
+      $("b-sel-chips").hidden = true;
+      $("b-sel-detail").textContent = `${name} 目前還沒有建立任何朋友連線。切回「連線模式」幫他連上朋友吧！`;
+      return;
+    }
+    const mx = Math.max(d, m, 1) * 1.1;
+    $("b-sel-bars").hidden = false;
+    $("b-v1").textContent = d; $("b-v2").textContent = m.toFixed(2);
+    $("b-f1").style.width = (d / mx * 100) + "%";
+    $("b-f2").style.width = (m / mx * 100) + "%";
+    const diff = m - d;
+    $("b-sel-detail").textContent = diff > 1e-9
+      ? `${name} 有 ${d} 位朋友，但他的朋友平均有 ${m.toFixed(2)} 位朋友——他親身感受到友誼悖論！`
+      : diff < -1e-9
+      ? `${name} 有 ${d} 位朋友，多於朋友平均的 ${m.toFixed(2)} 位——他是這張網路的人脈樞紐（悖論的反例）。`
+      : `${name} 的朋友數（${d}）與朋友平均（${m.toFixed(2)}）完全相等。`;
+    $("b-sel-chips").hidden = false;
+    $("b-sel-chips").innerHTML = friends.map(j =>
+      `<button type="button" class="chip ${st.deg[j] > d ? "up" : st.deg[j] < d ? "dn" : ""}" data-bi="${j}">${g.names[j]}<em>${st.deg[j]}</em></button>`
+    ).join("");
+  }
+
+  $("b-sel-chips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-bi]");
+    if (!b) return;
+    selected = +b.dataset.bi;
+    inspectPerson(selected);
+    draw();
+  });
+
+  function updateUI(skipSave) {
+    const g = window.FP.graph, st = computeGraphMetrics(g.names, g.edges);
+    $("b-n").textContent = st.N;
+    $("b-e").textContent = st.E;
+    $("b-avg").textContent = st.N ? st.avg.toFixed(2) : "—";
+    $("b-favg").textContent = st.E ? st.friendAvg.toFixed(2) : "—";
+    $("b-ratio").textContent = st.E ? st.ratio.toFixed(2) + "×" : "—";
+    delBtn.disabled = selected < 0;
+
+    const banner = $("b-ratio-banner");
+    if (!st.E) {
+      banner.className = "ratio-banner neutral";
+      $("b-verdict-tag").textContent = "等待建立連線";
+      $("b-verdict-txt").textContent = "請點選任意兩位人物建立友誼連線，系統將即時計算友誼悖論倍率。";
+    } else if (st.ratio > 1.001) {
+      banner.className = "ratio-banner";
+      $("b-verdict-tag").textContent = `友誼悖論成立！（${st.sharePct}% 的人覺得朋友比自己多）`;
+      const hubNames = st.hubs.map(i => g.names[i]).join("、");
+      $("b-verdict-txt").textContent = `沿著友誼遇到的人平均有 ${st.friendAvg.toFixed(2)} 位朋友，高於全體平均 ${st.avg.toFixed(2)} 位。最高人氣樞紐：${hubNames}（${st.maxDeg} 位朋友）。`;
+    } else {
+      banner.className = "ratio-banner neutral";
+      $("b-verdict-tag").textContent = "完美對稱：友誼悖論消失（1.00×）";
+      $("b-verdict-txt").textContent = `所有有連線的人朋友數都相同（變異數 σ² = 0），所以沒有樞紐把平均拉高！試著增減一條線打破對稱看看。`;
+    }
+
+    // 度數分布
+    if (!st.N) {
+      $("b-deg-list").innerHTML = "尚無資料";
+    } else {
+      const counts = {};
+      st.deg.forEach(d => counts[d] = (counts[d] || 0) + 1);
+      const mx = Math.max(1, ...Object.values(counts));
+      $("b-deg-list").innerHTML = Object.keys(counts).sort((a, b) => +a - +b).map(d =>
+        `<div class="degree-row"><span>${d} 位朋友</span><div class="degree-track"><div class="degree-fill" style="width:${counts[d] / mx * 100}%"></div></div><span>${counts[d]} 人</span></div>`
+      ).join("");
+    }
+
+    // 底部狀態提示
+    if (mode === "connect") {
+      statusEl.innerHTML = selected >= 0
+        ? `已選取 <b>${g.names[selected]}</b> —— 再點另一位人物即可建立／取消連線（再點自己取消選取）。`
+        : "連線模式：依序點擊兩位人物即可建立或取消連線；按住拖曳可自由排版。";
+    } else {
+      statusEl.innerHTML = selected >= 0
+        ? `觀察模式：正在檢視 <b>${g.names[selected]}</b>（可點擊其他人物或拖曳排版）。`
+        : "觀察模式：點擊任一人物查看他的朋友數與朋友平均數。";
+    }
+
+    inspectPerson(selected);
+    syncRawText();
+    draw();
+    if (!skipSave) saveGraph();
+    window.FP.emitGraphChange();
+  }
+
+  function toggleEdge(a, b) {
+    if (a === b || a < 0 || b < 0) return;
+    const g = window.FP.graph;
+    const idx = g.edges.findIndex(([u, v]) => (u === a && v === b) || (u === b && v === a));
+    if (idx >= 0) g.edges.splice(idx, 1);
+    else g.edges.push([a, b]);
+    window.FP.markMilestone("built");
+    updateUI();
+  }
+
+  // 畫布指標互動（支援滑鼠＋觸控：短點選取／連線，拖曳移動節點）
+  cv.addEventListener("pointerdown", e => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const hit = hitNode(mx, my);
+    if (hit >= 0) {
+      cv.setPointerCapture(e.pointerId);
+      dragging = hit;
+      dragStart = { x: mx, y: my };
+      moved = false;
+      cv.style.cursor = "grabbing";
+    } else {
+      selected = -1;
+      updateUI(true);
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (dragging >= 0) {
+      if (Math.hypot(mx - dragStart.x, my - dragStart.y) > 5) moved = true;
+      if (moved) {
+        window.FP.graph.pos[dragging] = invXY(mx, my);
+        draw();
+      }
+    } else {
+      cv.style.cursor = hitNode(mx, my) >= 0 ? "pointer" : "default";
+    }
+  });
+  function pointerEnd(e) {
+    if (dragging < 0) return;
+    const target = dragging;
+    dragging = -1;
+    cv.style.cursor = "pointer";
+    if (moved) {
+      window.FP.markMilestone("built");
+      saveGraph();
+      window.FP.emitGraphChange();
+      return;
+    }
+    if (mode === "connect") {
+      if (selected < 0) { selected = target; updateUI(true); }
+      else if (selected === target) { selected = -1; updateUI(true); }
+      else { const from = selected; selected = -1; toggleEdge(from, target); }
+    } else {
+      selected = target;
+      updateUI(true);
+    }
+  }
+  cv.addEventListener("pointerup", pointerEnd);
+  cv.addEventListener("pointercancel", () => { dragging = -1; });
+
+  // 新增與刪除人物
+  function addPerson() {
+    const name = newNameIn.value.trim();
+    if (!name) { newNameIn.focus(); return; }
+    const g = window.FP.graph;
+    if (g.names.includes(name)) {
+      statusEl.innerHTML = `「<b>${name}</b>」已經在關係網中囉！請換一個名稱。`;
+      return;
+    }
+    if (g.names.length >= 60) {
+      statusEl.textContent = "畫布互動模式建議維持 60 人以內，畫面最清晰。";
+      return;
+    }
+    const angle = g.names.length * 2.399;
+    const rad = Math.min(0.36, 0.14 + g.names.length * 0.025);
+    g.names.push(name);
+    g.pos.push({ x: 0.5 + rad * Math.cos(angle), y: 0.5 + rad * Math.sin(angle) });
+    newNameIn.value = "";
+    selected = g.names.length - 1;
+    window.FP.markMilestone("built");
+    updateUI();
+  }
+  $("b-add-btn").onclick = addPerson;
+  newNameIn.addEventListener("keydown", e => { if (e.key === "Enter") addPerson(); });
+
+  delBtn.onclick = () => {
+    if (selected < 0) return;
+    const g = window.FP.graph, idx = selected;
+    g.names.splice(idx, 1);
+    g.pos.splice(idx, 1);
+    g.edges = g.edges
+      .filter(([a, b]) => a !== idx && b !== idx)
+      .map(([a, b]) => [a > idx ? a - 1 : a, b > idx ? b - 1 : b]);
+    selected = -1;
+    window.FP.markMilestone("built");
+    updateUI();
+  };
+
+  $("b-auto-layout").onclick = () => {
+    const g = window.FP.graph;
+    g.pos = runForceLayout(g.names, g.edges);
+    updateUI();
+  };
+
+  $("b-pick-random").onclick = () => {
+    const g = window.FP.graph;
+    if (!g.names.length) return;
+    const pick = Math.floor(Math.random() * g.names.length);
+    setMode("inspect");
+    selected = pick;
+    updateUI(true);
+  };
+
+  // 套用預設與隨機生成
+  function loadPreset(key, markBuilt) {
+    const p = PRESETS[key]; if (!p) return;
+    window.FP.graph = {
+      title: p.title,
+      author: window.FP.graph.author || "",
+      names: [...p.names],
+      edges: p.edges.map(e => [...e]),
+      pos: runForceLayout(p.names, p.edges)
+    };
+    titleIn.value = p.title;
+    selected = -1;
+    if (markBuilt) window.FP.markMilestone("built");
+    updateUI();
+  }
+  document.querySelectorAll("[data-bpreset]").forEach(btn => {
+    btn.onclick = () => loadPreset(btn.dataset.bpreset, true);
+  });
+
+  $("b-random-gen").onclick = () => {
+    const n = 8 + Math.floor(Math.random() * 5);
+    const names = Array.from({ length: n }, (_, i) => i === 0 ? "我" : "朋友" + i);
+    const edges = [], seen = new Set();
+    const hub = 1 + Math.floor(Math.random() * (n - 1));
+    for (let i = 0; i < n; i++) {
+      if (i !== hub && Math.random() < 0.78) { const k = [hub, i].sort().join("-"); seen.add(k); edges.push([hub, i]); }
+    }
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const k = i + "-" + j;
+        if (!seen.has(k) && Math.random() < 0.17) { seen.add(k); edges.push([i, j]); }
+      }
+    }
+    if (!edges.length) edges.push([0, 1]);
+    window.FP.graph = { title: "隨機生成的關係網", author: window.FP.graph.author || "", names, edges, pos: runForceLayout(names, edges) };
+    titleIn.value = window.FP.graph.title;
+    selected = -1;
+    window.FP.markMilestone("built");
+    updateUI();
+  };
+
+  $("b-clear-all").onclick = () => {
+    window.FP.graph = { title: titleIn.value.trim() || "我的關係網", author: window.FP.graph.author || "", names: [], edges: [], pos: [] };
+    selected = -1;
+    updateUI();
+  };
+
+  titleIn.addEventListener("input", () => {
+    window.FP.graph.title = titleIn.value.trim() || "我的關係網";
+    saveGraph();
+    window.FP.emitGraphChange();
+  });
+
+  // 批次文字／檔案匯入
+  function parseRawText(raw) {
+    const t = raw.trim();
+    if (!t) throw Error("內容為空，請輸入至少兩位人物。");
+    let names = [], pairs = [];
+    if (t.startsWith("{") || t.startsWith("[")) {
+      const obj = JSON.parse(t);
+      if (Array.isArray(obj)) pairs = obj;
+      else { names = Array.isArray(obj.people) ? obj.people.map(String) : []; pairs = Array.isArray(obj.edges) ? obj.edges : []; }
+    } else {
+      t.split(/\r?\n/).forEach((line, idx) => {
+        const l = line.trim(); if (!l || l.startsWith("#")) return;
+        if (l.includes(":")) {
+          const at = l.indexOf(":"), a = l.slice(0, at).trim();
+          if (a) names.push(a);
+          l.slice(at + 1).split(/[,，、\t]/).map(x => x.trim()).filter(Boolean).forEach(b => pairs.push([a, b]));
+        } else {
+          const cols = l.split(/[,，\t]/).map(x => x.trim()).filter(Boolean);
+          if (cols.length >= 2) {
+            if (idx === 0 && /^(person|人物|姓名|from)$/i.test(cols[0])) return;
+            pairs.push([cols[0], cols[1]]);
+          } else if (cols.length === 1) names.push(cols[0]);
+        }
+      });
+    }
+    const set = new Set(), edgePairs = [], seen = new Set();
+    names.forEach(n => { n = String(n).trim(); if (n) set.add(n); });
+    pairs.forEach(p => {
+      if (!Array.isArray(p) || p.length < 2) return;
+      const a = String(p[0]).trim(), b = String(p[1]).trim();
+      if (!a || !b || a === b) return;
+      set.add(a); set.add(b);
+      const k = [a, b].sort().join("\0");
+      if (!seen.has(k)) { seen.add(k); edgePairs.push([a, b]); }
+    });
+    const finalNames = [...set];
+    if (finalNames.length > 100) throw Error("最多支援 100 位人物。");
+    const map = new Map(finalNames.map((n, i) => [n, i]));
+    const edges = edgePairs.map(([a, b]) => [map.get(a), map.get(b)]);
+    return { names: finalNames, edges };
+  }
+
+  $("b-apply-raw").onclick = () => {
+    try {
+      const parsed = parseRawText(rawIn.value);
+      window.FP.graph.names = parsed.names;
+      window.FP.graph.edges = parsed.edges;
+      window.FP.graph.pos = runForceLayout(parsed.names, parsed.edges);
+      selected = -1;
+      $("b-raw-msg").textContent = `已成功套用 ${parsed.names.length} 位人物、${parsed.edges.length} 段關係！`;
+      window.FP.markMilestone("built");
+      updateUI();
+    } catch (err) {
+      $("b-raw-msg").textContent = "格式有誤：" + err.message;
+    }
+  };
+  $("b-file").addEventListener("change", () => {
+    const f = $("b-file").files && $("b-file").files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { rawIn.value = String(reader.result || ""); $("b-apply-raw").click(); };
+    reader.readAsText(f, "UTF-8");
+    $("b-file").value = "";
+  });
+
+  // 載入已保存或預設網路
+  let loaded = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && Array.isArray(saved.names) && saved.names.length >= 2 && Array.isArray(saved.pos) && saved.pos.length === saved.names.length) {
+      window.FP.graph = saved;
+      titleIn.value = saved.title || "我的朋友圈實驗";
+      loaded = true;
+    }
+  } catch(e) {}
+  if (!loaded) loadPreset("class", false);
+  else updateUI(true);
+
+  addEventListener("resize", sizeCanvas);
+  sizeCanvas();
+  window.__sizeBuildCanvas = sizeCanvas;
+})();
+
+/* =========================================================================
+   PAGE 3: 小說故事例子 VS 數學原理＋公式推演
+   ========================================================================= */
+(function(){
+  // VS 雙軌道切換
+  const vsBtns = [...document.querySelectorAll(".vs-tab")];
+  const paneStories = document.getElementById("vs-pane-stories");
+  const paneMath = document.getElementById("vs-pane-math");
+  function setVs(track) {
+    vsBtns.forEach(b => b.setAttribute("aria-selected", b.dataset.vs === track));
+    paneStories.hidden = track !== "stories";
+    paneMath.hidden = track !== "math";
+    if (track === "math") {
+      window.FP.markMilestone("math");
+      if (window.__updateVerifier) window.__updateVerifier();
+    }
+    setTimeout(() => dispatchEvent(new Event("resize")), 0);
+  }
+  vsBtns.forEach(b => b.onclick = () => setVs(b.dataset.vs));
+  document.getElementById("jump-to-math").onclick = () => {
+    setVs("math");
+    document.querySelector(".vs-switcher").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  /* ---------- TRACK A: 四組小說與神話故事網路 ---------- */
+  const STORIES=[
+  {
+    key:"greek",pfx:"g-",container:"v-greek",
+    demoHub:"宙斯",demoPeer:"美杜莎",
+    title:"希臘神話與<b>友誼悖論</b>",
+    lead:"收錄奧林帕斯諸神、泰坦、怪物、英雄與特洛伊戰爭人物。點擊抽選或懸停人物，觀察宙斯等核心樞紐如何拉開朋友數落差。",
+    stageLabel:"希臘神話關係網",canvasLabel:"希臘神話人物關係網路圖",
+    srcPrefix:"陣營：",unit:"人物",tableCol:"人物",
+    defaultSrc:"凡人與王族",defaultCol:"#3d8a96",
+    legendTitle:"陣營色：",
+    legend:[["奧林帕斯神祇","#c0508c"],["泰坦與古神","#4f7cb8"],["怪物與精靈","#8b6b4a"],["英雄","#7a5cc4"],["凡人與王族","#3d8a96"],["特洛伊","#8a8f3a"]],
+    hint:"關係依神話中的親屬、戀人、盟友、師徒與宿敵整理。抽選不重複，點選朋友姓名可直接切換檢視。",
+    whyHub:"像宙斯這樣的人脈中心會出現在許多人的朋友名單裡，被「數到」的次數遠多於人緣冷清的人。宙斯本人是最好的反例（他的朋友數遠高於朋友平均值），但悖論描述的是整體平均，抽樣越多趨勢越明顯。",
+    whyNote:"依通行神話版本簡化，收錄 {N} 位人物、{E} 段友誼，涵蓋希臘神話主要神祇、英雄與荷馬史詩人物，並非完整名單。",
+    raw:"宙斯:希拉,波塞頓,黑帝斯,狄蜜特,赫斯提亞,雅典娜,阿波羅,阿特蜜斯,阿瑞斯,赫菲斯托斯,荷米斯,戴奧尼索斯,阿芙羅黛蒂,赫柏,泊瑟芬,克洛諾斯,瑞亞,墨提斯,勒托,邁亞,塞墨勒,忒彌斯,阿爾克墨涅,赫拉克勒斯,帕修斯,達娜厄,歐羅巴,伊娥,麗妲,海倫,卡斯托爾,波魯克斯,米諾斯,普羅米修斯,提豐,蓋亞,坦塔洛斯,尼俄伯,繆斯,阿斯克勒庇俄斯,法厄同,安菲特律翁;希拉:赫拉克勒斯,伊娥,勒托,赫柏,阿瑞斯,赫菲斯托斯,塞墨勒,克洛諾斯,瑞亞,伊阿宋,帕里斯,阿芙羅黛蒂,雅典娜,九頭蛇,歐律斯透斯,斯芬克斯;波塞頓:黑帝斯,克洛諾斯,瑞亞,安菲特里忒,特里同,波呂斐摩斯,雅典娜,奧德修斯,忒修斯,米諾斯,帕西淮,珀伽索斯,美杜莎,希波呂托斯,珀羅普斯,安德洛墨達,卡西奧佩婭,柏勒洛豐;黑帝斯:狄蜜特,泊瑟芬,刻耳柏洛斯,克洛諾斯,瑞亞,赫拉克勒斯,俄耳甫斯,歐律狄刻,西西弗斯,坦塔洛斯,阿斯克勒庇俄斯;狄蜜特:泊瑟芬,波塞頓,赫斯提亞,克洛諾斯,瑞亞;赫斯提亞:克洛諾斯,瑞亞,波塞頓,黑帝斯,狄蜜特;泊瑟芬:阿多尼斯,忒修斯,皮里托奧斯,俄耳甫斯;雅典娜:墨提斯,赫菲斯托斯,阿拉克尼,美杜莎,帕修斯,奧德修斯,赫拉克勒斯,特勒馬科斯,俄瑞斯忒斯,柏勒洛豐,伊阿宋,帕里斯,瑙西卡,馬爾緒阿斯,潘朵拉;阿波羅:勒托,阿特蜜斯,達芙妮,阿斯克勒庇俄斯,繆斯,尼俄伯,馬爾緒阿斯,彌達斯,卡珊德拉,俄耳甫斯,阿基里斯,帕里斯,赫克特,俄瑞斯忒斯,伊底帕斯,厄洛斯;阿特蜜斯:勒托,尼俄伯,阿克泰翁,阿塔蘭塔,墨勒阿革洛斯,希波呂托斯,阿伽門農,伊菲革涅亞;阿瑞斯:阿芙羅黛蒂,赫菲斯托斯,赫拉克勒斯,狄奧墨德斯;赫菲斯托斯:阿芙羅黛蒂,潘朵拉,忒提斯,普羅米修斯;荷米斯:邁亞,帕修斯,奧德修斯,卡呂普索,伊娥,潘朵拉,帕里斯;戴奧尼索斯:塞墨勒,阿里阿德涅,彌達斯,彭透斯,卡德摩斯,忒修斯,俄耳甫斯;阿芙羅黛蒂:烏拉諾斯,厄洛斯,阿多尼斯,帕里斯,海倫,賽姬,皮格馬利翁,埃涅阿斯,安基塞斯,阿塔蘭塔,希波呂托斯,狄奧墨德斯,菲德拉;厄洛斯:賽姬,達芙妮"+";"+"烏拉諾斯:蓋亞,克洛諾斯,忒彌斯;蓋亞:克洛諾斯,瑞亞,提豐,許珀里翁,忒彌斯,厄喀德那;克洛諾斯:瑞亞,許珀里翁,奇戎;許珀里翁:赫利俄斯,賽勒涅,厄俄斯;赫利俄斯:賽勒涅,厄俄斯,法厄同,喀耳刻,帕西淮,美狄亞,奧德修斯;賽勒涅:厄俄斯;普羅米修斯:艾比米修斯,阿特拉斯,赫拉克勒斯,潘朵拉,忒彌斯;艾比米修斯:潘朵拉;阿特拉斯:赫拉克勒斯,帕修斯,邁亞,卡呂普索;安菲特里忒:涅柔斯,特里同;涅柔斯:忒提斯,赫拉克勒斯;忒提斯:珀琉斯,阿基里斯;珀琉斯:阿基里斯,奇戎,伊阿宋;提豐:厄喀德那;厄喀德那:刻耳柏洛斯,九頭蛇,喀邁拉,斯芬克斯,涅墨亞獅;刻耳柏洛斯:赫拉克勒斯;九頭蛇:赫拉克勒斯;涅墨亞獅:赫拉克勒斯;喀邁拉:柏勒洛豐;斯芬克斯:伊底帕斯;美杜莎:珀伽索斯,帕修斯;珀伽索斯:柏勒洛豐,帕修斯;米諾陶洛斯:帕西淮,米諾斯,忒修斯,代達羅斯,阿里阿德涅;波呂斐摩斯:奧德修斯;斯庫拉:喀耳刻,奧德修斯;塞壬:奧德修斯,俄耳甫斯;帕修斯:達娜厄,安德洛墨達,阿克里西俄斯,刻甫斯;達娜厄:阿克里西俄斯;安德洛墨達:刻甫斯,卡西奧佩婭;刻甫斯:卡西奧佩婭;赫拉克勒斯:阿爾克墨涅,安菲特律翁,歐律斯透斯,得伊阿尼拉,涅索斯,赫柏,忒修斯,奇戎,伊阿宋;安菲特律翁:阿爾克墨涅;得伊阿尼拉:涅索斯;忒修斯:埃勾斯,米諾陶洛斯,阿里阿德涅,菲德拉,希波呂托斯,米諾斯,代達羅斯,皮里托奧斯,美狄亞,海倫;埃勾斯:美狄亞;菲德拉:希波呂托斯,阿里阿德涅,米諾斯,帕西淮;阿里阿德涅:米諾斯,帕西淮;米諾斯:歐羅巴,帕西淮,代達羅斯;帕西淮:代達羅斯,喀耳刻;代達羅斯:伊卡洛斯;歐羅巴:卡德摩斯;卡德摩斯:塞墨勒,彭透斯;彭透斯:塞墨勒;伊阿宋:美狄亞,俄耳甫斯,阿塔蘭塔,卡斯托爾,波魯克斯;美狄亞:喀耳刻;喀耳刻:奧德修斯;俄耳甫斯:歐律狄刻;阿塔蘭塔:墨勒阿革洛斯;卡斯托爾:麗妲,波魯克斯,海倫;波魯克斯:麗妲,海倫;麗妲:海倫,克呂泰涅斯特拉,廷達瑞俄斯;廷達瑞俄斯:海倫,克呂泰涅斯特拉,卡斯托爾;海倫:墨涅拉俄斯,帕里斯,克呂泰涅斯特拉;墨涅拉俄斯:阿伽門農,奧德修斯,涅斯托爾,阿特柔斯;阿伽門農:克呂泰涅斯特拉,阿基里斯,奧德修斯,伊菲革涅亞,俄瑞斯忒斯,伊萊克特拉,卡珊德拉,埃癸斯托斯,涅斯托爾,埃阿斯,阿特柔斯;克呂泰涅斯特拉:埃癸斯托斯,俄瑞斯忒斯,伊萊克特拉,伊菲革涅亞,卡珊德拉;埃癸斯托斯:俄瑞斯忒斯,伊萊克特拉;俄瑞斯忒斯:伊萊克特拉;阿特柔斯:珀羅普斯;珀羅普斯:坦塔洛斯;坦塔洛斯:尼俄伯;阿基里斯:帕特羅克洛斯,赫克特,帕里斯,奇戎,奧德修斯,埃阿斯,普里阿摩斯,伊菲革涅亞;帕特羅克洛斯:赫克特;奇戎:阿斯克勒庇俄斯;埃阿斯:奧德修斯,赫克特;奧德修斯:佩涅洛佩,特勒馬科斯,喀耳刻,卡呂普索,瑙西卡,涅斯托爾,狄奧墨德斯,赫卡柏;佩涅洛佩:特勒馬科斯;特勒馬科斯:墨涅拉俄斯,涅斯托爾,海倫;狄奧墨德斯:埃涅阿斯;帕里斯:普里阿摩斯,赫卡柏,赫克特,卡珊德拉,墨涅拉俄斯;普里阿摩斯:赫卡柏,赫克特,卡珊德拉;赫卡柏:赫克特,卡珊德拉;赫克特:安德洛瑪刻,埃涅阿斯;卡珊德拉:赫克特;埃涅阿斯:安基塞斯;伊底帕斯:拉伊奧斯,伊俄卡斯忒,安提岡妮,克瑞翁,波呂尼刻斯,厄忒俄克勒斯;拉伊奧斯:伊俄卡斯忒;伊俄卡斯忒:克瑞翁,安提岡妮,波呂尼刻斯,厄忒俄克勒斯;克瑞翁:安提岡妮,波呂尼刻斯;安提岡妮:波呂尼刻斯,厄忒俄克勒斯;波呂尼刻斯:厄忒俄克勒斯",
+    grp:[["奧林帕斯神祇", "#c0508c", "宙斯,希拉,波塞頓,黑帝斯,狄蜜特,赫斯提亞,雅典娜,阿波羅,阿特蜜斯,阿瑞斯,赫菲斯托斯,荷米斯,戴奧尼索斯,阿芙羅黛蒂,赫柏,泊瑟芬,厄洛斯,勒托,邁亞,墨提斯,忒彌斯,繆斯,阿斯克勒庇俄斯,安菲特里忒,特里同,賽姬"], ["泰坦與古神", "#4f7cb8", "烏拉諾斯,蓋亞,克洛諾斯,瑞亞,許珀里翁,赫利俄斯,賽勒涅,厄俄斯,普羅米修斯,艾比米修斯,阿特拉斯,涅柔斯,忒提斯"], ["怪物與精靈", "#8b6b4a", "提豐,厄喀德那,刻耳柏洛斯,九頭蛇,涅墨亞獅,喀邁拉,斯芬克斯,美杜莎,珀伽索斯,米諾陶洛斯,波呂斐摩斯,斯庫拉,塞壬,奇戎,喀耳刻,卡呂普索"], ["英雄", "#7a5cc4", "帕修斯,赫拉克勒斯,忒修斯,伊阿宋,俄耳甫斯,阿塔蘭塔,墨勒阿革洛斯,卡斯托爾,波魯克斯,柏勒洛豐,阿基里斯,奧德修斯,埃阿斯,狄奧墨德斯,帕特羅克洛斯,俄瑞斯忒斯,伊底帕斯,特勒馬科斯,皮里托奧斯,珀琉斯"], ["特洛伊", "#8a8f3a", "帕里斯,普里阿摩斯,赫卡柏,赫克特,安德洛瑪刻,卡珊德拉,埃涅阿斯,安基塞斯"]],
+    bio:"宙斯:奧林帕斯之主，推翻克洛諾斯後統治諸神與人間;希拉:宙斯之妻，婚姻女神，常追罰宙斯的情人與私生子;波塞頓:海洋與地震之神，宙斯之兄;黑帝斯:冥界之王，宙斯之兄;狄蜜特:農業女神，泊瑟芬之母;赫斯提亞:爐火女神，克洛諾斯的長女;泊瑟芬:狄蜜特之女，被黑帝斯擄為冥后;雅典娜:智慧與戰爭女神，從宙斯頭中誕生;阿波羅:光明、預言與音樂之神;阿特蜜斯:狩獵與月亮女神，阿波羅的孿生姊妹;阿瑞斯:戰神，宙斯與希拉之子;赫菲斯托斯:鍛造之神，阿芙羅黛蒂之夫;荷米斯:眾神使者，旅人與商人的守護神;戴奧尼索斯:酒與狂歡之神，塞墨勒之子;阿芙羅黛蒂:愛與美的女神，據說從海沫誕生;厄洛斯:愛神，常被視為阿芙羅黛蒂之子;賽姬:被厄洛斯所愛的凡間公主;阿多尼斯:被阿芙羅黛蒂所愛的美少年;赫柏:青春女神，宙斯與希拉之女，後嫁赫拉克勒斯;勒托:阿波羅與阿特蜜斯之母;邁亞:荷米斯之母，阿特拉斯之女;墨提斯:智慧女神，雅典娜之母;塞墨勒:戴奧尼索斯之母，卡德摩斯之女;忒彌斯:法律與秩序女神，泰坦之一;繆斯:掌管藝術的九位女神;阿斯克勒庇俄斯:阿波羅之子，醫神，受教於奇戎;安菲特里忒:波塞頓之妻，海中女神;特里同:波塞頓之子，吹海螺的海神;烏拉諾斯:天空之神，蓋亞之夫，被兒子克洛諾斯推翻;蓋亞:大地女神，萬物之母;克洛諾斯:泰坦之王，吞食自己的子女，後被宙斯推翻;瑞亞:克洛諾斯之妻，眾神之母;許珀里翁:泰坦之一，赫利俄斯等三者之父;赫利俄斯:太陽神，駕馭日輪;賽勒涅:月亮女神;厄俄斯:黎明女神;普羅米修斯:盜火給人類的泰坦，被宙斯鎖在山崖;艾比米修斯:普羅米修斯之弟，娶了潘朵拉;潘朵拉:第一位凡間女子，打開了裝滿災禍的盒子;阿特拉斯:泰坦之一，被罰以雙肩撐天;涅柔斯:海之老人，眾涅瑞伊得斯之父;忒提斯:海中女神，阿基里斯之母;提豐:蓋亞之子，曾與宙斯爭奪王權的巨怪;厄喀德那:半女半蛇的怪物，眾多怪物之母;刻耳柏洛斯:守衛冥界入口的三頭犬;九頭蛇:勒耳那沼澤的怪蛇，被赫拉克勒斯所殺;涅墨亞獅:刀槍不入的巨獅，被赫拉克勒斯勒斃;喀邁拉:獅頭羊身蛇尾的噴火怪物，被柏勒洛豐所殺;斯芬克斯:底比斯的人面獅身怪，被伊底帕斯解開謎語;美杜莎:蛇髮女妖，被帕修斯斬首;珀伽索斯:從美杜莎之血中誕生的飛馬;米諾陶洛斯:克里特迷宮中的牛頭人身怪物;波呂斐摩斯:獨眼巨人，被奧德修斯刺瞎;斯庫拉:海峽中的六頭怪;塞壬:以歌聲誘人的海妖;奇戎:半人馬賢者，眾多英雄的導師;喀耳刻:住在艾尤島的女巫，把奧德修斯的同伴變成豬;卡呂普索:將奧德修斯留在島上七年的仙女;帕修斯:宙斯之子，斬殺美杜莎並救出安德洛墨達;達娜厄:阿克里西俄斯之女，帕修斯之母;阿克里西俄斯:阿爾戈斯國王，因神諭而囚禁女兒達娜厄;安德洛墨達:衣索比亞公主，被帕修斯救下;刻甫斯:安德洛墨達之父;卡西奧佩婭:安德洛墨達之母，因誇美得罪海神;赫拉克勒斯:宙斯之子，完成十二項功績的大英雄;阿爾克墨涅:赫拉克勒斯之母;安菲特律翁:阿爾克墨涅的丈夫，赫拉克勒斯的名義之父;歐律斯透斯:邁錫尼國王，向赫拉克勒斯下達十二項任務;得伊阿尼拉:赫拉克勒斯之妻;涅索斯:半人馬，臨死時留下致命的毒血;忒修斯:雅典英雄，殺死米諾陶洛斯;埃勾斯:雅典國王，忒修斯之父;阿里阿德涅:米諾斯之女，以線團幫助忒修斯走出迷宮;菲德拉:忒修斯之妻，愛上繼子希波呂托斯;希波呂托斯:忒修斯之子，侍奉阿特蜜斯;皮里托奧斯:忒修斯的摯友;米諾斯:克里特國王，宙斯與歐羅巴之子;帕西淮:米諾斯之妻，米諾陶洛斯之母;代達羅斯:建造迷宮的工匠;伊卡洛斯:代達羅斯之子，飛得太靠近太陽而墜落;歐羅巴:被宙斯化作公牛誘走的腓尼基公主;卡德摩斯:底比斯的創建者;彭透斯:底比斯國王，因拒絕戴奧尼索斯而遭殺害;伊阿宋:阿爾戈號的領隊，尋找金羊毛;美狄亞:科爾基斯公主，女巫，伊阿宋之妻;俄耳甫斯:詩人與樂師，下冥界尋回亡妻;歐律狄刻:俄耳甫斯之妻;阿塔蘭塔:善跑的女獵人;墨勒阿革洛斯:卡呂冬野豬狩獵的英雄;卡斯托爾:斯巴達的雙子之一，擅長馴馬;波魯克斯:雙子之一，宙斯之子，擅長拳擊;麗妲:斯巴達王后，被宙斯化身天鵝所愛;廷達瑞俄斯:斯巴達國王，麗妲之夫;柏勒洛豐:馴服珀伽索斯並殺死喀邁拉的英雄;海倫:絕世美人，引發特洛伊戰爭;墨涅拉俄斯:斯巴達國王，海倫之夫;阿伽門農:邁錫尼國王，希臘聯軍統帥;克呂泰涅斯特拉:阿伽門農之妻，聯合情人殺死丈夫;埃癸斯托斯:克呂泰涅斯特拉的情人，篡奪邁錫尼王位;俄瑞斯忒斯:阿伽門農之子，為父報仇弒母;伊萊克特拉:阿伽門農之女，策動弟弟報仇;伊菲革涅亞:阿伽門農之女，被獻祭給阿特蜜斯;阿特柔斯:阿伽門農與墨涅拉俄斯之父;珀羅普斯:坦塔洛斯之子，阿特柔斯之父;坦塔洛斯:因褻瀆諸神而在冥界受永恆折磨;尼俄伯:坦塔洛斯之女，因誇耀子女而失去全部孩子;阿基里斯:希臘第一勇士，唯一的弱點是腳踵;帕特羅克洛斯:阿基里斯最親密的戰友;珀琉斯:阿基里斯之父，與忒提斯結婚;埃阿斯:僅次於阿基里斯的希臘勇士;奧德修斯:伊薩卡國王，以智謀聞名，歷經十年返鄉;佩涅洛佩:奧德修斯之妻，忠貞等候二十年;特勒馬科斯:奧德修斯之子;瑙西卡:斐亞克斯公主，救助漂流的奧德修斯;涅斯托爾:皮洛斯的老國王，以智慧著稱;狄奧墨德斯:阿爾戈斯勇士，曾傷及阿芙羅黛蒂與阿瑞斯;帕里斯:特洛伊王子，將金蘋果判給阿芙羅黛蒂;普里阿摩斯:特洛伊國王;赫卡柏:普里阿摩斯之妻;赫克特:特洛伊第一勇士，被阿基里斯所殺;安德洛瑪刻:赫克特之妻;卡珊德拉:特洛伊公主，能預言卻無人相信;埃涅阿斯:特洛伊英雄，阿芙羅黛蒂之子，日後建立羅馬血脈;安基塞斯:埃涅阿斯之父;伊底帕斯:底比斯國王，不知情地弒父娶母;拉伊奧斯:底比斯國王，伊底帕斯之父;伊俄卡斯忒:底比斯王后，伊底帕斯的母親與妻子;克瑞翁:伊俄卡斯忒之弟，底比斯的攝政;安提岡妮:伊底帕斯之女，違令埋葬兄長;波呂尼刻斯:伊底帕斯之子，進攻底比斯;厄忒俄克勒斯:伊底帕斯之子，與兄弟互相殘殺;西西弗斯:科林斯國王，受罰永遠推石上山;阿克泰翁:獵人，因窺見阿特蜜斯沐浴而被變成鹿;達芙妮:被阿波羅追逐而化為月桂樹的仙女;彌達斯:弗里吉亞國王，點物成金;馬爾緒阿斯:與阿波羅比賽吹笛而落敗的薩堤爾;阿拉克尼:挑戰雅典娜織藝而被變成蜘蛛的少女;皮格馬利翁:愛上自己雕像的塞浦路斯國王;伊娥:被宙斯所愛、遭希拉變成母牛的少女;法厄同:赫利俄斯之子，駕駛日車失控而墜亡"
+  },
+  {
+    key:"norse",pfx:"n-",container:"v-norse",
+    demoHub:"奧丁",demoPeer:"海姆達爾",
+    title:"北歐神話與<b>友誼悖論</b>",
+    lead:"收錄阿薩神族、華納神族、巨人、怪物、矮人與《沃爾松薩迦》英雄。抽人驗證奧丁與洛基如何拉高整體朋友均值。",
+    stageLabel:"北歐神話關係網",canvasLabel:"北歐神話人物關係網路圖",
+    srcPrefix:"陣營：",unit:"人物",tableCol:"人物",
+    defaultSrc:"英雄與凡人",defaultCol:"#3d8a96",
+    legendTitle:"陣營色：",
+    legend:[["阿薩神族","#c0508c"],["華納神族","#4f7cb8"],["巨人與原初存在","#8b6b4a"],["怪物與神獸","#7a5cc4"],["矮人、命運與英靈","#8a8f3a"],["英雄與凡人","#3d8a96"]],
+    hint:"朋友關係依親屬、戀人、盟友、宿敵與同伴整理。抽選不會重複，點選朋友姓名可直接切換檢視。",
+    whyHub:"像奧丁、洛基這樣的人脈中心會出現在許多人的朋友名單裡，被「數到」的次數遠多於人緣冷清的人。奧丁本人是反例，但整體平均仍明確符合友誼悖論。",
+    whyNote:"依通行《詩體埃達》、《散文埃達》與《沃爾松薩迦》簡化，收錄 {N} 位人物、{E} 段友誼，並非完整名單。",
+    raw:"奧丁:弗麗嘉,索爾,巴德爾,霍德爾,維達,瓦利,赫爾莫德,海姆達爾,洛基,提爾,布拉基,密米爾,弗蕾雅,尼約德,芬里爾,斯雷普尼爾,瓦爾基麗,愛因赫里亞,胡金,穆寧,格麗德,琳達,伊米爾,包爾,貝斯特拉,維利,維伊,尤克特拉希爾,烏爾德,海尼爾,奎斯爾,斯卡蒂,提亞齊,辛德里,布洛克,安德瓦里,西格魯德,弗爾松,西格蒙德,布倫希爾德,約爾德;索爾:西芙,約爾德,洛基,烏爾,斯露德,馬格尼,莫迪,蒂亞爾菲,洛斯克瓦,耶夢加得,赫隆尼爾,莫庫爾卡爾菲,瑟魯姆,希米爾,烏特迦洛基,海姆達爾,弗雷,辛德里,布洛克,格麗德,提爾,弗麗嘉;西芙:洛基,烏爾,辛德里,布洛克,斯露德;洛基:安格爾博達,西吉恩,納爾菲,芬里爾,耶夢加得,赫爾,斯雷普尼爾,巴德爾,霍德爾,海姆達爾,斯卡蒂,提亞齊,伊登,布拉基,弗蕾雅,弗雷,瑟魯姆,辛德里,布洛克,安德瓦里,海尼爾,提爾,蘇圖爾,烏特迦洛基;弗麗嘉:巴德爾,霍德爾,南娜,芙拉;巴德爾:南娜,霍德爾,赫爾,赫爾莫德,福爾賽蒂,瓦利;南娜:福爾賽蒂,赫爾;霍德爾:瓦利;提爾:芬里爾,加姆,希米爾;海姆達爾:弗蕾雅;布拉基:伊登;伊登:提亞齊;維達:芬里爾,格麗德;瓦利:琳達;赫爾莫德:赫爾,斯雷普尼爾;馬格尼:莫迪;海尼爾:密米爾,奎斯爾,尼約德;西吉恩:納爾菲;尼約德:斯卡蒂,弗雷,弗蕾雅;弗雷:弗蕾雅,格爾德,斯基尼爾,蘇圖爾,吉米爾;弗蕾雅:歐德,瑟魯姆,辛德里,布洛克,瓦爾基麗,愛因赫里亞;格爾德:吉米爾,斯基尼爾;斯卡蒂:提亞齊;密米爾:貝斯特拉,尤克特拉希爾;伊米爾:維利,維伊,貝斯特拉;包爾:貝斯特拉,維利,維伊;貝斯特拉:維利,維伊;芬里爾:安格爾博達,耶夢加得,赫爾,斯庫爾,哈提;耶夢加得:安格爾博達,赫爾;赫爾:安格爾博達;尼德霍格:尤克特拉希爾,拉塔托斯克;拉塔托斯克:尤克特拉希爾;斯庫爾:蘇爾,哈提;哈提:馬尼;蘇爾:馬尼;烏爾德:薇兒丹蒂,詩寇蒂,尤克特拉希爾;薇兒丹蒂:詩寇蒂,尤克特拉希爾;詩寇蒂:尤克特拉希爾,瓦爾基麗;瓦爾基麗:愛因赫里亞,布倫希爾德;辛德里:布洛克,弗雷;赫隆尼爾:莫庫爾卡爾菲;蒂亞爾菲:洛斯克瓦,烏特迦洛基;洛斯克瓦:烏特迦洛基;安德瓦里:法夫納,雷金,西格魯德;法夫納:雷金,西格魯德;雷金:西格魯德;西格魯德:布倫希爾德,古德倫,貢納爾,霍格尼,西格蒙德,弗爾松;弗爾松:西格蒙德,西格妮;西格蒙德:西格妮;布倫希爾德:古德倫,貢納爾;古德倫:貢納爾,霍格尼,阿提拉;貢納爾:霍格尼,阿提拉;霍格尼:阿提拉",
+    grp:[["阿薩神族", "#c0508c", "奧丁,弗麗嘉,索爾,西芙,洛基,巴德爾,南娜,霍德爾,提爾,海姆達爾,布拉基,伊登,維達,瓦利,烏爾,福爾賽蒂,赫爾莫德,馬格尼,莫迪,斯露德,海尼爾,西吉恩,納爾菲,芙拉"], ["華納神族", "#4f7cb8", "尼約德,弗雷,弗蕾雅,奎斯爾,歐德"], ["巨人與原初存在", "#8b6b4a", "伊米爾,包爾,貝斯特拉,維利,維伊,密米爾,蘇圖爾,斯卡蒂,提亞齊,格爾德,斯基尼爾,吉米爾,瑟魯姆,赫隆尼爾,希米爾,烏特迦洛基,安格爾博達,莫庫爾卡爾菲,約爾德,格麗德,琳達,蘇爾,馬尼"], ["怪物與神獸", "#7a5cc4", "芬里爾,耶夢加得,赫爾,斯雷普尼爾,尼德霍格,拉塔托斯克,斯庫爾,哈提,加姆,胡金,穆寧,法夫納"], ["矮人、命運與英靈", "#8a8f3a", "辛德里,布洛克,安德瓦里,雷金,烏爾德,薇兒丹蒂,詩寇蒂,尤克特拉希爾,瓦爾基麗,愛因赫里亞"]],
+    bio:"奧丁:阿薩神族之主，以一隻眼睛換取智慧，統領瓦爾哈拉的英靈;弗麗嘉:奧丁之妻，婚姻與預言女神，巴德爾之母;索爾:雷神，揮舞妙爾尼爾戰鎚，是諸神對抗巨人的主力;西芙:索爾之妻，以一頭金色長髮聞名;洛基:亦神亦巨人的惡作劇者，與奧丁結為義兄弟，最終在諸神黃昏站到敵方;巴德爾:奧丁與弗麗嘉之子，光明與美善之神，被槲寄生箭矢殺死;南娜:巴德爾之妻，在丈夫火葬時悲痛而死;霍德爾:盲眼之神，被洛基誘騙而誤殺兄長巴德爾;提爾:戰神與誓約守護者，為縛住芬里爾而失去右手;海姆達爾:彩虹橋的守衛，目力與聽力極為敏銳，諸神黃昏時與洛基同歸於盡;布拉基:詩歌之神，伊登之夫;伊登:守護青春蘋果的女神，布拉基之妻;維達:沉默之神，奧丁之子，諸神黃昏中為父報仇殺死芬里爾;瓦利:奧丁之子，出生不久便殺死霍德爾為巴德爾復仇;烏爾:索爾的繼子，箭術與滑雪之神;福爾賽蒂:巴德爾之子，正義與調停之神;赫爾莫德:奧丁之子，奉命騎斯雷普尼爾前往冥界尋回巴德爾;馬格尼:索爾之子，名字意為力量，諸神黃昏後繼承妙爾尼爾;莫迪:索爾之子，名字意為勇氣，諸神黃昏後繼承妙爾尼爾;斯露德:索爾與西芙之女，名字意為力量;海尼爾:曾與奧丁、洛基同行的阿薩神，在神族戰爭後被送往華納神族當人質;西吉恩:洛基之妻，洛基被縛時持碗承接蛇的毒液;納爾菲:洛基與西吉恩之子，在眾神懲罰洛基時遭牽連而死;芙拉:弗麗嘉的侍女，替她保管首飾箱;尼約德:海神與航海之神，華納神族成員，以人質身分來到阿薩神族，弗雷與弗蕾雅之父;弗雷:豐饒與和平之神，為了娶格爾德而交出寶劍，諸神黃昏中死於蘇圖爾之手;弗蕾雅:愛、美與戰爭女神，與奧丁平分戰死者;奎斯爾:神族和談時由眾神唾液造出的智者，死後血液被釀成詩歌蜜酒;歐德:弗蕾雅的丈夫，常常出走遠行;格爾德:巨人之女，美貌令弗雷傾倒，後來成為他的妻子;斯基尼爾:弗雷的僕人，奉命去向格爾德求婚;斯卡蒂:冬天與狩獵的女巨人，為父報仇來到阿薩園，後來嫁給尼約德;提亞齊:斯卡蒂之父，化為鷹綁架伊登，被諸神殺死;伊米爾:最初的巨人，被奧丁三兄弟殺死後，身體被用來造出世界;包爾:最早的神祇，奧丁三兄弟的祖父;貝斯特拉:巨人之女，奧丁、維利與維伊之母;維利:奧丁的兄弟，與奧丁、維伊一同殺死伊米爾;維伊:奧丁的兄弟，與奧丁、維利一同殺死伊米爾;密米爾:智慧之泉的守護者，被華納神族斬首後，奧丁仍帶著他的頭顱求教;蘇圖爾:火焰巨人，諸神黃昏時以烈火焚毀世界;吉米爾:格爾德之父，霜巨人;瑟魯姆:巨人之王，偷走索爾的戰鎚並要求娶弗蕾雅作為交換;赫隆尼爾:最強壯的巨人之一，與索爾決鬥而死;希米爾:巨人，索爾曾借他的船釣起耶夢加得;烏特迦洛基:巨人之王，以幻術戲弄索爾一行人;安格爾博達:女巨人，洛基的伴侶，芬里爾、耶夢加得與赫爾之母;約爾德:大地女神，索爾之母;格麗德:女巨人，維達之母，曾借給索爾法寶;琳達:奧丁所追求的女子，為奧丁生下瓦利;芬里爾:洛基之子的巨狼，被縛住後在諸神黃昏掙脫並吞下奧丁;耶夢加得:環繞世界的巨蛇，洛基之子，是索爾的宿敵;赫爾:洛基之女，統治與她同名的冥界;斯雷普尼爾:八足神駒，由洛基所生，是奧丁的坐騎;尼德霍格:啃噬世界樹根的龍;拉塔托斯克:在世界樹上來回傳話的松鼠，專挑撥鷹與龍;斯庫爾:追逐太陽的巨狼;哈提:追逐月亮的巨狼;蘇爾:太陽女神，被巨狼追逐;馬尼:月亮之神，蘇爾之弟;加姆:守衛冥府入口的猛犬，諸神黃昏中與提爾同歸於盡;胡金:奧丁的渡鴉，象徵思想;穆寧:奧丁的渡鴉，象徵記憶;辛德里:矮人鍛造師，與兄弟布洛克打造出妙爾尼爾等神器;布洛克:辛德里之兄，與洛基打賭鍛造神器;安德瓦里:守護黃金與魔戒的矮人，被洛基奪走寶藏後下了詛咒;法夫納:為了寶藏殺死父親而變成巨龍，被西格魯德殺死;雷金:法夫納之弟，鍛造師，撫養並唆使西格魯德屠龍;烏爾德:命運三女神之一，掌管過去;薇兒丹蒂:命運三女神之一，掌管現在;詩寇蒂:命運三女神之一，掌管未來，也是一位女武神;尤克特拉希爾:貫穿九界的世界樹，奧丁曾倒吊其上九天九夜;瓦爾基麗:奧丁的女戰士，挑選戰死者送往瓦爾哈拉;愛因赫里亞:被女武神帶到瓦爾哈拉的英靈，等待諸神黃昏;蒂亞爾菲:索爾的人類僕人，與妹妹洛斯克瓦隨行;洛斯克瓦:蒂亞爾菲之妹，索爾的人類僕人;莫庫爾卡爾菲:巨人以黏土打造的幫手，用來對付索爾;西格魯德:《沃爾松薩迦》的英雄，屠龍者，奧丁的後裔;弗爾松:西格蒙德之父，奧丁的曾孫，沃爾松家族的始祖;西格蒙德:弗爾松之子，西格魯德之父，拔出奧丁插在樹中的寶劍;西格妮:弗爾松之女，西格蒙德的雙胞胎妹妹，為家族復仇設下計畫;布倫希爾德:被奧丁懲罰沉睡的女武神，後來與西格魯德相愛;古德倫:貢納爾之妹，西格魯德之妻;貢納爾:吉烏基之子，勃艮第王，布倫希爾德之夫，西格魯德的結義兄弟;霍格尼:貢納爾之弟，與貢納爾共同謀殺西格魯德;阿提拉:匈人王，古德倫的第二任丈夫，據說殺死了貢納爾兄弟"
+  },
+  {
+    key:"egypt",pfx:"e-",container:"v-egypt",
+    demoHub:"拉",demoPeer:"巴斯特",
+    title:"埃及神話與<b>友誼悖論</b>",
+    lead:"收錄赫里奧波里斯九神、孟斐斯與底比斯諸神、八元神、冥界審判與各地守護神。抽人驗證跨神系結構下的朋友數差異。",
+    stageLabel:"埃及神話關係網",canvasLabel:"埃及神話人物關係網路圖",
+    srcPrefix:"陣營：",unit:"人物",tableCol:"人物",
+    defaultSrc:"外來與後期神祇",defaultCol:"#3d8a96",
+    legendTitle:"神系色：",
+    legend:[["拉與九神","#c0508c"],["孟斐斯與底比斯","#4f7cb8"],["原初與八元神","#8a8f3a"],["冥界與審判","#7a5cc4"],["守護與動物神","#8b6b4a"],["外來與後期","#3d8a96"]],
+    hint:"關係依神話中的親屬、配偶、盟友、宿敵與同伴整理。抽選不會重複，點選朋友姓名可直接切換檢視。",
+    whyHub:"像拉、伊西斯這樣的人脈中心會出現在許多人的朋友名單裡，被「數到」的次數遠多於人緣冷清的人。拉本人是反例，但整體平均仍明確展現友誼悖論。",
+    whyNote:"埃及神話歷時三千年、各地說法不一，本圖依通行說法簡化，收錄 {N} 位人物、{E} 段友誼，並非完整名單。",
+    raw:"拉:努恩,阿圖姆,舒,泰芙努特,蓋布,努特,哈索爾,塞赫邁特,巴斯特,瑪亞特,托特,荷魯斯,奧西里斯,伊西斯,塞特,阿佩普,阿蒙,阿頓,索貝克,克努姆,瓦吉特,奈赫貝特,阿納特,阿斯塔特,奈特,穆特;努恩:努內特,阿圖姆,荷赫,庫克,阿蒙;阿圖姆:舒,泰芙努特,阿佩普;舒:泰芙努特,蓋布,努特;泰芙努特:蓋布,努特,托特,塞赫邁特,哈索爾;蓋布:努特,奧西里斯,伊西斯,塞特,奈芙蒂斯;努特:奧西里斯,伊西斯,塞特,奈芙蒂斯,托特,哈索爾;奧西里斯:伊西斯,塞特,奈芙蒂斯,荷魯斯,阿努比斯,托特,瑪亞特,阿米特,索卡爾,阿匹斯,瑟拉皮斯,哈波克拉底,烏普奧特;伊西斯:塞特,奈芙蒂斯,荷魯斯,哈波克拉底,托特,阿努比斯,塞爾凱特,赫凱特,伊姆塞特,瑟拉皮斯,瑪亞特,貝斯,敏,哈索爾;塞特:奈芙蒂斯,荷魯斯,阿努比斯,阿佩普,托特,阿納特,阿斯塔特,索貝克,奈特,塔沃里特;奈芙蒂斯:荷魯斯,阿努比斯,哈碧;荷魯斯:哈索爾,托特,阿努比斯,伊姆塞特,哈碧,杜阿穆特夫,凱貝塞努夫,瓦吉特,奈赫貝特,索貝克,敏,哈波克拉底,烏普奧特;阿努比斯:托特,瑪亞特,阿米特,烏普奧特,巴斯特;托特:瑪亞特,塞沙特,孔蘇,阿米特;瑪亞特:阿米特;哈索爾:塞赫邁特,巴斯特,貝斯,塔沃里特;塞赫邁特:普塔,納夫圖姆,巴斯特,伊姆霍特普;普塔:納夫圖姆,伊姆霍特普,索卡爾,阿匹斯;阿匹斯:瑟拉皮斯;瑟拉皮斯:哈波克拉底;巴斯特:阿佩普;阿蒙:穆特,孔蘇,阿穆奈特,荷赫,庫克,敏,阿頓;穆特:孔蘇;荷赫:荷赫特;庫克:庫凱特;索貝克:奈特;奈特:杜阿穆特夫;克努姆:赫凱特,薩提斯,阿努凱特;薩提斯:阿努凱特;塞爾凱特:阿佩普,凱貝塞努夫;貝斯:塔沃里特;瓦吉特:奈赫貝特;阿納特:阿斯塔特;阿穆奈特:阿蒙",
+    grp:[["拉與赫里奧波里斯九神", "#c0508c", "拉,阿圖姆,舒,泰芙努特,蓋布,努特,奧西里斯,伊西斯,塞特,奈芙蒂斯,荷魯斯"], ["孟斐斯與底比斯諸神", "#4f7cb8", "普塔,納夫圖姆,塞赫邁特,伊姆霍特普,索卡爾,阿匹斯,阿蒙,穆特,孔蘇,敏,阿頓,克努姆,赫凱特,薩提斯,阿努凱特"], ["原初之水與八元神", "#8a8f3a", "努恩,努內特,荷赫,荷赫特,庫克,庫凱特,阿穆奈特"], ["冥界與審判", "#7a5cc4", "阿努比斯,托特,瑪亞特,塞沙特,阿米特,烏普奧特,伊姆塞特,哈碧,杜阿穆特夫,凱貝塞努夫"], ["守護神與動物神", "#8b6b4a", "阿佩普,巴斯特,哈索爾,塞爾凱特,貝斯,塔沃里特,瓦吉特,奈赫貝特,索貝克,奈特"]],
+    bio:"拉:太陽神與眾神之王，每日乘太陽船橫越天空，夜間穿過冥界;努恩:原初之水，萬物誕生前的混沌;努內特:努恩的女性對應，同樣象徵原初之水;阿圖姆:赫里奧波里斯的創世神，自原初之水中自行誕生，象徵落日;舒:空氣之神，將天空與大地分開;泰芙努特:濕氣與雨水女神，舒的妹妹與妻子;蓋布:大地之神，努特之夫;努特:天空女神，身體覆蓋大地，每晚吞下太陽;奧西里斯:冥界之王與重生之神，被塞特殺害後由伊西斯復活;伊西斯:魔法與母性女神，奧西里斯之妻，荷魯斯之母;塞特:沙漠、風暴與混亂之神，殺害兄長奧西里斯，卻也在太陽船上守護拉對抗阿佩普;奈芙蒂斯:哀悼與守護女神，塞特之妻，與伊西斯是姊妹;荷魯斯:鷹首的天空之神，為父報仇並與塞特爭奪王位，是法老的守護神;哈波克拉底:希臘化時代對幼年荷魯斯的稱呼，常以手指放在唇邊的孩童形象出現;阿努比斯:胡狼頭的防腐與葬禮之神，引導亡魂;哈索爾:愛、音樂與喜悅女神，常以母牛形象出現，也是拉之眼;托特:朱鷺頭的智慧、文字與月亮之神，眾神的書記官;瑪亞特:真理、秩序與正義女神，以羽毛為象徵，用來秤量亡者的心臟;塞沙特:書寫與計算女神，托特的伴侶或女兒;塞赫邁特:獅首的戰爭與瘟疫女神，拉之眼的凶猛形態;巴斯特:貓女神，家庭與生育的守護者;普塔:孟斐斯的創世神與工匠之神，以思想與言語創造世界;納夫圖姆:蓮花之神，普塔與塞赫邁特之子;伊姆霍特普:本是建築師，後來被奉為醫藥之神，普塔之子;索卡爾:孟斐斯的鷹首冥界之神，後來與普塔和奧西里斯結合;阿匹斯:孟斐斯的聖牛，普塔的化身;瑟拉皮斯:托勒密王朝創造的混合神，結合奧西里斯與阿匹斯;阿蒙:底比斯主神，後與拉結合為阿蒙拉，成為眾神之王;穆特:阿蒙之妻，底比斯三聯神的母神;孔蘇:月神，阿蒙與穆特之子，名字意為旅行者;阿穆奈特:阿蒙的女性對應，八元神之一;荷赫:無限之神，八元神之一;荷赫特:荷赫的女性對應;庫克:黑暗之神，八元神之一;庫凱特:庫克的女性對應;敏:生育與豐收之神，常與荷魯斯及阿蒙結合;阿頓:太陽圓盤，在阿肯那頓改革時被奉為唯一的神;索貝克:鱷魚神，掌管尼羅河水與豐饒，常與荷魯斯及拉結合;奈特:戰爭與編織女神，傳說在創世時就已存在;克努姆:羊首的尼羅河源頭之神，在陶輪上捏塑人類;赫凱特:蛙首的生育女神，也是助產之神;薩提斯:象島的尼羅河氾濫女神，克努姆之妻;阿努凱特:象島三聯神之一，尼羅河女神;阿佩普:黑暗與混亂的巨蛇，每夜攻擊拉的太陽船;塞爾凱特:蠍子女神，治療毒蠍咬傷，守護亡者;伊姆塞特:荷魯斯四子之一，守護肝臟，受伊西斯庇護;哈碧:荷魯斯四子之一，守護肺臟，受奈芙蒂斯庇護;杜阿穆特夫:荷魯斯四子之一，守護胃，受奈特庇護;凱貝塞努夫:荷魯斯四子之一，守護腸，受塞爾凱特庇護;阿米特:吞噬亡魂的怪物，鱷頭、獅身、河馬後腿，守候在審判之側;瓦吉特:下埃及的眼鏡蛇女神，法老王冠上的聖蛇;奈赫貝特:上埃及的禿鷲女神;阿納特:源自迦南的戰爭女神，被埃及人納入神系;阿斯塔特:源自近東的女神，被視為拉之女與塞特的配偶;貝斯:侏儒形象的守護神，保護家庭與孕婦;塔沃里特:河馬形象的生育與孕婦守護女神;烏普奧特:狼首或胡狼頭的開路之神，與阿努比斯相近"
+  },
+  {
+    key:"shuihu",pfx:"s-",container:"v-shuihu",
+    demoHub:"宋江",demoPeer:"李師師",
+    title:"梁山好漢與<b>友誼悖論</b>",
+    lead:"收錄《水滸傳》及《水滸後傳》、《蕩寇志》、《金瓶梅》人物關係。抽人檢視宋江等核心人物如何支撐整個江湖人脈。",
+    stageLabel:"梁山關係網",canvasLabel:"水滸傳人物關係網路圖",
+    srcPrefix:"出處：",unit:"好漢",tableCol:"好漢",
+    defaultSrc:"水滸傳",defaultCol:"#4f7cb8",
+    legendTitle:"出處色：",
+    legend:[["水滸傳","#4f7cb8"],["金瓶梅","#c0508c"],["水滸後傳","#7a5cc4"],["蕩寇志","#8b6b4a"]],
+    hint:"關係依結義、師徒、同鄉、夥伴與盟友整理。抽選不會重複，點選朋友姓名可直接切換檢視。",
+    whyHub:"像宋江這樣的人脈中心會出現在許多人的朋友名單裡，被「數到」的次數遠多於人緣冷清的人。宋江本人是反例，但整體平均仍明確展現友誼悖論。",
+    whyNote:"依小說情節簡化，收錄 {N} 位人物、{E} 段友誼，涵蓋水滸傳及其後傳、蕩寇志、金瓶梅，並非完整名單。",
+    raw:"宋江:吳用,花榮,柴進,武松,李逵,戴宗,晁蓋,盧俊義,秦明,朱仝,雷橫,李俊,燕青,劉唐,石秀,楊雄,張順,呼延灼,史進,公孫勝,李應,穆弘,關勝,林沖,董平,張清,扈三娘,王英;吳用:晁蓋,公孫勝,劉唐,阮小二,阮小五,阮小七,盧俊義,戴宗,李逵;晁蓋:劉唐,公孫勝,阮小二,阮小五,阮小七,林沖;林沖:魯智深,柴進;魯智深:史進,武松,楊志,張青;武松:柴進,施恩,張青,孫二娘;張青:孫二娘;李逵:戴宗,燕青,李俊,張順;燕青:盧俊義;秦明:花榮;呼延灼:關勝,徐寧;時遷:徐寧,石秀,楊雄;石秀:楊雄;楊志:索超;董平:張清;朱仝:雷橫;李俊:張順,張橫,阮小七,穆弘;張順:張橫,阮小七,穆弘;扈三娘:王英;李應:柴進"+";"+"朱武:陳達,楊春,史進,宋江,樊瑞;陳達:楊春,史進;史進:王進,李忠;李忠:周通,魯智深;王倫:杜遷,宋萬,朱貴,林沖;杜遷:宋萬,朱貴;宋萬:朱貴;朱貴:林沖,晁蓋,宋江,朱富;白勝:晁蓋,吳用,公孫勝;孔明:孔亮,宋江,武松;孔亮:宋江;宋清:宋江,柴進;鄒淵:鄒潤,孫立,顧大嫂,解珍,解寶;孫立:孫新,顧大嫂,樂和,解珍,解寶;孫新:顧大嫂,解珍,解寶,樂和;顧大嫂:解珍,解寶;解珍:解寶;黃信:秦明,花榮,燕順;燕順:王英,鄭天壽,宋江;鄭天壽:王英;薛永:宋江,李俊,穆弘,侯健;李雲:朱富,朱仝;蔡福:蔡慶,盧俊義,燕青;湯隆:徐寧,時遷,魯智深;蔣敬:馬麟,陶宗旺,宋江;馬麟:陶宗旺;凌振:呼延灼,宋江;安道全:張順,宋江;皇甫端:段景住,宋江;蕭讓:金大堅,宋江,吳用;童威:童猛,李俊,孟康;童猛:李俊;孟康:李俊;侯健:宋江;郝思文:關勝,宣贊;宣贊:關勝;單廷珪:魏定國,關勝;魏定國:關勝;彭玘:韓滔,呼延灼;韓滔:呼延灼;樊瑞:項充,李袞,鮑旭,宋江;項充:李袞,宋江;鮑旭:李逵,焦挺;焦挺:李逵;朱富:李逵;王定六:張順,宋江;郁保四:段景住,宋江;杜興:李應,盧俊義,燕青;曹正:林沖,魯智深,楊志,張青;龔旺:丁得孫,張清;丁得孫:張清;裴宣:宋江;楊林:燕青,宋江;李立:宋江,張橫;張橫:宋江;瓊英:張清,董平;武大郎:武松,潘金蓮,鄆哥;鄆哥:武松;西門慶:潘金蓮,王婆,應伯爵,謝希大,花子虛,祝日念,孫天化,常時節,吳典恩,雲理守,白賚光,吳月娘,李瓶兒,龐春梅,孟玉樓,李嬌兒,孫雪娥,陳經濟,蔡京,夏提刑,韓道國;潘金蓮:王婆,龐春梅,孟玉樓,陳經濟;吳月娘:孟玉樓,李嬌兒,孫雪娥;李瓶兒:花子虛,蔣竹山;花子虛:應伯爵,謝希大,祝日念,孫天化;應伯爵:謝希大,祝日念,孫天化,常時節,吳典恩,雲理守,白賚光;謝希大:祝日念,孫天化,常時節;祝日念:孫天化,常時節;陳經濟:龐春梅;夏提刑:蔡京;韓道國:應伯爵;蔡京:高俅,童貫,楊戩,宋徽宗;童貫:高俅,楊戩;楊戩:高俅;高俅:高衙內,陸謙,富安,宋徽宗;高衙內:陸謙,富安;陸謙:林沖,富安;李小二:林沖;洪教頭:柴進;宋徽宗:李師師,童貫,楊戩;李師師:宋江,燕青,宿元景;宿元景:宋江;閻婆惜:宋江,張文遠,閻婆;張文遠:閻婆;閻婆:宋江;潘巧雲:楊雄,石秀,裴如海,迎兒;裴如海:迎兒;李固:賈氏,盧俊義;張都監:張團練,蔣門神;張團練:蔣門神;方臘:石寶,鄧元覺,方天定;石寶:方天定;田虎:喬道清,孫安,田豹;喬道清:孫安;王慶:段三娘,李助,龐元;李俊:費保,倪雲,狄成,柴桂,花逢春,燕青,樂和,戴宗;費保:倪雲,狄成,卜青,薛燦;倪雲:狄成,卜青,薛燦;狄成:卜青,薛燦;燕青:許貫忠,蕭嘉穗,徐晟;蕭嘉穗:徐晟,樂和,許貫忠,阮小七;許貫忠:徐晟;柴桂:柴進,花逢春;花逢春:花榮,童威,童猛;阮小七:李俊;陳希真:陳麗卿,劉廣,祝永清,雲天彪,張叔夜;陳麗卿:祝永清,劉慧娘,劉廣;劉慧娘:祝永清;雲天彪:雲龍,雲麟,張叔夜,祝永清;雲龍:雲麟;張叔夜:宋江",
+    grp:[["金瓶梅","#c0508c","西門慶,潘金蓮,吳月娘,李瓶兒,龐春梅,孟玉樓,李嬌兒,孫雪娥,陳經濟,應伯爵,謝希大,花子虛,祝日念,孫天化,常時節,吳典恩,雲理守,白賚光,夏提刑,蔣竹山,韓道國"],["水滸後傳","#7a5cc4","費保,倪雲,狄成,卜青,薛燦,柴桂,花逢春,許貫忠,蕭嘉穗,徐晟"],["蕩寇志","#8b6b4a","陳希真,陳麗卿,劉慧娘,雲天彪,雲龍,雲麟,祝永清,劉廣"]],
+    bio:"宋江:綽號及時雨，鄆城縣押司，後成為梁山之主，接受招安;吳用:智多星，秀才出身的梁山軍師;晁蓋:托塔天王，東溪村保正，梁山前任首領;盧俊義:玉麒麟，大名府富豪，槍棒天下無對;公孫勝:入雲龍，道士，能呼風喚雨;關勝:大刀，關羽後人，五虎將之首;林沖:豹子頭，禁軍槍棒教頭，遭高俅陷害而上梁山;秦明:霹靂火，青州指揮使，性情急躁;呼延灼:雙鞭將，以連環馬攻梁山，兵敗後歸降;花榮:小李廣，神射手，清風寨副知寨;柴進:小旋風，後周皇族後裔，廣結天下好漢;李應:撲天鵰，獨龍岡李家莊莊主;朱仝:美髯公，鄆城縣都頭，義釋晁蓋;魯智深:花和尚，原為提轄，拳打鎮關西後出家;武松:行者，景陽岡打虎，為兄報仇殺西門慶;董平:雙槍將，東平府兵馬都監;張清:沒羽箭，飛石絕技;楊志:青面獸，楊家將後人，押送生辰綱失手;徐寧:金槍手，禁軍教頭，以鉤鐮槍聞名;索超:急先鋒，大名府猛將;戴宗:神行太保，江州押牢節級;劉唐:赤髮鬼，劫生辰綱的七星之一;李逵:黑旋風，使雙斧，對宋江忠心耿耿;史進:九紋龍，史家莊少主，師從王進;穆弘:沒遮攔，揭陽鎮富戶;雷橫:插翅虎，鄆城縣都頭;李俊:混江龍，潯陽江好漢，後傳中成為暹羅國主;阮小二:立地太歲，石碣村漁夫，阮氏三雄之長;阮小五:短命二郎，阮氏三雄之二;阮小七:活閻羅，阮氏三雄之幼;張橫:船火兒，潯陽江艄公，張順之兄;張順:浪裡白條，水性極佳;燕青:浪子，盧俊義家僕，通曉百藝;王英:矮腳虎，與扈三娘結為夫妻;扈三娘:一丈青，女將，扈家莊千金;孫二娘:母夜叉，十字坡酒店老闆娘;張青:菜園子，孫二娘之夫;施恩:金眼彪，孟州牢城營管營之子;時遷:鼓上蚤，盜竊高手;石秀:拚命三郎，楊雄的結義兄弟;楊雄:病關索，薊州兩院押牢;朱武:神機軍師，少華山首領;王倫:白衣秀士，梁山原首領，被林沖所殺;朱貴:旱地忽律，梁山酒店負責接應;白勝:白日鼠，賣酒，參與劫生辰綱;宋清:鐵扇子，宋江之弟;孫立:病尉遲，登州兵馬提轄;顧大嫂:母大蟲，孫新之妻;解珍:雙尾蠍，登州獵戶;樂和:鐵叫子，擅唱歌;黃信:鎮三山，青州指揮使;樊瑞:混世魔王，擅使妖法;安道全:神醫，建康府名醫;蔣敬:神算子，梁山管帳的會計;凌振:轟天雷，砲手;高俅:宋徽宗寵臣，太尉，以蹴鞠發跡，迫害林沖;蔡京:宋徽宗時期的權臣;童貫:宦官，掌握軍權;楊戩:宦官，與蔡京、高俅、童貫並稱四大奸臣;宋徽宗:北宋皇帝，沉迷藝術;李師師:汴京名妓，與宋徽宗往來;宿元景:太尉，奉詔招安梁山;高衙內:高俅養子，覬覦林沖之妻;陸謙:林沖舊友，受高衙內指使出賣他;閻婆惜:宋江外室，被宋江所殺;武大郎:武松之兄，賣炊餅;鄆哥:賣梨少年，協助武大捉姦;西門慶:清河縣富商，《金瓶梅》主角;潘金蓮:武大郎之妻，後為西門慶第五妾;王婆:開茶坊，撮合西門慶與潘金蓮;吳月娘:西門慶正妻;李瓶兒:花子虛之妻，後嫁西門慶;龐春梅:潘金蓮的丫鬟;孟玉樓:西門慶第三妾;應伯爵:西門慶十兄弟之一，最善幫閒;謝希大:西門慶十兄弟之一;花子虛:西門慶十兄弟之一，李瓶兒原夫;陳經濟:西門慶女婿，與潘金蓮、龐春梅有染;陳希真:《蕩寇志》主角，原為武官，立志剿滅梁山;陳麗卿:陳希真之女，武藝高強;張叔夜:濟州知州，招降宋江;費保:《水滸後傳》太湖好漢，與李俊同赴海外;蕭嘉穗:《水滸後傳》人物，精通兵法;許貫忠:隱士，燕青的友人;徐晟:《水滸後傳》人物，徐寧之子;柴桂:柴進之子;花逢春:花榮之子",
+    bioFallback:(src,d)=>`《${src}》人物，有 ${d} 位朋友`
+  }
+];
+
+  function mountStoryNetwork(cfg) {
+    const PFX = cfg.pfx, KEY = cfg.key;
+    const el = document.getElementById(cfg.container);
+    const legHtml = cfg.legend.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+
+    const fNames = [], fAdj = [], fEdges = [], fIdx = {};
+    const getId = n => { if (!(n in fIdx)) { fIdx[n] = fNames.length; fNames.push(n); fAdj.push(new Set()); } return fIdx[n]; };
+    cfg.raw.split(";").forEach(s => {
+      const [a, b] = s.split(":"); if (!b) return;
+      b.split(",").forEach(x => {
+        const i = getId(a), j = getId(x);
+        if (!fAdj[i].has(j)) { fAdj[i].add(j); fAdj[j].add(i); fEdges.push([i, j]); }
+      });
+    });
+    // 主連通分量
+    (function(){
+      const seen = new Set([0]), q = [0];
+      while (q.length) { const u = q.pop(); fAdj[u].forEach(v => { if (!seen.has(v)) { seen.add(v); q.push(v); } }); }
+      if (seen.size === fNames.length) return;
+      const old = fNames.slice(), oe = fEdges.slice(), map = {};
+      fNames.length = 0; fAdj.length = 0; fEdges.length = 0;
+      old.forEach((n, i) => { if (seen.has(i)) { map[i] = fNames.length; fNames.push(n); fAdj.push(new Set()); } });
+      oe.forEach(([a, b]) => { if (a in map && b in map) { fAdj[map[a]].add(map[b]); fAdj[map[b]].add(map[a]); fEdges.push([map[a], map[b]]); } });
+    })();
+
+    const fN = fNames.length, fDeg = fAdj.map(s => s.size);
+    const grpSets = cfg.grp.map(g => [g[0], g[1], new Set(g[2].split(","))]);
+    const grp = n => grpSets.find(g => g[2].has(n));
+    const fSRC = fNames.map(n => grp(n) ? grp(n)[0] : cfg.defaultSrc);
+    const fCOL = fNames.map(n => grp(n) ? grp(n)[1] : cfg.defaultCol);
+    const BIOS = {}; cfg.bio.split(";").forEach(s => { const k = s.indexOf(":"); if (k > 0) BIOS[s.slice(0, k)] = s.slice(k + 1); });
+
+    function layoutStory(gN, gEdges) {
+      const deg = Array(gN).fill(0);
+      gEdges.forEach(([a, b]) => { deg[a]++; deg[b]++; });
+      const order = Array.from({ length: gN }, (_, i) => i).sort((a, b) => deg[b] - deg[a] || a - b);
+      const pts = Array.from({ length: gN }, () => ({ x: .5, y: .5 }));
+      let offset = 0, ring = 0;
+      while (offset < gN) {
+        const cap = ring === 0 ? 1 : Math.max(8, ring * 12);
+        const cnt = Math.min(cap, gN - offset);
+        const radius = ring === 0 ? 0 : Math.min(.94, .14 + ring * .115);
+        for (let j = 0; j < cnt; j++) {
+          const i = order[offset + j];
+          const ang = (2 * Math.PI * j / cnt) + (ring % 2) * Math.PI / cnt;
+          pts[i] = { x: .5 + radius * Math.cos(ang), y: .5 + radius * Math.sin(ang) };
+        }
+        offset += cnt; ring++;
+      }
+      return pts;
+    }
+
+    function buildCore() {
+      const targetN = Math.min(25, fN);
+      const byDeg = fDeg.map((d, i) => i).sort((a, b) => fDeg[b] - fDeg[a]);
+      const hubI = fNames.indexOf(cfg.demoHub) >= 0 ? fNames.indexOf(cfg.demoHub) : byDeg[0];
+      const peerI = fNames.indexOf(cfg.demoPeer);
+      const keep = new Set([hubI]);
+      const bridge = (start, maxAdd) => {
+        if (start < 0 || keep.has(start)) return true;
+        const par = new Map([[start, -1]]), q = [start]; let hit = -1;
+        while (q.length && hit < 0) {
+          const u = q.shift();
+          for (const v of fAdj[u]) {
+            if (keep.has(v)) { par.set(v, u); hit = v; break; }
+            if (!par.has(v)) { par.set(v, u); q.push(v); }
+          }
+        }
+        if (hit < 0) return false;
+        const path = []; let cur = par.get(hit);
+        while (cur >= 0) { path.push(cur); cur = par.get(cur); }
+        if (keep.size + path.length > maxAdd) return false;
+        path.forEach(x => keep.add(x)); return true;
+      };
+      if (peerI >= 0) bridge(peerI, targetN);
+      const hubsInCore = [hubI];
+      for (const h of byDeg.slice(0, 8)) { if (h !== hubI && bridge(h, 14)) hubsInCore.push(h); }
+      const pools = hubsInCore.map(h => [...fAdj[h]].filter(v => !keep.has(v)).sort((a, b) => fDeg[a] - fDeg[b]));
+      let added = true;
+      while (keep.size < targetN && added) {
+        added = false;
+        for (let p = 0; p < pools.length && keep.size < targetN; p++) {
+          while (pools[p].length && keep.has(pools[p][0])) pools[p].shift();
+          if (pools[p].length) { keep.add(pools[p].shift()); added = true; }
+        }
+      }
+      const list = [...keep], map = {};
+      const cNames = [], cAdj = [], cEdges = [], cSRC = [], cCOL = [];
+      list.forEach((oi, ni) => { map[oi] = ni; cNames.push(fNames[oi]); cAdj.push(new Set()); cSRC.push(fSRC[oi]); cCOL.push(fCOL[oi]); });
+      fEdges.forEach(([a, b]) => { if (a in map && b in map) { cAdj[map[a]].add(map[b]); cAdj[map[b]].add(map[a]); cEdges.push([map[a], map[b]]); } });
+      const cDeg = cAdj.map(s => s.size);
+      return { N: cNames.length, names: cNames, adj: cAdj, edges: cEdges, deg: cDeg, SRC: cSRC, SRCCOL: cCOL, topHubs: new Set(cDeg.map((d, i) => i).sort((a, b) => cDeg[b] - cDeg[a]).slice(0, 7)), P: layoutStory(cNames.length, cEdges) };
+    }
+
+    const fullGraph = { N: fN, names: fNames, adj: fAdj, edges: fEdges, deg: fDeg, SRC: fSRC, SRCCOL: fCOL, topHubs: new Set(fDeg.map((d, i) => i).sort((a, b) => fDeg[b] - fDeg[a]).slice(0, 7)), P: layoutStory(fN, fEdges) };
+    const coreGraph = buildCore();
+
+    el.innerHTML = `
+      <div class="cue">
+        <span id="${PFX}cue-txt">精簡短版（25 人核心圈）</span>
+        <span class="cue-bench" id="${PFX}cur-bf"></span>
+      </div>
+      <div class="grid lab">
+        <section class="stage story-stage" aria-label="${cfg.stageLabel}">
+          <div class="story-bar">
+            <div class="seg-toggle" role="group" aria-label="網路視角切換">
+              <button type="button" id="${PFX}m-core" aria-pressed="true">精簡短版（${coreGraph.N} 人）</button>
+              <button type="button" id="${PFX}m-full" aria-pressed="false">完整長版（${fN} 人）</button>
+            </div>
+            <div class="demo-pair">
+              <span>一鍵對比：</span>
+              <button type="button" class="demo-btn hub" id="${PFX}dh">樞紐：${cfg.demoHub}</button>
+              <button type="button" class="demo-btn peer" id="${PFX}dp">一般：${cfg.demoPeer}</button>
+            </div>
+          </div>
+          <div style="position:relative">
+            <canvas id="${PFX}cv" role="img" aria-label="${cfg.canvasLabel}"></canvas>
+            <div class="zb">
+              <button type="button" class="alt" id="${PFX}zi" aria-label="放大">＋</button>
+              <button type="button" class="alt" id="${PFX}zo" aria-label="縮小">－</button>
+              <button type="button" class="alt" id="${PFX}zr" aria-label="重置視角" style="font-size:12px">重置</button>
+            </div>
+          </div>
+          <div class="bar">
+            <button type="button" id="${PFX}b1">🎲 抽選人物</button>
+            <button type="button" id="${PFX}b10" class="alt">快速連抽十次</button>
+            <input id="${PFX}pk" list="${PFX}pl" placeholder="輸入或選取人物" autocomplete="off"><datalist id="${PFX}pl"></datalist>
+            <button type="button" id="${PFX}go" class="alt">選取</button>
+            <button type="button" id="${PFX}rs" class="alt">清除</button>
+          </div>
+          <div class="legend"><span>${cfg.legendTitle}</span>${legHtml}<span>｜</span><span><i style="background:var(--seal)"></i>抽中者</span><span><i style="background:var(--jade)"></i>朋友較多</span><span><i style="background:var(--amb)"></i>朋友較少</span></div>
+        </section>
+
+        <div class="card">
+          <div class="panel-tabs" role="tablist">
+            <button type="button" role="tab" id="${PFX}tab-single" aria-selected="true">本次抽樣</button>
+            <button type="button" role="tab" id="${PFX}tab-cumul" aria-selected="false">累積紀錄 <span class="tab-cnt" id="${PFX}cnt">0</span></button>
+          </div>
+          <section id="${PFX}pane-single" aria-live="polite">
+            <p class="note" id="${PFX}src" style="margin:0"></p>
+            <p class="name" id="${PFX}nm">尚未抽選</p>
+            <div id="${PFX}rs-box" hidden>
+              <div class="row"><span>他的朋友數</span><div class="trk"><div class="fill" id="${PFX}f1" style="background:var(--seal)"></div></div><b id="${PFX}v1"></b></div>
+              <div class="row"><span>朋友的平均</span><div class="trk"><div class="fill" id="${PFX}f2" style="background:var(--jade)"></div></div><b id="${PFX}v2"></b></div>
+              <div class="verdict" id="${PFX}vd"></div>
+              <div class="chips" id="${PFX}ch"></div>
+              <p class="bio" id="${PFX}bio"></p>
+            </div>
+            <p class="note" id="${PFX}hint">${cfg.hint}</p>
+          </section>
+          <section id="${PFX}pane-cumul" hidden>
+            <div class="sum">
+              <div><strong id="${PFX}sn">0</strong><small>抽選次數</small></div>
+              <div><strong id="${PFX}sa">–</strong><small>樣本平均</small></div>
+              <div><strong id="${PFX}sb" style="color:var(--jade)">–</strong><small>朋友平均</small></div>
+            </div>
+            <div class="verdict" id="${PFX}sv">抽幾次之後，這裡會顯示累積趨勢。</div>
+            <div class="tw scroll"><table><thead><tr><th>${cfg.tableCol}</th><th>朋友數</th><th>朋友均值</th><th>符合悖論</th></tr></thead><tbody id="${PFX}tb"></tbody></table></div>
+          </section>
+        </div>
+      </div>`;
+
+    const $ = q => document.getElementById(PFX + q);
+    const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+    let mode = "core", N = 0, names = [], adj = [], edges = [], deg = [], SRC = [], SRCCOL = [], topHubs = new Set(), P = [], maxDeg = 1;
+    let sel = -1, hov = -1, flash = -1, shown = 0, friends = [], busy = false, rec = [], drawn = new Set();
+    const view = { k: 1, tx: 0, ty: 0 }; let lastPos = [];
+
+    const setTab = t => {
+      $("tab-single").setAttribute("aria-selected", t === "single");
+      $("tab-cumul").setAttribute("aria-selected", t === "cumul");
+      $("pane-single").hidden = t !== "single";
+      $("pane-cumul").hidden = t !== "cumul";
+    };
+    $("tab-single").onclick = () => setTab("single");
+    $("tab-cumul").onclick = () => setTab("cumul");
+
+    function setMode(m) {
+      if (busy) return;
+      mode = m;
+      const g = m === "core" ? coreGraph : fullGraph;
+      N = g.N; names = g.names; adj = g.adj; edges = g.edges; deg = g.deg; SRC = g.SRC; SRCCOL = g.SRCCOL; topHubs = g.topHubs; P = g.P; maxDeg = Math.max(1, ...deg);
+      rec = []; drawn = new Set(); sel = -1; hov = -1; flash = -1; shown = 0; friends = [];
+      view.k = 1; view.tx = view.ty = 0;
+      $("m-core").setAttribute("aria-pressed", m === "core");
+      $("m-full").setAttribute("aria-pressed", m === "full");
+      $("nm").textContent = "尚未抽選"; $("src").textContent = ""; $("rs-box").hidden = true; $("hint").hidden = false;
+      $("pl").innerHTML = names.map((n, i) => [n, deg[i]]).sort((a, b) => b[1] - a[1]).map(x => `<option value="${x[0]}">`).join("");
+      const avg = mean(deg), fAvg = deg.reduce((s, d) => s + d * d, 0) / deg.reduce((s, d) => s + d, 0), rat = fAvg / avg;
+      const share = Math.round(deg.filter((d, i) => mean([...adj[i]].map(j => deg[j])) > d).length / N * 100);
+      $("cur-bf").innerHTML = `${m === "core" ? "短版" : "長版"} ${N} 人：平均 <b>${avg.toFixed(1)}</b>，朋友平均 <b>${fAvg.toFixed(1)}</b>（<b>${rat.toFixed(2)}×</b>，符合率 <b>${share}%</b>）`;
+      $("cue-txt").textContent = m === "core" ? `精簡短版（${N} 人核心圈），姓名一目了然；點「一鍵對比」立刻比較樞紐與一般角色。` : `完整長版（${fN} 位人物全圖）；可拖曳縮放或搜尋指定角色。`;
+      renderRec();
+    }
+    $("m-core").onclick = () => setMode("core");
+    $("m-full").onclick = () => setMode("full");
+    $("dh").onclick = () => { const i = names.indexOf(cfg.demoHub); if (i >= 0) choose(i); };
+    $("dp").onclick = () => { const i = names.indexOf(cfg.demoPeer); if (i >= 0) choose(i); };
+
+    const cv = $("cv"), ctx = cv.getContext("2d"); let W = 0, H = 0, rafId = 0;
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      if (!r.width || !r.height) return;
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+    addEventListener("resize", size); size();
+    const rad = i => (N <= 30 ? 5.5 + 13.5 * Math.sqrt(deg[i] / maxDeg) : 3.5 + 11 * Math.sqrt(deg[i] / maxDeg)) * Math.pow(view.k, .55);
+
+    function frame(ts) {
+      rafId = 0;
+      if (!cv.offsetParent) return;
+      if (!W || !H) { size(); if (!W || !H) return; }
+      const cs = getComputedStyle(cv), c = n => cs.getPropertyValue(n).trim();
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 34;
+      const pos = P.map(p => ({ x: cx + view.tx + (p.x - .5) * 2 * R * view.k, y: cy + view.ty + (p.y - .5) * 2 * R * view.k }));
+      lastPos = pos;
+      const rev = new Set(friends.slice(0, shown)), hovSet = hov >= 0 ? new Set([hov, ...adj[hov]]) : null;
+      const showAll = N <= 30 && sel < 0 && hov < 0, zoomed = view.k >= 1.8;
+
+      edges.forEach(([a, b]) => {
+        let col = (sel >= 0 || hov >= 0) ? c("--line-soft") : c("--line"), w = 1;
+        if (sel >= 0 && ((a === sel && rev.has(b)) || (b === sel && rev.has(a)))) { col = c("--seal"); w = 2.3; }
+        else if (sel >= 0 && (rev.has(a) || rev.has(b))) { col = c("--jade"); w = 1.1; }
+        else if (hov >= 0 && (a === hov || b === hov)) { col = c("--jade"); w = 2; }
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(pos[a].x, pos[a].y); ctx.lineTo(pos[b].x, pos[b].y); ctx.stroke();
+      });
+      if (sel >= 0) {
+        const wave = (Math.sin(ts / 320) + 1) / 2;
+        ctx.strokeStyle = c("--seal"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pos[sel].x, pos[sel].y, rad(sel) + 5 + wave * 8, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.textAlign = "center";
+      const amb = c("--amb"), surf = c("--surface"), ink = c("--ink"), mute = c("--mute");
+      const lblNormal = [], lblTop = [];
+      const order = sel >= 0 ? [...Array(N).keys()].filter(i => i !== sel && !rev.has(i)).concat([...rev].filter(i => i !== sel), [sel]) : [...Array(N).keys()];
+      for (const i of order) {
+        const p = pos[i]; let r = rad(i), bold = false, fill = SRCCOL[i];
+        if (i === sel) { fill = c("--seal"); r *= 1.24; bold = true; }
+        else if (rev.has(i)) { fill = deg[i] > deg[sel] ? c("--jade") : deg[i] < deg[sel] ? amb : ink; bold = true; }
+        else if (i === flash) { fill = ink; r *= 1.3; bold = true; }
+        else if (hov >= 0 && i === hov) { r *= 1.2; bold = true; }
+        else if (hov >= 0 && hovSet.has(i)) { bold = true; }
+        else if (sel >= 0 || hov >= 0) { fill = c("--dim-node"); }
+        ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 1.5; ctx.strokeStyle = surf; ctx.stroke();
+        if (r >= 6) {
+          ctx.font = `700 ${Math.min(12, Math.max(8, r))}px "IBM Plex Mono",monospace`;
+          ctx.textBaseline = "middle"; ctx.fillStyle = ((sel >= 0 || hov >= 0) && !bold) ? mute : "#fff";
+          ctx.fillText(deg[i], p.x, p.y + .5); ctx.textBaseline = "alphabetic";
+        }
+        const inView = p.x > -40 && p.x < W + 40 && p.y > -20 && p.y < H + 20;
+        const isHubDef = sel < 0 && hov < 0 && topHubs.has(i);
+        if (inView && (bold || isHubDef || showAll || zoomed)) (bold || isHubDef ? lblTop : lblNormal).push({ i, x: Math.round(p.x), y: Math.round(p.y + r + 12), bold: bold || isHubDef });
+      }
+      const drawLbl = list => list.forEach(o => {
+        ctx.font = (o.bold ? "700 12.5px" : "500 11px") + ' "Noto Sans TC",sans-serif';
+        ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = surf; ctx.strokeText(names[o.i], o.x, o.y);
+        ctx.fillStyle = (o.bold || sel < 0) ? ink : mute; ctx.fillText(names[o.i], o.x, o.y);
+      });
+      drawLbl(lblNormal); drawLbl(lblTop);
+      rafId = requestAnimationFrame(frame);
+    }
+
+    const clampK = k => Math.max(.6, Math.min(8, k));
+    function zoomAt(mx, my, f) { const r = cv.getBoundingClientRect(), x = mx - r.left - W / 2, y = my - r.top - H / 2, k2 = clampK(view.k * f), s = k2 / view.k; view.tx = x - (x - view.tx) * s; view.ty = y - (y - view.ty) * s; view.k = k2; }
+    function hitAt(cx, cy) { const r = cv.getBoundingClientRect(), mx = cx - r.left, my = cy - r.top; let b = -1, bd = 1e9; lastPos.forEach((p, i) => { const d = Math.hypot(p.x - mx, p.y - my); if (d < bd && d <= rad(i) + 8) { bd = d; b = i; } }); return b; }
+    cv.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
+    const ptr = new Map(); let dn = null;
+    cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); hov = -1; cv.style.cursor = "grabbing"; dn = ptr.size === 1 ? { x: e.clientX, y: e.clientY, m: 0 } : null; });
+    cv.addEventListener("pointermove", e => {
+      if (!ptr.has(e.pointerId)) { if (ptr.size === 0 && e.pointerType === "mouse") { hov = hitAt(e.clientX, e.clientY); cv.style.cursor = hov >= 0 ? "pointer" : "grab"; } return; }
+      const o = ptr.get(e.pointerId);
+      if (dn) dn.m = Math.max(dn.m, Math.hypot(e.clientX - dn.x, e.clientY - dn.y));
+      if (ptr.size === 1) { view.tx += e.clientX - o[0]; view.ty += e.clientY - o[1]; }
+      ptr.set(e.pointerId, [e.clientX, e.clientY]);
+    });
+    const up = e => { if (e.type === "pointerup" && dn && dn.m < 6 && ptr.size === 1) { const b = hitAt(e.clientX, e.clientY); if (b >= 0) choose(b); } dn = null; ptr.delete(e.pointerId); cv.style.cursor = "grab"; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    const zc = f => { const r = cv.getBoundingClientRect(); zoomAt(r.left + W / 2, r.top + H / 2, f); };
+    $("zi").onclick = () => zc(1.4); $("zo").onclick = () => zc(1 / 1.4); $("zr").onclick = () => { view.k = 1; view.tx = view.ty = 0; };
+
+    const sync = () => { const full = drawn.size >= N; $("b1").disabled = $("b10").disabled = busy || full; $("go").disabled = $("rs").disabled = busy; };
+    const fm = i => mean([...adj[i]].map(j => deg[j]));
+
+    function renderRec() {
+      const n = rec.length; $("sn").textContent = n + "/" + N; $("cnt").textContent = n; sync();
+      $("tb").innerHTML = rec.slice().reverse().slice(0, 60).map(r => `<tr><td>${names[r.i]}</td><td>${deg[r.i]}</td><td>${fm(r.i).toFixed(2)}</td><td class="${fm(r.i) > deg[r.i] ? "yes" : "no"}">${fm(r.i) > deg[r.i] ? "是" : "否"}</td></tr>`).join("");
+      if (!n) { $("sa").textContent = $("sb").textContent = "–"; $("sv").textContent = "抽幾次之後，這裡會顯示整體趨勢。"; return; }
+      const a = mean(rec.map(r => deg[r.i])), b = mean(rec.map(r => fm(r.i))), k = rec.filter(r => fm(r.i) > deg[r.i]).length;
+      $("sa").textContent = a.toFixed(2); $("sb").textContent = b.toFixed(2);
+      $("sv").textContent = `${n} 次抽選中有 ${k} 次（${Math.round(k / n * 100)}%）朋友比本人更多。` + (b > a ? "整體而言朋友平均高於本人，友誼悖論成立！" : "樣本尚少，可多抽幾次觀察。");
+    }
+
+    function show(i) {
+      const d = deg[i], m = fm(i), mx = Math.max(d, m, 1) * 1.08;
+      $("nm").textContent = names[i]; $("src").textContent = cfg.srcPrefix + SRC[i]; $("rs-box").hidden = false; $("hint").hidden = true;
+      $("v1").textContent = d; $("v2").textContent = m.toFixed(2);
+      $("f1").style.width = d / mx * 100 + "%"; $("f2").style.width = m / mx * 100 + "%";
+      const diff = m - d;
+      $("vd").textContent = diff > 1e-9 ? `朋友平均 ${m.toFixed(2)} 位 > 本人 ${d} 位，符合友誼悖論！` : diff < -1e-9 ? `本人 ${d} 位 > 朋友平均 ${m.toFixed(2)} 位，屬於人脈樞紐反例。` : `兩者剛好相等（${d} 位）。`;
+      $("vd").style.borderColor = diff > 1e-9 ? "var(--jade)" : diff < -1e-9 ? "var(--seal)" : "var(--ink)";
+      $("ch").innerHTML = friends.map(j => `<button type="button" class="chip ${deg[j] > d ? "up" : deg[j] < d ? "dn" : ""}" data-i="${j}">${names[j]}<em>${deg[j]}</em></button>`).join("");
+      const fb = cfg.bioFallback ? cfg.bioFallback(SRC[i], d) : `${SRC[i]}人物，有 ${d} 位朋友`;
+      $("bio").textContent = names[i] + "：" + (BIOS[names[i]] || fb) + "。";
+      window.FP.markMilestone("story");
+    }
+    $("ch").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) choose(+b.dataset.i); });
+
+    function pick(i, animate, done) {
+      sel = i; friends = [...adj[i]].sort((a, b) => deg[b] - deg[a]); flash = -1;
+      if (!drawn.has(i)) { drawn.add(i); rec.push({ i }); }
+      if (!animate) { shown = friends.length; show(i); renderRec(); done && done(); return; }
+      shown = 0; $("nm").textContent = names[i];
+      (function step() { if (shown < friends.length) { shown++; setTimeout(step, Math.min(50, 420 / friends.length)); } else { show(i); renderRec(); done && done(); } })();
+    }
+
+    $("b1").onclick = () => {
+      if (busy) return; setTab("single"); busy = true; sync();
+      const left = [...Array(N).keys()].filter(x => !drawn.has(x)); if (!left.length) { busy = false; sync(); return; }
+      const target = left[Math.floor(Math.random() * left.length)]; let n = 0, delay = 36; sel = -1; shown = 0; friends = [];
+      (function tick() { flash = Math.floor(Math.random() * N); if (n++ < 12) { delay *= 1.08; setTimeout(tick, delay); } else setTimeout(() => pick(target, true, () => { busy = false; sync(); }), 80); })();
+    };
+    function choose(i) { if (busy) return; setTab("single"); busy = true; sync(); sel = -1; flash = -1; pick(i, true, () => { busy = false; sync(); }); }
+    const go = () => { const v = $("pk").value.trim(), i = names.indexOf(v); if (i < 0) { $("pk").style.borderColor = "var(--seal)"; return; } $("pk").style.borderColor = ""; $("pk").value = ""; choose(i); };
+    $("go").onclick = go; $("pk").onchange = () => { if (names.includes($("pk").value.trim())) go(); };
+    $("b10").onclick = () => {
+      if (busy) return; const left = [...Array(N).keys()].filter(x => !drawn.has(x)); if (!left.length) return;
+      let last = 0; for (let k = 0; k < 10 && left.length; k++) { last = left.splice(Math.floor(Math.random() * left.length), 1)[0]; drawn.add(last); rec.push({ i: last }); }
+      sel = last; friends = [...adj[last]].sort((a, b) => deg[b] - deg[a]); shown = friends.length; flash = -1; show(last); renderRec(); setTab("cumul");
+    };
+    $("rs").onclick = () => { if (busy) return; rec = []; drawn = new Set(); sel = -1; shown = 0; friends = []; flash = -1; $("nm").textContent = "尚未抽選"; $("src").textContent = ""; $("rs-box").hidden = true; $("hint").hidden = false; renderRec(); };
+
+    setMode("core");
+    window.FP.storyNets[KEY] = { title: cfg.key === "greek" ? "希臘神話" : cfg.key === "norse" ? "北歐神話" : cfg.key === "egypt" ? "埃及神話" : "水滸世界", names: fNames, edges: fEdges, adj: fAdj, deg: fDeg, N: fN };
+  }
+
+  STORIES.forEach(mountStoryNetwork);
+
+  // 故事分頁切換與實測總表
+  const pkBtns = [...document.querySelectorAll("#pk button")];
+  function selectStory(k) {
+    pkBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    ["greek", "norse", "egypt", "shuihu"].forEach(x => { document.getElementById("v-" + x).hidden = x !== k; });
+    setTimeout(() => dispatchEvent(new Event("resize")), 0);
+  }
+  pkBtns.forEach(b => b.onclick = () => selectStory(b.dataset.k));
+  selectStory("greek");
+
+  const SN = window.FP.storyNets;
+  document.getElementById("pk-greek").textContent = `諸神與英雄，共 ${SN.greek.N} 位`;
+  document.getElementById("pk-norse").textContent = `阿薩神族與巨人，共 ${SN.norse.N} 位`;
+  document.getElementById("pk-egypt").textContent = `九神與冥界諸神，共 ${SN.egypt.N} 位`;
+  document.getElementById("pk-shuihu").textContent = `梁山好漢與衍生，共 ${SN.shuihu.N} 位`;
+
+  const rows = ["greek", "norse", "egypt", "shuihu"].map(k => {
+    const g = SN[k], st = computeGraphMetrics(g.names, g.edges);
+    const dens = (st.sumD / (st.N * (st.N - 1)) * 100).toFixed(1);
+    return `<tr><td>${g.title}</td><td>${st.N}</td><td>${dens}%</td><td>${st.avg.toFixed(2)}</td><td>${st.friendAvg.toFixed(2)}</td><td>${st.cv.toFixed(2)}</td><td class="yes">${st.ratio.toFixed(2)}×</td><td>${st.sharePct}%</td></tr>`;
+  }).join("");
+  document.getElementById("story-summary-table").innerHTML = `<table><thead><tr><th>故事世界</th><th>人物數</th><th>密度</th><th>全體平均 (μ)</th><th>朋友平均 (μ<sub>f</sub>)</th><th>變異係數 (CV)</th><th>倍率 (1+CV²)</th><th>個別符合</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  /* ---------- TRACK B: 6 人四步驟模型 ＋ 公式即時代入驗證 ---------- */
+  const svg = document.getElementById("px-svg");
+  const labels = ["甲", "乙", "丙", "丁", "戊", "己"];
+  const roles = ["甲（人氣王）", "乙", "丙", "丁", "戊", "己"];
+  const CX = 210, CY = 158, R = 92, POS = [{ x: CX, y: CY }];
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; POS.push({ x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) }); }
+  const LPOS = [
+    { x: CX, y: CY + 42, anc: "middle" }, { x: CX, y: 20, anc: "middle" },
+    { x: POS[2].x + 24, y: POS[2].y - 6, anc: "start" }, { x: POS[3].x + 22, y: POS[3].y + 8, anc: "start" },
+    { x: POS[4].x - 22, y: POS[4].y + 8, anc: "end" }, { x: POS[5].x - 24, y: POS[5].y - 6, anc: "end" }
+  ];
+  const STAR = ["0-1", "0-2", "0-3", "0-4", "0-5"];
+  const ekey = (a, b) => a < b ? a + "-" + b : b + "-" + a;
+  let step = 1, sbEdges = new Set(STAR), sel6 = -1;
+  const stepBtns = [...document.querySelectorAll("#px-steps .px-step-btn")];
+  const bar6 = document.getElementById("px-bar"), prev6 = document.getElementById("px-prev"), next6 = document.getElementById("px-next");
+  const nextLbl = { 1: "換成朋友視角看看 →", 2: "看為什麼變 4.33 位 →", 3: "解鎖沙盒動手試試 →", 4: "↺ 重新走一次四步驟" };
+
+  function render6() {
+    const active = step < 4 ? new Set(STAR) : sbEdges;
+    const adj = Array.from({ length: 6 }, () => []);
+    active.forEach(k => { const [a, b] = k.split("-").map(Number); adj[a].push(b); adj[b].push(a); });
+    const deg = adj.map(a => a.length), avg = deg.reduce((s, d) => s + d, 0) / 6;
+    const fm = adj.map(a => a.length ? a.reduce((s, j) => s + deg[j], 0) / a.length : null);
+    const act = fm.filter(v => v !== null), favg = act.length ? act.reduce((s, v) => s + v, 0) / act.length : null;
+    const allEq = deg.every(d => d === deg[0]);
+    const higher = deg.filter((d, i) => fm[i] !== null && fm[i] > d + 1e-9).length;
+
+    let s = "";
+    active.forEach(k => {
+      const [a, b] = k.split("-").map(Number), p1 = POS[a], p2 = POS[b];
+      let stroke = "var(--line-strong)", sw = 1.8;
+      if (step === 2) { stroke = "var(--jade)"; sw = 2.2; }
+      else if (step === 3) { stroke = "var(--seal)"; sw = 2.2; }
+      else if (step === 4 && (sel6 === a || sel6 === b)) { stroke = "var(--seal)"; sw = 2.6; }
+      s += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" pointer-events="none"/>`;
+      if (step === 4) s += `<line data-edge="${k}" x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="transparent" stroke-width="14" style="cursor:pointer"/>`;
+    });
+    POS.forEach((p, i) => {
+      const d = deg[i], r = step < 4 ? (i === 0 ? 23 : 15) : (13 + d * 2);
+      let fill = "var(--node)";
+      if (step === 1) fill = i === 0 ? "var(--seal)" : "var(--node)";
+      else if (step === 2) fill = i === 0 ? "var(--seal)" : "var(--jade)";
+      else if (step === 3) fill = i === 0 ? "var(--seal)" : "var(--dim-node)";
+      else if (!allEq && fm[i] !== null) { if (d > fm[i] + 1e-9) fill = "var(--seal)"; else if (fm[i] > d + 1e-9) fill = "var(--jade)"; }
+      if ((step === 3 && i === 0) || (step === 4 && sel6 === i)) s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(r + 6).toFixed(1)}" fill="none" stroke="var(--seal)" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"/>`;
+      const tf = (step === 3 && i > 0) ? "var(--ink)" : "#fff";
+      const txt = step === 3 ? (i === 0 ? "×5" : "×1") : String(d);
+      s += `<g${step === 4 ? ` data-node="${i}" style="cursor:pointer"` : ""}><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" stroke="var(--surface)" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" fill="${tf}" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="var(--fm)">${txt}</text></g>`;
+      const lp = LPOS[i];
+      let sub = "", sc = "var(--mute)";
+      if (step === 1) { sub = d + " 位"; sc = i === 0 ? "var(--seal)" : "var(--mute)"; }
+      else if (step === 2) { sub = i === 0 ? "看到 1" : "看到 5"; sc = i === 0 ? "var(--seal)" : "var(--jade)"; }
+      else if (step === 3) { sub = i === 0 ? "算 5 次" : "算 1 次"; sc = i === 0 ? "var(--seal)" : "var(--mute)"; }
+      s += `<text x="${lp.x.toFixed(1)}" y="${lp.y.toFixed(1)}" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" paint-order="stroke" font-size="12.5" font-weight="700" text-anchor="${lp.anc}" dominant-baseline="central">${step < 4 ? roles[i] : labels[i]}</text>`;
+      if (sub) s += `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 15).toFixed(1)}" fill="${sc}" stroke="var(--surface)" stroke-width="4" paint-order="stroke" font-size="11.5" font-weight="700" text-anchor="${lp.anc}" dominant-baseline="central" font-family="var(--fm)">${sub}</text>`;
+    });
+    svg.innerHTML = s;
+    const stEl = document.getElementById("px-status");
+    if (step === 1) stEl.textContent = "步驟 1／4：圓圈內數字代表每個人自己的朋友數。";
+    else if (step === 2) stEl.textContent = "步驟 2／4：外圍 5 位同學唯一的朋友都是甲，所以他們看到的都是 5。";
+    else if (step === 3) stEl.textContent = "步驟 3／4：人氣王甲出現在 5 份名單中，被重複計算了 5 次！";
+    else stEl.innerHTML = sel6 >= 0 ? `已選取 <b>${labels[sel6]}</b> —— 再點另一位同學新增／刪除連線。` : "自由沙盒：點擊任兩位同學建立或刪除連線。";
+
+    if (step === 4) {
+      document.getElementById("px-avg").textContent = avg.toFixed(2);
+      if (favg === null) {
+        document.getElementById("px-favg").textContent = "–"; document.getElementById("px-ratio").textContent = "–";
+        document.getElementById("px-share").textContent = "尚無連線"; document.getElementById("px-explain").textContent = "請點擊兩位同學建立連線。";
+      } else {
+        const rat = avg > 0 ? favg / avg : 1;
+        document.getElementById("px-favg").textContent = favg.toFixed(2);
+        document.getElementById("px-ratio").textContent = rat.toFixed(2) + "×";
+        document.getElementById("px-share").textContent = `${higher}／6 人朋友較多`;
+        document.getElementById("px-explain").innerHTML = allEq
+          ? `每人皆為 <b>${deg[0]}</b> 位朋友，沒有樞紐（σ² = 0），悖論歸零！`
+          : `全體平均 <b>${avg.toFixed(2)}</b>，每人朋友均值平均 <b>${favg.toFixed(2)}</b>（<b>${rat.toFixed(2)}×</b>），共 <b>${higher}</b> 人覺得朋友較多。`;
+      }
+      document.getElementById("px-pills").innerHTML = labels.map((lb, i) => {
+        const cls = allEq || fm[i] === null ? "" : (fm[i] > deg[i] + 1e-9 ? "hi" : deg[i] > fm[i] + 1e-9 ? "hub" : "");
+        return `<span class="${cls}">${lb}:<b>${deg[i]}</b>→<b>${fm[i] === null ? "–" : fm[i].toFixed(1)}</b></span>`;
+      }).join("");
+    }
+  }
+  function setStep6(s) {
+    step = s; sel6 = -1;
+    stepBtns.forEach(b => b.setAttribute("aria-selected", +b.dataset.step === step));
+    [1, 2, 3, 4].forEach(n => { document.getElementById("px-p" + n).hidden = n !== step; });
+    bar6.hidden = step !== 4; prev6.hidden = step === 1;
+    next6.textContent = nextLbl[step];
+    render6();
+  }
+  stepBtns.forEach(b => b.onclick = () => setStep6(+b.dataset.step));
+  prev6.onclick = () => { if (step > 1) setStep6(step - 1); };
+  next6.onclick = () => setStep6(step < 4 ? step + 1 : 1);
+  svg.addEventListener("click", e => {
+    if (step !== 4) return;
+    const nd = e.target.closest("[data-node]");
+    if (nd) {
+      const i = +nd.dataset.node;
+      if (sel6 < 0) { sel6 = i; render6(); }
+      else if (sel6 === i) { sel6 = -1; render6(); }
+      else { const k = ekey(sel6, i); if (sbEdges.has(k)) sbEdges.delete(k); else sbEdges.add(k); sel6 = -1; render6(); }
+      return;
+    }
+    const ed = e.target.closest("[data-edge]");
+    if (ed) { sbEdges.delete(ed.dataset.edge); sel6 = -1; render6(); }
+  });
+  document.getElementById("px-star").onclick = () => { sbEdges = new Set(STAR); render6(); };
+  document.getElementById("px-ring").onclick = () => { sbEdges = new Set(["0-1", "1-2", "2-3", "3-4", "4-5", "0-5"]); render6(); };
+  document.getElementById("px-full").onclick = () => { sbEdges = new Set(); for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) sbEdges.add(ekey(i, j)); render6(); };
+  document.getElementById("px-zero").onclick = () => { sbEdges = new Set(); render6(); };
+  setStep6(1);
+
+  /* 公式即時代入驗證器 */
+  let curVsrc = "custom";
+  const vBtns = [...document.querySelectorAll("#verifier-btns button")];
+  function updateVerifier() {
+    let label = "", names = [], edges = [];
+    if (curVsrc === "custom") { label = `第 2 頁「${window.FP.graph.title}」`; names = window.FP.graph.names; edges = window.FP.graph.edges; }
+    else if (curVsrc === "star") { label = "六人星狀網"; names = labels; edges = [[0,1],[0,2],[0,3],[0,4],[0,5]]; }
+    else if (curVsrc === "ring") { label = "六人環狀均等網"; names = labels; edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]; }
+    else if (SN[curVsrc]) { label = SN[curVsrc].title + "（完整全圖）"; names = SN[curVsrc].names; edges = SN[curVsrc].edges; }
+    const out = document.getElementById("verifier-out");
+    const st = computeGraphMetrics(names, edges);
+    if (!st.E) { out.textContent = `${label}目前沒有連線，請先在第 2 頁建立至少一段關係再代入驗證。`; return; }
+    const formulaVal = st.avg + st.variance / st.avg;
+    const cvFactor = 1 + st.cv * st.cv;
+    out.innerHTML =
+      `<div><b>資料來源：</b>${label}（N = ${st.N} 人，E = ${st.E} 段關係，Σd = ${st.sumD}，Σd² = ${st.sumD2}）</div>` +
+      `<div>① 全體平均 <b class="j">μ</b> = ${st.sumD} ÷ ${st.N} = <b class="j">${st.avg.toFixed(4)}</b>　｜　標準差 σ = ${st.sd.toFixed(4)}（變異數 σ² = ${st.variance.toFixed(4)}，CV = ${st.cv.toFixed(4)}）</div>` +
+      `<div>② 直接定義 <b class="s">μ<sub>f</sub> = Σd² / Σd</b> = ${st.sumD2} ÷ ${st.sumD} = <b class="s">${st.friendAvg.toFixed(4)}</b></div>` +
+      `<div>③ 公式推演 <b class="s">μ + σ²/μ</b> = ${st.avg.toFixed(4)} + (${st.variance.toFixed(4)} ÷ ${st.avg.toFixed(4)}) = <b class="s">${formulaVal.toFixed(4)}</b>　⇔　倍率 1 + CV² = <b class="s">${cvFactor.toFixed(4)}×</b></div>` +
+      `<div style="margin-top:4px;color:var(--jade);font-family:var(--fb)"><b>✓ 驗證結果：</b>直接定義與公式推演完全吻合（誤差 0.0000）！${st.variance < 1e-9 ? "因為 σ² = 0，友誼悖論消失（1.00×）。" : `因為存在社交落差（σ² > 0），朋友平均比全體平均高出 ${(st.friendAvg - st.avg).toFixed(2)} 位。`}</div>`;
+  }
+  vBtns.forEach(b => b.onclick = () => {
+    curVsrc = b.dataset.vsrc;
+    vBtns.forEach(x => x.setAttribute("aria-pressed", x === b));
+    updateVerifier();
+  });
+  window.__updateVerifier = updateVerifier;
+  window.FP.onGraphChange(() => { if (curVsrc === "custom") updateVerifier(); });
+  updateVerifier();
+})();
+
+/* =========================================================================
+   PAGE 4: 生活應用——疫情早期預警 ＋ 熟人免疫互動模擬
+   ========================================================================= */
+(function(){
+  const $ = id => document.getElementById(id);
+  let epiMode = "warning"; // "warning" | "vaccine"
+  let useCustomNet = false;
+  let timer = null, day = 0;
+
+  // 模擬網路資料
+  let net = null;
+  // 模式 A 狀態
+  let wState = [], wInfDay = [], randGroup = new Set(), friendGroup = new Set(), wHist = [];
+  // 模式 B 狀態（左右兩組同步對比）
+  let vRandState = [], vRandInfDay = [], vRandVac = new Set();
+  let vAcqState = [], vAcqInfDay = [], vAcqVac = new Set();
+  let vEdgeSeed = []; // 確保兩側病毒傳播機率一致公平
+
+  function makeCommunity() {
+    // 若使用者切換套用第 2 頁網路且規模足夠
+    const ug = window.FP.graph;
+    if (useCustomNet && ug.names.length >= 6 && ug.edges.length >= 5) {
+      const N = ug.names.length, adj = Array.from({ length: N }, () => new Set());
+      ug.edges.forEach(([a, b]) => { adj[a].add(b); adj[b].add(a); });
+      return { N, names: ug.names.slice(), edges: ug.edges.map(e => [...e]), adj, deg: adj.map(s => s.size), pos: ug.pos.map(p => ({ ...p })) };
+    }
+    // 預設 48 人真實社區網路（4 個聚落 + 明確樞紐 + 跨聚落橋接）
+    const N = 48;
+    const adj = Array.from({ length: N }, () => new Set()), edges = [];
+    const addE = (a, b) => { if (a !== b && !adj[a].has(b)) { adj[a].add(b); adj[b].add(a); edges.push([a, b]); } };
+    const hubs = [0, 12, 24, 36]; // 四個社區中心樞紐
+    const centers = [{ x: .26, y: .30 }, { x: .74, y: .30 }, { x: .26, y: .72 }, { x: .74, y: .72 }];
+    const pos = Array(N);
+    for (let c = 0; c < 4; c++) {
+      const base = c * 12;
+      pos[base] = { x: centers[c].x, y: centers[c].y };
+      for (let k = 1; k < 12; k++) {
+        const i = base + k;
+        const ang = (k - 1) / 11 * Math.PI * 2 + c * 0.4;
+        const r = 0.13 + (k % 3) * 0.036;
+        pos[i] = { x: Math.max(.07, Math.min(.93, centers[c].x + r * Math.cos(ang))), y: Math.max(.10, Math.min(.90, centers[c].y + r * Math.sin(ang))) };
+        if (k <= 8 || Math.random() < 0.45) addE(base, i); // 連結社區樞紐
+        addE(i, base + 1 + (k % 11)); // 鄰居微連線
+        if (k % 3 === 0) addE(i, base + 1 + ((k + 2) % 11));
+      }
+    }
+    // 跨社區橋接（樞紐與通勤者）
+    addE(0, 12); addE(12, 36); addE(36, 24); addE(24, 0); addE(0, 36);
+    addE(3, 15); addE(18, 39); addE(28, 8); addE(30, 42);
+    return { N, names: Array.from({ length: N }, (_, i) => "居民" + (i + 1)), edges, adj, deg: adj.map(s => s.size), pos };
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  function initSim() {
+    stopSim();
+    day = 0;
+    $("epi-day").textContent = "DAY 00";
+    net = makeCommunity();
+    const N = net.N;
+
+    // 找低度數零號病人（非樞紐），讓傳播過程明顯看出差異
+    const lowNodes = Array.from({ length: N }, (_, i) => i).filter(i => net.deg[i] >= 1 && net.deg[i] <= 4);
+    const seeds = shuffle(lowNodes.length >= 2 ? lowNodes : Array.from({ length: N }, (_, i) => i)).slice(0, N >= 30 ? 2 : 1);
+
+    /* 模式 A 初始化：隨機監測組 vs 朋友感測組 */
+    const k = Math.max(2, Math.min(9, Math.round(N * 0.17)));
+    const pool = shuffle(Array.from({ length: N }, (_, i) => i).filter(i => net.deg[i] > 0 && !seeds.includes(i)));
+    randGroup = new Set(pool.slice(0, k));
+    friendGroup = new Set();
+    randGroup.forEach(u => {
+      const nbs = shuffle([...net.adj[u]]);
+      const pick = nbs.find(v => !friendGroup.has(v)) ?? nbs[0];
+      if (pick !== undefined) friendGroup.add(pick);
+    });
+    // 補足相同人數以便公平比較
+    const extra = shuffle(pool);
+    while (friendGroup.size < randGroup.size && extra.length) {
+      const u = extra.pop(), nbs = [...net.adj[u]];
+      if (nbs.length) { const v = nbs[Math.floor(Math.random() * nbs.length)]; friendGroup.add(v); }
+    }
+    const avgDeg = s => s.size ? [...s].reduce((t, i) => t + net.deg[i], 0) / s.size : 0;
+    $("ew-rdeg").textContent = avgDeg(randGroup).toFixed(1);
+    $("ew-fdeg").textContent = avgDeg(friendGroup).toFixed(1);
+
+    wState = Array(N).fill(0); // 0:S, 1:I, 2:R
+    wInfDay = Array(N).fill(-1);
+    seeds.forEach(s => { wState[s] = 1; wInfDay[s] = 0; });
+    wHist = [snapshotWarning()];
+
+    /* 模式 B 初始化：隨機接種 vs 熟人免疫 */
+    const vacPct = +$("epi-vac").value / 100;
+    const doses = Math.max(1, Math.min(N - 2, Math.round(N * vacPct)));
+    const nonSeed = shuffle(Array.from({ length: N }, (_, i) => i).filter(i => !seeds.includes(i)));
+    vRandVac = new Set(nonSeed.slice(0, doses));
+
+    vAcqVac = new Set();
+    let guard = 0;
+    while (vAcqVac.size < doses && guard++ < 400) {
+      const u = nonSeed[Math.floor(Math.random() * nonSeed.length)];
+      const nbs = [...net.adj[u]].filter(v => !seeds.includes(v) && !vAcqVac.has(v));
+      if (nbs.length) vAcqVac.add(nbs[Math.floor(Math.random() * nbs.length)]);
+    }
+    // 若剩餘劑量無法由鄰居補足，從其餘補滿
+    for (const u of nonSeed) { if (vAcqVac.size >= doses) break; vAcqVac.add(u); }
+
+    $("ev-r-deg").textContent = `接種者平均接觸 ${avgDeg(vRandVac).toFixed(1)} 人`;
+    $("ev-a-deg").textContent = `接種者平均接觸 ${avgDeg(vAcqVac).toFixed(1)} 人`;
+
+    vRandState = Array(N).fill(0); vRandInfDay = Array(N).fill(-1);
+    vAcqState = Array(N).fill(0); vAcqInfDay = Array(N).fill(-1);
+    vRandVac.forEach(i => vRandState[i] = 3); // 3:Vaccinated
+    vAcqVac.forEach(i => vAcqState[i] = 3);
+    seeds.forEach(s => { vRandState[s] = 1; vRandInfDay[s] = 0; vAcqState[s] = 1; vAcqInfDay[s] = 0; });
+
+    renderEpiAll();
+  }
+
+  function snapshotWarning() {
+    const cum = set => set.size ? [...set].filter(i => wState[i] >= 1).length / set.size : 0;
+    const allCum = net.N ? wState.filter(s => s >= 1).length / net.N : 0;
+    return { day, f: cum(friendGroup), r: cum(randGroup), all: allCum };
+  }
+
+  function stepOnce() {
+    if (!net) return false;
+    window.FP.markMilestone("epidemic");
+    const beta = +$("epi-beta").value / 100;
+    const recDays = 4;
+    day++;
+    $("epi-day").textContent = "DAY " + String(day).padStart(2, "0");
+
+    // 預先為每條邊產生一次當日隨機骰值，讓模式 B 左右兩組條件完全公平
+    const rolls = new Map();
+    net.edges.forEach(([a, b]) => { rolls.set(a + "-" + b, Math.random()); rolls.set(b + "-" + a, Math.random()); });
+    const getRoll = (a, b) => rolls.get(a + "-" + b) ?? Math.random();
+
+    function advance(state, infDay) {
+      const next = state.slice(), nextInf = infDay.slice();
+      let activeCount = 0;
+      for (let i = 0; i < net.N; i++) {
+        if (state[i] === 1) {
+          net.adj[i].forEach(j => {
+            if (state[j] === 0 && next[j] === 0 && getRoll(i, j) < beta) {
+              next[j] = 1; nextInf[j] = day;
+            }
+          });
+          if (day - infDay[i] >= recDays) next[i] = 2;
+        }
+      }
+      for (let i = 0; i < net.N; i++) if (next[i] === 1) activeCount++;
+      return { next, nextInf, activeCount };
+    }
+
+    const rW = advance(wState, wInfDay); wState = rW.next; wInfDay = rW.nextInf;
+    wHist.push(snapshotWarning());
+
+    const rVR = advance(vRandState, vRandInfDay); vRandState = rVR.next; vRandInfDay = rVR.nextInf;
+    const rVA = advance(vAcqState, vAcqInfDay); vAcqState = rVA.next; vAcqInfDay = rVA.nextInf;
+
+    renderEpiAll();
+    const stillRunning = (epiMode === "warning" ? rW.activeCount > 0 : (rVR.activeCount > 0 || rVA.activeCount > 0)) && day < 28;
+    if (!stillRunning) stopSim();
+    return stillRunning;
+  }
+
+  function stopSim() {
+    if (timer) { clearInterval(timer); timer = null; }
+    $("epi-play").textContent = "▶ 開始模擬疫情";
+  }
+
+  function drawEpiNetwork(cv, state, opts) {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width || !r.height) return;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    const ctx = cv.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0);
+    const W = r.width, H = r.height, pad = 26;
+    const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
+    ctx.fillStyle = c("--surface"); ctx.fillRect(0, 0, W, H);
+    if (!net) return;
+    const pts = net.pos.map(p => ({ x: pad + p.x * (W - 2 * pad), y: pad + p.y * (H - 2 * pad) }));
+    const maxD = Math.max(1, ...net.deg);
+
+    // 連線
+    net.edges.forEach(([a, b]) => {
+      const hot = state[a] === 1 || state[b] === 1;
+      ctx.strokeStyle = hot ? "rgba(179,38,30,0.42)" : c("--line-soft");
+      ctx.lineWidth = hot ? 1.8 : 1;
+      ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+    });
+
+    // 節點
+    for (let i = 0; i < net.N; i++) {
+      const p = pts[i], rad = 5.5 + Math.sqrt(net.deg[i] / maxD) * 8.5;
+      const st = state[i];
+      let fill = c("--dim-node");
+      if (st === 1) fill = c("--seal");
+      else if (st === 2) fill = c("--node");
+      else if (st === 3) fill = c("--jade");
+
+      if (st === 1) {
+        ctx.strokeStyle = "rgba(179,38,30,0.32)"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rad + 4, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      ctx.fillStyle = fill;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = c("--surface"); ctx.stroke();
+
+      // 監測組外框
+      if (opts && opts.showGroups) {
+        if (friendGroup.has(i)) {
+          ctx.strokeStyle = c("--amb"); ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.arc(p.x, p.y, rad + 3, 0, Math.PI * 2); ctx.stroke();
+        }
+        if (randGroup.has(i)) {
+          ctx.strokeStyle = c("--sky"); ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(p.x, p.y, rad + (friendGroup.has(i) ? 6.5 : 3), 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      if (st === 3 && rad >= 7) {
+        ctx.fillStyle = "#fff"; ctx.font = "700 9.5px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("✓", p.x, p.y + .5);
+      }
+    }
+  }
+
+  function drawWarnChart() {
+    const cv = $("epi-warn-chart"), r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width || !r.height) return;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    const ctx = cv.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0);
+    const W = r.width, H = r.height;
+    const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
+    ctx.fillStyle = c("--bg"); ctx.fillRect(0, 0, W, H);
+
+    const ml = 38, mr = 14, mt = 16, mb = 28, pw = W - ml - mr, ph = H - mt - mb;
+    // 網格
+    ctx.strokeStyle = c("--line-soft"); ctx.lineWidth = 1;
+    ctx.font = '11px "IBM Plex Mono",monospace'; ctx.fillStyle = c("--mute"); ctx.textAlign = "right";
+    [0, .25, .5, .75, 1].forEach(v => {
+      const y = mt + ph * (1 - v);
+      ctx.beginPath(); ctx.moveTo(ml, y); ctx.lineTo(ml + pw, y); ctx.stroke();
+      ctx.fillText(Math.round(v * 100) + "%", ml - 6, y + 4);
+    });
+    // 30% 警戒線
+    const y30 = mt + ph * 0.7;
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = c("--seal");
+    ctx.beginPath(); ctx.moveTo(ml, y30); ctx.lineTo(ml + pw, y30); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = c("--seal"); ctx.textAlign = "left"; ctx.fillText("30% 警戒線", ml + 4, y30 - 4);
+
+    const maxX = Math.max(12, wHist.length - 1);
+    const toX = dd => ml + (dd / maxX) * pw;
+    const toY = val => mt + ph * (1 - val);
+
+    const plotLine = (key, color, width, dash) => {
+      ctx.save(); if (dash) ctx.setLineDash(dash);
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
+      wHist.forEach((pt, idx) => { const x = toX(pt.day), y = toY(pt[key]); if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke(); ctx.restore();
+    };
+    plotLine("all", c("--line"), 1.5, [3, 3]);
+    plotLine("r", c("--sky"), 2.8);
+    plotLine("f", c("--amb"), 3.2);
+
+    ctx.fillStyle = c("--mute"); ctx.textAlign = "center";
+    ctx.fillText("天數 (Day 0 → Day " + maxX + ")", ml + pw / 2, H - 7);
+  }
+
+  function renderEpiAll() {
+    if (!net) return;
+    if (epiMode === "warning") {
+      drawEpiNetwork($("epi-warn-cv"), wState, { showGroups: true });
+      drawWarnChart();
+      const last = wHist[wHist.length - 1];
+      $("ew-fpct").textContent = Math.round(last.f * 100) + "%";
+      $("ew-rpct").textContent = Math.round(last.r * 100) + "%";
+      const fCross = wHist.find(h => h.f >= 0.30);
+      const rCross = wHist.find(h => h.r >= 0.30);
+      if (fCross && rCross) {
+        const diff = rCross.day - fCross.day;
+        $("ew-lead").textContent = diff > 0 ? `提早 ${diff} 天` : diff === 0 ? "同日達標" : `慢 ${-diff} 天`;
+        $("ew-verdict").textContent = diff > 0
+          ? `朋友感測組在第 ${fCross.day} 天就率先衝破 30% 警戒線，比隨機監測組（第 ${rCross.day} 天）提早了 ${diff} 天發出警報！`
+          : `本次隨機擴散兩組相近，按「重新抽組與模擬」多跑幾次，會發現朋友組絕大多數時候都更早預警！`;
+      } else if (fCross && !rCross) {
+        $("ew-lead").textContent = `已領先 ${day - fCross.day}+ 天`;
+        $("ew-verdict").textContent = `朋友感測組已在第 ${fCross.day} 天突破 30% 警戒線，而隨機監測組還沒達標！這就是友誼悖論帶來的預警優勢。`;
+      } else {
+        $("ew-lead").textContent = "觀察中…";
+      }
+    } else {
+      drawEpiNetwork($("epi-vac-r"), vRandState, null);
+      drawEpiNetwork($("epi-vac-a"), vAcqState, null);
+      const rInf = vRandState.filter(s => s === 1 || s === 2).length;
+      const aInf = vAcqState.filter(s => s === 1 || s === 2).length;
+      $("ev-r-status").textContent = `累計感染 ${rInf} 人（${Math.round(rInf / net.N * 100)}%）`;
+      $("ev-a-status").textContent = `累計感染 ${aInf} 人（${Math.round(aInf / net.N * 100)}%）`;
+      $("ev-r-inf").textContent = `${rInf} 人（${Math.round(rInf / net.N * 100)}%）`;
+      $("ev-a-inf").textContent = `${aInf} 人（${Math.round(aInf / net.N * 100)}%）`;
+      const saved = rInf - aInf;
+      if (day === 0) $("ev-diff").textContent = "準備就緒";
+      else if (saved > 0) {
+        $("ev-diff").textContent = `少感染 ${saved} 人！`;
+        $("ev-verdict").textContent = `熟人免疫把疫苗集中在高接觸樞紐上，比隨機接種少感染了 ${saved} 人！`;
+      } else if (saved === 0) {
+        $("ev-diff").textContent = "目前持平";
+      } else {
+        $("ev-diff").textContent = `本次差 ${-saved} 人`;
+      }
+    }
+  }
+
+  document.querySelectorAll(".epi-tab").forEach(btn => {
+    btn.onclick = () => {
+      epiMode = btn.dataset.epi;
+      document.querySelectorAll(".epi-tab").forEach(b => b.setAttribute("aria-selected", b === btn));
+      $("epi-pane-warning").hidden = epiMode !== "warning";
+      $("epi-pane-vaccine").hidden = epiMode !== "vaccine";
+      $("epi-vac-wrap").hidden = epiMode !== "vaccine";
+      stopSim();
+      setTimeout(renderEpiAll, 0);
+    };
+  });
+
+  $("epi-play").onclick = () => {
+    if (timer) { stopSim(); return; }
+    if (day >= 26) initSim();
+    $("epi-play").textContent = "⏸ 暫停模擬";
+    stepOnce();
+    timer = setInterval(stepOnce, 520);
+  };
+  $("epi-step").onclick = () => { stopSim(); stepOnce(); };
+  $("epi-reset").onclick = initSim;
+  $("epi-beta").oninput = () => { $("epi-beta-val").textContent = $("epi-beta").value + "%"; };
+  $("epi-vac").oninput = () => { $("epi-vac-val").textContent = $("epi-vac").value + "%"; initSim(); };
+  $("epi-net-toggle").onclick = () => {
+    const ug = window.FP.graph;
+    if (!useCustomNet && (ug.names.length < 6 || ug.edges.length < 5)) {
+      $("ew-verdict").textContent = "第 2 頁自訂關係網需至少 6 位人物與 5 段連線才適合跑疫情模擬，目前已維持 48 人社區網路。";
+      return;
+    }
+    useCustomNet = !useCustomNet;
+    $("epi-net-toggle").textContent = useCustomNet ? `🧩 目前：第 2 頁網路（${ug.names.length} 人）` : "🌐 目前：48 人社區網路";
+    initSim();
+  };
+
+  addEventListener("resize", renderEpiAll);
+  window.__renderEpi = renderEpiAll;
+  initSim();
+})();
+
+/* =========================================================================
+   PAGE 5: 第二步關係網結果——高解析度成就圖片檔案產生器
+   ========================================================================= */
+(function(){
+  const $ = id => document.getElementById(id);
+  const cv = $("ach-canvas"), ctx = cv.getContext("2d"), img = $("ach-img");
+  const titleIn = $("ach-title-in"), authorIn = $("ach-author-in");
+  let cardTheme = "classic";
+
+  const THEMES = {
+    classic: { bg: "#f2f4f1", card: "#ffffff", ink: "#182423", mute: "#4d5f5c", line: "#c4cfca", edge: "#9eb0a9", jade: "#146b5a", jadeSoft: "#e1f0eb", seal: "#b3261e", sealSoft: "#fae7e6", node: "#4d756d" },
+    night:   { bg: "#0d181a", card: "#142427", ink: "#eaf2ef", mute: "#91ada7", line: "#2b4347", edge: "#3c5d63", jade: "#4dc2a6", jadeSoft: "#173734", seal: "#f06558", sealSoft: "#3a1e1f", node: "#56958a" },
+    editorial:{ bg: "#ffffff", card: "#f7f8f7", ink: "#141918", mute: "#55615e", line: "#cfd6d3", edge: "#a4b0ac", jade: "#146b5a", jadeSoft: "#e6f2ee", seal: "#b3261e", sealSoft: "#fdebea", node: "#3f5b55" }
+  };
+
+  const MS_META = [
+    ["built", "動手建網"],
+    ["story", "故事驗證"],
+    ["math", "公式推演"],
+    ["epidemic", "疫情模擬"],
+    ["card", "成就圖檔"]
+  ];
+
+  function getRank(st) {
+    if (!st.E) return { icon: "🌱", title: "關係網探索啟程", comment: "加入更多人物與連線，發掘專屬於你的社交結構！" };
+    if (st.ratio <= 1.005) return { icon: "⚖️", title: "完美對稱破局者", comment: "你打造出罕見的均等網路，成功讓友誼悖論歸零！" };
+    if (st.ratio >= 1.55) return { icon: "⚡", title: "超級樞紐引力場", comment: "少數核心樞紐產生強大磁吸效應，友誼悖論極為顯著！" };
+    if (st.N >= 10) return { icon: "🏙️", title: "大型社群架構師", comment: "你描繪了豐富的多人網路，清楚呈現真實社會的連結落差。" };
+    return { icon: "🔭", title: "友誼悖論實證家", comment: "從自己的朋友圈出發，親手驗證了「朋友的朋友通常更多」！" };
+  }
+
+  function renderAchievementCard() {
+    window.FP.milestones.card = true;
+    const g = window.FP.graph;
+    const st = computeGraphMetrics(g.names, g.edges);
+    const T = THEMES[cardTheme] || THEMES.classic;
+    const W = cv.width, H = cv.height;
+
+    const showTitle = titleIn.value.trim() || g.title || "我的朋友關係網";
+    const showAuthor = authorIn.value.trim();
+    const showNames = $("ach-show-names").checked;
+    const showHub = $("ach-show-hub").checked;
+    const showMs = $("ach-show-ms").checked;
+    const rank = getRank(st);
+    const today = new Date().toISOString().slice(0, 10);
+
+    // 1. 背景與外框
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = T.line; ctx.lineWidth = 2;
+    rrect(ctx, 26, 26, W - 52, H - 52, 22); ctx.stroke();
+
+    // 頂部裝飾色條
+    ctx.fillStyle = T.jade; rrect(ctx, 52, 48, 8, 66, 4); ctx.fill();
+
+    // 2. 頁首標題
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = T.jade; ctx.font = '700 16px "IBM Plex Mono",monospace';
+    ctx.fillText("FRIENDSHIP PARADOX LAB · 個人關係網成就檔案", 76, 70);
+
+    ctx.fillStyle = T.ink; ctx.font = '700 38px "Noto Serif TC","Microsoft JhengHei",serif';
+    ctx.fillText(showTitle, 76, 114);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = T.mute; ctx.font = '500 17px "IBM Plex Mono","Noto Sans TC",sans-serif';
+    ctx.fillText((showAuthor ? `實驗者：${showAuthor}　｜　` : "") + today, W - 56, 108);
+
+    // 分隔線
+    ctx.strokeStyle = T.line; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(52, 138); ctx.lineTo(W - 52, 138); ctx.stroke();
+
+    // 3. 左側主視覺：第二步關係網結果圖
+    const gx = 52, gy = 162, gw = 700, gh = showMs ? 596 : 668;
+    ctx.fillStyle = T.card; rrect(ctx, gx, gy, gw, gh, 18); ctx.fill();
+    ctx.strokeStyle = T.line; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = T.mute; ctx.font = '700 14px "IBM Plex Mono",monospace';
+    ctx.fillText("NETWORK MAP · 第二步關係網實測圖", gx + 22, gy + 32);
+
+    // 畫布內圖例
+    ctx.textAlign = "right"; ctx.font = '500 13.5px "Noto Sans TC",sans-serif';
+    ctx.fillStyle = T.seal; ctx.fillText("● 最高連結樞紐", gx + gw - 122, gy + 32);
+    ctx.fillStyle = T.node; ctx.fillText("● 一般節點", gx + gw - 22, gy + 32);
+
+    if (g.names.length) {
+      const padX = 64, padY = 72;
+      const pts = g.pos.map(p => ({ x: gx + padX + p.x * (gw - 2 * padX), y: gy + padY + p.y * (gh - padY - 54) }));
+      const hubSet = new Set(st.hubs);
+
+      // 連線
+      g.edges.forEach(([a, b]) => {
+        const hi = showHub && (hubSet.has(a) || hubSet.has(b)) && st.ratio > 1.001;
+        ctx.strokeStyle = hi ? (cardTheme === "night" ? "rgba(240,101,88,0.52)" : "rgba(179,38,30,0.40)") : T.edge;
+        ctx.lineWidth = hi ? 2.5 : 1.8;
+        ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+      });
+
+      // 節點
+      g.names.forEach((name, i) => {
+        const p = pts[i], d = st.deg[i];
+        const r = 14 + (st.maxDeg ? Math.sqrt(d / st.maxDeg) * 16 : 0);
+        const isHub = showHub && hubSet.has(i) && st.ratio > 1.001;
+
+        if (isHub) {
+          ctx.fillStyle = T.sealSoft;
+          ctx.beginPath(); ctx.arc(p.x, p.y, r + 9, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = isHub ? T.seal : T.node;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = T.card; ctx.stroke();
+
+        // 節點度數
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 ${Math.min(17, Math.max(12, r * 0.72))}px "IBM Plex Mono",monospace`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(d), p.x, p.y + 1);
+
+        // 姓名
+        if (showNames) {
+          ctx.textBaseline = "alphabetic";
+          ctx.font = `${isHub ? "700" : "500"} 15px "Noto Sans TC","Microsoft JhengHei",sans-serif`;
+          ctx.lineWidth = 4; ctx.strokeStyle = T.card; ctx.lineJoin = "round";
+          ctx.strokeText(name, p.x, p.y + r + 19);
+          ctx.fillStyle = isHub ? T.seal : T.ink;
+          ctx.fillText(name, p.x, p.y + r + 19);
+        }
+      });
+    } else {
+      ctx.fillStyle = T.mute; ctx.font = '500 20px "Noto Sans TC",sans-serif'; ctx.textAlign = "center";
+      ctx.fillText("請先至第 2 頁建立關係網", gx + gw / 2, gy + gh / 2);
+    }
+
+    // 4. 右側成就稱號與關鍵數據面板
+    const rx = 776, rw = W - 52 - rx;
+    // 稱號卡片
+    ctx.fillStyle = T.jadeSoft; rrect(ctx, rx, gy, rw, 158, 18); ctx.fill();
+    ctx.strokeStyle = T.jade; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = T.jade; ctx.font = '700 13px "IBM Plex Mono",monospace';
+    ctx.fillText("ACHIEVEMENT RANK · 專屬成就稱號", rx + 20, gy + 32);
+
+    ctx.fillStyle = T.ink; ctx.font = '700 28px "Noto Serif TC","Microsoft JhengHei",serif';
+    ctx.fillText(rank.icon + " " + rank.title, rx + 20, gy + 74);
+
+    // 自動換行評語
+    ctx.fillStyle = T.mute; ctx.font = '500 15px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+    wrapText(ctx, rank.comment, rx + 20, gy + 106, rw - 40, 23);
+
+    // 數據卡
+    const dy = gy + 178, dh = showMs ? 418 : 490;
+    ctx.fillStyle = T.card; rrect(ctx, rx, dy, rw, dh, 18); ctx.fill();
+    ctx.strokeStyle = T.line; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = T.mute; ctx.font = '700 13.5px "IBM Plex Mono",monospace';
+    ctx.fillText("STATISTICS · 友誼悖論實測結果", rx + 22, dy + 34);
+
+    // 大數字：倍率
+    ctx.fillStyle = T.sealSoft; rrect(ctx, rx + 20, dy + 50, rw - 40, 88, 12); ctx.fill();
+    ctx.fillStyle = T.seal; ctx.font = '700 14px "Noto Sans TC",sans-serif';
+    ctx.fillText("友誼悖論倍率 (μf / μ = 1 + CV²)", rx + 36, dy + 78);
+    ctx.font = '700 42px "IBM Plex Mono",monospace';
+    ctx.fillText(st.E ? st.ratio.toFixed(2) + "×" : "—", rx + 36, dy + 125);
+
+    // 四項指標列表
+    const metricsList = [
+      ["人物總數 (N)", `${st.N} 位`],
+      ["友誼連線 (E)", `${st.E} 段`],
+      ["全體平均朋友數 (μ)", st.E ? `${st.avg.toFixed(2)} 位` : "—"],
+      ["朋友平均朋友數 (μf)", st.E ? `${st.friendAvg.toFixed(2)} 位` : "—"],
+      ["感受悖論比例", st.E ? `${st.sharePct}%（${st.higher}/${st.active} 人）` : "—"]
+    ];
+    let my = dy + 174;
+    metricsList.forEach(([k, v], idx) => {
+      ctx.textAlign = "left"; ctx.fillStyle = T.mute; ctx.font = '500 16px "Noto Sans TC",sans-serif';
+      ctx.fillText(k, rx + 22, my);
+      ctx.textAlign = "right"; ctx.fillStyle = idx === 3 ? T.jade : T.ink; ctx.font = '700 18px "IBM Plex Mono","Noto Sans TC",monospace';
+      ctx.fillText(v, rx + rw - 22, my);
+      if (idx < metricsList.length - 1) {
+        ctx.strokeStyle = T.line; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(rx + 22, my + 14); ctx.lineTo(rx + rw - 22, my + 14); ctx.stroke();
+      }
+      my += 40;
+    });
+
+    // 樞紐焦點
+    const hubText = st.hubs.length ? st.hubs.slice(0, 3).map(i => g.names[i]).join("、") + `（${st.maxDeg} 位朋友）` : "尚未建立連線";
+    ctx.textAlign = "left"; ctx.fillStyle = T.jade; ctx.font = '700 14px "Noto Sans TC",sans-serif';
+    ctx.fillText("★ 本網核心樞紐：" + hubText, rx + 22, dy + dh - 22);
+
+    // 5. 底部探索里程碑列
+    if (showMs) {
+      const fy = 778;
+      ctx.fillStyle = T.card; rrect(ctx, 52, fy, W - 104, 70, 14); ctx.fill();
+      ctx.strokeStyle = T.line; ctx.lineWidth = 1.2; ctx.stroke();
+
+      ctx.textAlign = "left"; ctx.fillStyle = T.mute; ctx.font = '700 14px "Noto Sans TC",sans-serif';
+      ctx.fillText("全站探索里程碑", 74, fy + 40);
+
+      let px = 210;
+      MS_META.forEach(([key, label]) => {
+        const done = !!window.FP.milestones[key];
+        const bw = 152;
+        ctx.fillStyle = done ? T.jadeSoft : T.bg;
+        rrect(ctx, px, fy + 17, bw, 36, 18); ctx.fill();
+        ctx.strokeStyle = done ? T.jade : T.line; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = done ? T.jade : T.mute; ctx.font = `${done ? "700" : "500"} 14.5px "Noto Sans TC",sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText((done ? "✓ " : "○ ") + label, px + bw / 2, fy + 40);
+        px += bw + 14;
+      });
+    }
+
+    // 同步輸出到 <img> 方便預覽與手機長按存圖
+    img.src = cv.toDataURL("image/png");
+
+    // 更新右側里程碑狀態膠囊
+    $("ach-ms-list").innerHTML = MS_META.map(([k, lbl]) => {
+      const done = !!window.FP.milestones[k];
+      return `<span class="ms-pill ${done ? "done" : ""}">${done ? "✓ " : "○ "}${lbl}</span>`;
+    }).join("");
+  }
+
+  function wrapText(ctx, text, x, y, maxW, lh) {
+    let line = "", cy = y;
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW) {
+        ctx.fillText(line, x, cy); line = ch; cy += lh;
+      } else line += ch;
+    }
+    if (line) ctx.fillText(line, x, cy);
+  }
+
+  // 控制項事件
+  titleIn.value = window.FP.graph.title || "我的朋友圈實驗";
+  titleIn.addEventListener("input", () => {
+    window.FP.graph.title = titleIn.value.trim() || "我的關係網";
+    const bt = document.getElementById("build-title");
+    if (bt && bt.value !== titleIn.value) bt.value = titleIn.value;
+    renderAchievementCard();
+  });
+  authorIn.addEventListener("input", () => {
+    window.FP.graph.author = authorIn.value.trim();
+    renderAchievementCard();
+  });
+  document.querySelectorAll("#ach-themes button").forEach(btn => {
+    btn.onclick = () => {
+      cardTheme = btn.dataset.atheme;
+      document.querySelectorAll("#ach-themes button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      renderAchievementCard();
+    };
+  });
+  ["ach-show-names", "ach-show-hub", "ach-show-ms"].forEach(id => $(id).addEventListener("change", renderAchievementCard));
+
+  $("ach-download").onclick = () => {
+    renderAchievementCard();
+    const safeName = (titleIn.value.trim() || "我的關係網").replace(/[\\/:*?"<>|]/g, "_");
+    const a = document.createElement("a");
+    a.download = `${safeName}-友誼悖論成就圖.png`;
+    a.href = cv.toDataURL("image/png");
+    a.click();
+    $("ach-status").textContent = `已下載「${a.download}」！`;
+  };
+
+  $("ach-share").onclick = async () => {
+    renderAchievementCard();
+    try {
+      const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+      if (!blob) throw Error();
+      const f = new File([blob], "friendship-paradox-achievement.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: titleIn.value.trim() || "我的關係網成就", text: "來看看我測出的友誼悖論關係網成就圖！" });
+        $("ach-status").textContent = "已開啟系統分享視窗。";
+      } else {
+        $("ach-status").textContent = "目前瀏覽器不支援直接分享圖片檔案，請點上方「下載成就圖片（PNG）」。";
+      }
+    } catch (e) {
+      if (e && e.name !== "AbortError") $("ach-status").textContent = "分享未完成，你仍可直接下載 PNG 成就圖檔。";
+    }
+  };
+
+  window.__renderAch = renderAchievementCard;
+  window.FP.onGraphChange(() => {
+    if (document.activeElement !== titleIn) titleIn.value = window.FP.graph.title || "我的朋友圈實驗";
+    renderAchievementCard();
+  });
+  renderAchievementCard();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAchievementCard);
+})();
+
+/* =========================================================================
+   全域 5 頁路由、進度列、目錄抽屜與快捷鍵
+   ========================================================================= */
+(function(){
+  const PAGES = ["theme", "build", "compare", "epidemic", "achievement"];
+  const META = {
+    theme:       { code: "01 / 05", name: "大主題", pct: 20, prev: null, next: "第 2 頁：動手連結自己的關係網 →" },
+    build:       { code: "02 / 05", name: "動手連結關係網", pct: 40, prev: "← 回第 1 頁：大主題", next: "第 3 頁：故事例子 vs 數學原理 →" },
+    compare:     { code: "03 / 05", name: "故事 vs 數學原理", pct: 60, prev: "← 回第 2 頁：動手連結關係網", next: "第 4 頁：生活上的疫情應用 →" },
+    epidemic:    { code: "04 / 05", name: "疫情角度的生活應用", pct: 80, prev: "← 回第 3 頁：故事 vs 數學原理", next: "第 5 頁：生成專屬成就圖片 →" },
+    achievement: { code: "05 / 05", name: "關係網成就圖片檔案", pct: 100, prev: "← 回第 4 頁：疫情應用", next: "回到第 1 頁重新回顧 →" }
+  };
+
+  const tbProg = document.getElementById("tb-prog"), tbBar = document.getElementById("tb-bar");
+  const navLinks = [...document.querySelectorAll("#tb-steps a, #toc-list a")];
+  const menuBtn = document.getElementById("menu-btn"), drawer = document.getElementById("toc-drawer"), backdrop = document.getElementById("toc-backdrop"), closeBtn = document.getElementById("toc-close");
+  let curPage = "theme", menuOpen = false;
+
+  function setMenu(open) {
+    menuOpen = open;
+    drawer.hidden = !open; backdrop.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) closeBtn.focus();
+  }
+  menuBtn.onclick = () => setMenu(!menuOpen);
+  closeBtn.onclick = () => setMenu(false);
+  backdrop.onclick = () => setMenu(false);
+  document.querySelectorAll("#toc-list a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+  // 自動在每頁底部加上上一頁／下一頁導覽條
+  PAGES.forEach((p, idx) => {
+    const sec = document.getElementById("v-" + p), m = META[p];
+    const prevP = PAGES[idx - 1], nextP = PAGES[idx + 1] || PAGES[0];
+    const bar = document.createElement("div");
+    bar.className = "nextbar";
+    bar.innerHTML = (m.prev && prevP ? `<a href="#${prevP}">${m.prev}</a>` : "") + `<a class="nx" href="#${nextP}">${m.next}</a>`;
+    sec.appendChild(bar);
+  });
+
+  function route() {
+    let h = location.hash.slice(1);
+    if (!PAGES.includes(h)) h = PAGES[0];
+    curPage = h;
+    PAGES.forEach(p => {
+      const el = document.getElementById("v-" + p);
+      const show = p === h;
+      el.hidden = !show;
+      if (show) { el.classList.remove("view-anim"); void el.offsetWidth; el.classList.add("view-anim"); }
+    });
+    const m = META[h];
+    tbProg.innerHTML = `<b>${m.code}</b>${m.name}`;
+    tbBar.style.width = m.pct + "%";
+    navLinks.forEach(a => a.hash === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+
+    setTimeout(() => {
+      dispatchEvent(new Event("resize"));
+      if (h === "build" && window.__sizeBuildCanvas) window.__sizeBuildCanvas();
+      if (h === "epidemic" && window.__renderEpi) window.__renderEpi();
+      if (h === "achievement" && window.__renderAch) window.__renderAch();
+    }, 0);
+  }
+
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "Escape" && menuOpen) { e.preventDefault(); setMenu(false); return; }
+    if (e.key === "m" || e.key === "M") { e.preventDefault(); setMenu(!menuOpen); return; }
+    if (menuOpen) return;
+    const idx = PAGES.indexOf(curPage);
+    if (e.key === "ArrowRight" && idx < PAGES.length - 1) { e.preventDefault(); location.hash = "#" + PAGES[idx + 1]; }
+    else if (e.key === "ArrowLeft" && idx > 0) { e.preventDefault(); location.hash = "#" + PAGES[idx - 1]; }
+  });
+
+  addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+  route();
+})();
+</script>
+</body>
+</html>
