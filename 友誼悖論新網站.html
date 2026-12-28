@@ -6,7 +6,7 @@
 <title>友誼悖論實驗室：你的朋友，真的比你多嗎？</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -627,27 +627,134 @@ tbody td:not(:first-child){font-family:var(--fm)}
   .tb-sep{display:none}
   #build-canvas{height:360px}
 }
+
+/* ==================== ENGLISH RE-LAYOUT & TYPOGRAPHY ==================== */
+:root[data-lang="en"]{
+  --fd:"Fraunces",Georgia,"Times New Roman",serif;
+  --fb:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+}
+:root[data-lang="en"] body{font-size:15.5px;line-height:1.64}
+:root[data-lang="en"] .tb-brand{font-size:17px;letter-spacing:-.015em;font-weight:800}
+:root[data-lang="en"] .tb-steps a{font-size:12.5px;padding:5px 10px}
+@media(min-width:1101px){:root[data-lang="en"] .tb-sep,:root[data-lang="en"] .tb-prog{display:none}}
+@media(max-width:1100px){:root[data-lang="en"] .tb-steps{display:none}}
+:root[data-lang="en"] .home-q{font-size:clamp(32px,3.85vw,48px);line-height:1.1;letter-spacing:-.025em}
+:root[data-lang="en"] .home-q2{font-size:clamp(16.5px,1.9vw,20px);line-height:1.42}
+:root[data-lang="en"] .home-thesis strong{font-size:clamp(18px,1.9vw,22px);line-height:1.32}
+:root[data-lang="en"] h2.pt{font-size:clamp(25px,3.2vw,35px);line-height:1.18;letter-spacing:-.02em}
+:root[data-lang="en"] h3.sh{font-size:19px;letter-spacing:-.015em;line-height:1.3}
+:root[data-lang="en"] .btn,:root[data-lang="en"] button{letter-spacing:0}
+:root[data-lang="en"] .row{grid-template-columns:8.8em 1fr 3.6em}
+:root[data-lang="en"] .degree-row{grid-template-columns:80px 1fr 62px}
+:root[data-lang="en"] .px-trow{grid-template-columns:9.4em 1fr auto}
+:root[data-lang="en"] .road-card b{font-size:15px;line-height:1.25}
+:root[data-lang="en"] .vs-tab b{font-size:16.5px;line-height:1.28}
+:root[data-lang="en"] .epi-tab b{font-size:16px}
+:root[data-lang="en"] .epi-kpi strong{font-size:20px}
+:root[data-lang="en"] .proof-card h4{font-size:17px;line-height:1.3}
+:root[data-lang="en"] .toc-head h2{letter-spacing:-.01em}
+
+/* ==================== ENTRY LANGUAGE SELECTOR GATE ==================== */
+.lang-gate{
+  position:fixed;inset:0;z-index:120;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(15,24,25,.64);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.lang-card{
+  width:min(680px,100%);
+  background:var(--surface);border:1.5px solid var(--line-strong);border-radius:22px;
+  padding:clamp(24px,4vw,38px);
+  box-shadow:0 28px 68px rgba(15,24,25,.32);
+  text-align:center;
+}
+.lang-badge{
+  display:inline-block;padding:4px 13px;border-radius:999px;
+  background:var(--jade-soft);color:var(--jade);
+  font:700 11.5px "IBM Plex Mono",monospace;letter-spacing:.12em;margin-bottom:14px;
+}
+.lang-card h1{
+  margin:0 0 8px;
+  font-family:"Fraunces","Noto Serif TC",serif;
+  font-size:clamp(24px,3.6vw,34px);font-weight:800;line-height:1.22;color:var(--ink);
+}
+.lang-sub{margin:0 0 24px;font-size:14.5px;color:var(--mute);line-height:1.6}
+.lang-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+@media(max-width:560px){.lang-choices{grid-template-columns:1fr}}
+.lang-opt{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:20px 20px 18px;border:2px solid var(--line);border-radius:16px;
+  background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease,box-shadow .16s ease;
+}
+.lang-opt:hover{
+  transform:translateY(-3px);border-color:var(--jade);
+  background:var(--jade-soft);color:var(--ink);
+  box-shadow:0 12px 26px rgba(20,107,90,.14);
+}
+.lang-opt.en-opt:hover{
+  border-color:var(--seal);background:var(--seal-soft);
+  box-shadow:0 12px 26px rgba(179,38,30,.14);
+}
+.lang-opt .lo-tag{
+  font:700 11px "IBM Plex Mono",monospace;letter-spacing:.1em;
+  padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--jade);
+}
+.lang-opt.en-opt .lo-tag{color:var(--seal)}
+.lang-opt strong{font-size:21px;font-weight:800;line-height:1.25;margin-top:4px;display:block}
+.lang-opt.zh-opt strong{font-family:"Noto Serif TC",serif}
+.lang-opt.en-opt strong{font-family:"Fraunces",Georgia,serif}
+.lang-opt small{font-size:13px;font-weight:400;color:var(--mute);line-height:1.5;display:block}
+.lang-opt .lo-cta{margin-top:8px;font-size:13px;font-weight:700;color:var(--jade)}
+.lang-opt.en-opt .lo-cta{color:var(--seal)}
+.lang-foot{margin:18px 0 0;font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
 
+<!-- ==================== 進入語言選擇畫面 ==================== -->
+<div class="lang-gate" id="lang-gate" role="dialog" aria-modal="true" aria-labelledby="lang-gate-title">
+  <div class="lang-card">
+    <span class="lang-badge">FRIENDSHIP PARADOX LAB · 友誼悖論實驗室</span>
+    <h1 id="lang-gate-title">選擇語言 · Choose Language</h1>
+    <p class="lang-sub">歡迎來到友誼悖論互動實驗室，請選擇您偏好的瀏覽語言。<br>Welcome! Choose your preferred language to explore the interactive lab.</p>
+    <div class="lang-choices">
+      <button type="button" class="lang-opt zh-opt" data-choose-lang="zh">
+        <span class="lo-tag">繁體中文 · ZH-HANT</span>
+        <strong>友誼悖論實驗室</strong>
+        <small>探索互動關係網、希臘／北歐／埃及神話與水滸傳實測、數學證明、疫情模擬與專屬成就圖卡。</small>
+        <span class="lo-cta">進入中文版 →</span>
+      </button>
+      <button type="button" class="lang-opt en-opt" data-choose-lang="en">
+        <span class="lo-tag">ENGLISH · EN</span>
+        <strong>Friendship Paradox Lab</strong>
+        <small>Re-styled English edition with custom network builder, mythology &amp; novel case studies, proofs, epidemic sims &amp; PNG badge.</small>
+        <span class="lo-cta">Enter English Edition →</span>
+      </button>
+    </div>
+    <p class="lang-foot">進入後仍可隨時於右上角切換語言 · You can switch languages anytime from the top bar.</p>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="topbar-in">
     <div class="tb-left">
-      <a class="tb-brand" href="#theme">友誼悖論實驗室</a>
+      <a class="tb-brand" href="#theme" data-en="Friendship Paradox Lab">友誼悖論實驗室</a>
       <span class="tb-sep" aria-hidden="true">|</span>
       <span class="tb-prog" id="tb-prog"><b>01 / 05</b>大主題</span>
     </div>
     <nav class="tb-steps" id="tb-steps" aria-label="主要頁面導覽">
-      <a href="#theme">1. 大主題</a>
-      <a href="#build">2. 動手連關係網</a>
-      <a href="#compare">3. 故事 vs 原理</a>
-      <a href="#epidemic">4. 疫情應用</a>
-      <a href="#achievement">5. 成就圖片</a>
+      <a href="#theme" data-en="1. Overview">1. 大主題</a>
+      <a href="#build" data-en="2. Build Network">2. 動手連關係網</a>
+      <a href="#compare" data-en="3. Stories vs Math">3. 故事 vs 原理</a>
+      <a href="#epidemic" data-en="4. Epidemics">4. 疫情應用</a>
+      <a href="#achievement" data-en="5. Badge PNG">5. 成就圖片</a>
     </nav>
     <div class="tb-right">
-      <button type="button" class="tb-icon-btn" id="theme-toggle" aria-label="切換深淺色模式">◐ 外觀</button>
-      <button type="button" class="tb-icon-btn" id="menu-btn" aria-expanded="false" aria-controls="toc-drawer">目錄 <kbd>M</kbd></button>
+      <button type="button" class="tb-icon-btn" id="lang-toggle" aria-label="Switch language / 切換語言">🌐 EN</button>
+      <button type="button" class="tb-icon-btn" id="theme-toggle" aria-label="切換深淺色模式" data-en="◐ Theme">◐ 外觀</button>
+      <button type="button" class="tb-icon-btn" id="menu-btn" aria-expanded="false" aria-controls="toc-drawer" data-en-html="Menu <kbd>M</kbd>">目錄 <kbd>M</kbd></button>
     </div>
   </div>
   <div class="tb-track" aria-hidden="true"><div class="tb-bar" id="tb-bar"></div></div>
@@ -656,20 +763,20 @@ tbody td:not(:first-child){font-family:var(--fm)}
 <div class="toc-backdrop" id="toc-backdrop" hidden></div>
 <aside class="toc-drawer" id="toc-drawer" role="dialog" aria-modal="true" aria-label="章節目錄" hidden>
   <div class="toc-head">
-    <h2>網站五頁導覽</h2>
-    <button type="button" class="tb-icon-btn" id="toc-close">關閉 <kbd>Esc</kbd></button>
+    <h2 data-en="5-Page Guide">網站五頁導覽</h2>
+    <button type="button" class="tb-icon-btn" id="toc-close" data-en-html="Close <kbd>Esc</kbd>">關閉 <kbd>Esc</kbd></button>
   </div>
   <ul id="toc-list" class="toc-list">
-    <li><a href="#theme"><span class="toc-num">01</span><span class="toc-title">大主題：友誼悖論</span><span class="toc-sub">認識核心概念、互動示意圖與五頁導覽</span></a></li>
-    <li><a href="#build"><span class="toc-num">02</span><span class="toc-title">動手連結自己的關係網</span><span class="toc-sub">直接點選連線、拖曳排版與即時悖論分析</span></a></li>
-    <li><a href="#compare"><span class="toc-num">03</span><span class="toc-title">小說故事 vs 數學原理</span><span class="toc-sub">神話與水滸實測對照 6 人模型與公式推演</span></a></li>
-    <li><a href="#epidemic"><span class="toc-num">04</span><span class="toc-title">生活應用：疫情預警與防疫</span><span class="toc-sub">朋友感測器提早預警與熟人疫苗模擬實驗</span></a></li>
-    <li><a href="#achievement"><span class="toc-num">05</span><span class="toc-title">專屬關係網成就圖片</span><span class="toc-sub">將第二步關係網生成高畫質成就 PNG 檔案</span></a></li>
+    <li><a href="#theme"><span class="toc-num">01</span><span class="toc-title" data-en="Overview: The Friendship Paradox">大主題：友誼悖論</span><span class="toc-sub" data-en="Core intuition, live network canvas & 5-page roadmap">認識核心概念、互動示意圖與五頁導覽</span></a></li>
+    <li><a href="#build"><span class="toc-num">02</span><span class="toc-title" data-en="Build Your Own Network">動手連結自己的關係網</span><span class="toc-sub" data-en="Click to connect nodes, drag to arrange & see live metrics">直接點選連線、拖曳排版與即時悖論分析</span></a></li>
+    <li><a href="#compare"><span class="toc-num">03</span><span class="toc-title" data-en="Stories vs. Mathematics">小說故事 vs 數學原理</span><span class="toc-sub" data-en="Mythology & novel networks alongside the 6-node proof">神話與水滸實測對照 6 人模型與公式推演</span></a></li>
+    <li><a href="#epidemic"><span class="toc-num">04</span><span class="toc-title" data-en="Real-World Epidemic Defense">生活應用：疫情預警與防疫</span><span class="toc-sub" data-en="Simulate friend sensors and acquaintance immunization">朋友感測器提早預警與熟人疫苗模擬實驗</span></a></li>
+    <li><a href="#achievement"><span class="toc-num">05</span><span class="toc-title" data-en="Network Achievement Badge">專屬關係網成就圖片</span><span class="toc-sub" data-en="Export your Step 2 network as a high-res PNG card">將第二步關係網生成高畫質成就 PNG 檔案</span></a></li>
   </ul>
   <div class="toc-foot">
-    <span><kbd>←</kbd> <kbd>→</kbd> 切換頁面</span>
-    <span><kbd>M</kbd> 開關目錄</span>
-    <span><kbd>Esc</kbd> 關閉</span>
+    <span data-en-html="<kbd>←</kbd> <kbd>→</kbd> Switch pages"><kbd>←</kbd> <kbd>→</kbd> 切換頁面</span>
+    <span data-en-html="<kbd>M</kbd> Toggle menu"><kbd>M</kbd> 開關目錄</span>
+    <span data-en-html="<kbd>Esc</kbd> Close"><kbd>Esc</kbd> 關閉</span>
   </div>
 </aside>
 
@@ -678,58 +785,58 @@ tbody td:not(:first-child){font-family:var(--fm)}
   <div class="wrap">
     <div class="home-hero">
       <div>
-        <p class="kicker"><span class="kicker-dot"></span>01 / 05 · 互動統計探究專題</p>
-        <h2 class="home-q">你的朋友，<br><em>真的比你多嗎？</em></h2>
-        <p class="home-q2">友誼悖論（Friendship Paradox）：平均而言，你朋友的朋友，通常比你還多。</p>
+        <p class="kicker" data-en-html='<span class="kicker-dot"></span>01 / 05 · INTERACTIVE STATISTICS LAB'><span class="kicker-dot"></span>01 / 05 · 互動統計探究專題</p>
+        <h2 class="home-q" data-en-html="Do Your Friends Have<br><em>More Friends</em> Than You?">你的朋友，<br><em>真的比你多嗎？</em></h2>
+        <p class="home-q2" data-en="The Friendship Paradox: On average, your friends have more friends than you do.">友誼悖論（Friendship Paradox）：平均而言，你朋友的朋友，通常比你還多。</p>
         <div class="home-thesis">
-          <span class="thesis-label">一句話看懂核心概念</span>
-          <strong>朋友多的人，<span>更容易出現在你的朋友圈裡。</span></strong>
-          <p>這不是因為你人緣差，而是因為「從朋友名單往外看」本身就是一種加權抽樣——人氣王會被重複看見無數次。</p>
+          <span class="thesis-label" data-en="CORE IDEA IN ONE SENTENCE">一句話看懂核心概念</span>
+          <strong data-en-html="Well-connected people are <span>far more likely to be in your friend list.</span>">朋友多的人，<span>更容易出現在你的朋友圈裡。</span></strong>
+          <p data-en="It isn't about your popularity—looking outward through friend lists is size-biased sampling, where social hubs get counted over and over.">這不是因為你人緣差，而是因為「從朋友名單往外看」本身就是一種加權抽樣——人氣王會被重複看見無數次。</p>
         </div>
         <div class="home-keypoints">
           <div class="home-point">
             <span class="point-no">01</span>
-            <div><b>結構現象，不是個人問題</b><small>社交樞紐連結眾多朋友，把「朋友的平均」自然往上拉高。</small></div>
+            <div><b data-en="Network Structure, Not You">結構現象，不是個人問題</b><small data-en="Social hubs connect to many people, naturally pulling up your friends' average.">社交樞紐連結眾多朋友，把「朋友的平均」自然往上拉高。</small></div>
           </div>
           <div class="home-point">
             <span class="point-no">02</span>
-            <div><b>並非絕對，且能造福生活</b><small>人人朋友數相同時悖論會消失；善用它甚至能提前兩週預警疫情！</small></div>
+            <div><b data-en="Not Absolute — and Useful">並非絕對，且能造福生活</b><small data-en="It vanishes when everyone has equal friends—and helps warn of epidemics 2 weeks early!">人人朋友數相同時悖論會消失；善用它甚至能提前兩週預警疫情！</small></div>
           </div>
         </div>
         <div class="home-cta">
-          <a class="btn jade" href="#build">開始動手連出自己的關係網 →</a>
-          <a class="btn alt" href="#compare">先看小說例子 vs 數學公式</a>
+          <a class="btn jade" href="#build" data-en="Build Your Own Network →">開始動手連出自己的關係網 →</a>
+          <a class="btn alt" href="#compare" data-en="Explore Stories vs. Math Proof">先看小說例子 vs 數學公式</a>
         </div>
       </div>
 
       <div class="hero-stage">
         <canvas id="hero-cv" role="img" aria-label="動態社交網路示意圖"></canvas>
         <div class="hero-cap">
-          <span><i style="background:var(--seal)"></i>高連結樞紐（容易被認識）</span>
-          <span><i style="background:var(--node)"></i>一般節點</span>
-          <span id="hero-hover-tip">移動滑鼠可檢視節點連線數</span>
+          <span data-en-html='<i style="background:var(--seal)"></i>High-Degree Hubs (Easy to Meet)'><i style="background:var(--seal)"></i>高連結樞紐（容易被認識）</span>
+          <span data-en-html='<i style="background:var(--node)"></i>Regular Nodes'><i style="background:var(--node)"></i>一般節點</span>
+          <span id="hero-hover-tip" data-en="Hover over any node to inspect connections">移動滑鼠可檢視節點連線數</span>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <p class="kicker" style="margin-bottom:4px">LIVE SNAPSHOT · 即時數據預覽</p>
-      <p style="margin:0;font-size:15px"><b>什麼是友誼悖論？</b> 把網路中每個人各算一次，得到「全體平均朋友數」；再沿著每條友誼連線往外看，計算「朋友的平均朋友數」。下方數據會即時同步你在<b>第 2 頁</b>建立的關係網：</p>
+      <p class="kicker" style="margin-bottom:4px" data-en="LIVE SNAPSHOT · REAL-TIME METRICS">LIVE SNAPSHOT · 即時數據預覽</p>
+      <p style="margin:0;font-size:15px" data-en-html="<b>What is the Friendship Paradox?</b> Count every person once for the global mean; then follow every friendship edge to compute your friends' mean. The numbers below stay synced live with your <b>Page 2</b> network:"><b>什麼是友誼悖論？</b> 把網路中每個人各算一次，得到「全體平均朋友數」；再沿著每條友誼連線往外看，計算「朋友的平均朋友數」。下方數據會即時同步你在<b>第 2 頁</b>建立的關係網：</p>
       <div class="data-compare" aria-live="polite">
-        <article><small>全體平均朋友數 (μ)</small><strong id="home-avg">—</strong><small>每個人等權重平均</small></article>
-        <article class="jade-acc"><small>朋友的平均朋友數 (μ<sub>f</sub>)</small><strong id="home-favg">—</strong><small>沿友誼連線加權平均</small></article>
-        <article class="accent"><small>友誼悖論倍率 (μ<sub>f</sub> / μ)</small><strong id="home-ratio">—</strong><small id="home-source">目前顯示預設範例網路</small></article>
+        <article><small data-en="Global Mean Friends (μ)">全體平均朋友數 (μ)</small><strong id="home-avg">—</strong><small data-en="Equal weight per person">每個人等權重平均</small></article>
+        <article class="jade-acc"><small data-en-html="Friends' Mean Friends (μ<sub>f</sub>)">朋友的平均朋友數 (μ<sub>f</sub>)</small><strong id="home-favg">—</strong><small data-en="Weighted along friendship edges">沿友誼連線加權平均</small></article>
+        <article class="accent"><small data-en-html="Paradox Ratio (μ<sub>f</sub> / μ)">友誼悖論倍率 (μ<sub>f</sub> / μ)</small><strong id="home-ratio">—</strong><small id="home-source">目前顯示預設範例網路</small></article>
       </div>
     </div>
 
     <div class="roadmap">
-      <p class="kicker">EXPLORE · 本站五頁探索路線</p>
+      <p class="kicker" data-en="EXPLORE · 5-PAGE INTERACTIVE ROADMAP">EXPLORE · 本站五頁探索路線</p>
       <div class="roadmap-grid">
-        <a class="road-card" href="#theme"><span>PAGE 01</span><b>大主題總覽</b><small>用視覺與關鍵數據，10 秒抓緊友誼悖論核心。</small></a>
-        <a class="road-card" href="#build"><span>PAGE 02</span><b>動手連關係網</b><small>親手新增人物、點擊連線，測出你圈子的悖論倍率。</small></a>
-        <a class="road-card" href="#compare"><span>PAGE 03</span><b>故事 vs 原理</b><small>一邊抽神話與水滸角色，一邊看數學公式完整推演。</small></a>
-        <a class="road-card" href="#epidemic"><span>PAGE 04</span><b>疫情超前應用</b><small>互動模擬朋友感測器與熟人疫苗，看悖論如何救命。</small></a>
-        <a class="road-card" href="#achievement"><span>PAGE 05</span><b>關係網成就圖</b><small>將第二步關係網打包成專屬高畫質 PNG 成就圖檔。</small></a>
+        <a class="road-card" href="#theme"><span>PAGE 01</span><b data-en="Overview">大主題總覽</b><small data-en="Grasp the core paradox in 10 seconds with visuals and live stats.">用視覺與關鍵數據，10 秒抓緊友誼悖論核心。</small></a>
+        <a class="road-card" href="#build"><span>PAGE 02</span><b data-en="Build Network">動手連關係網</b><small data-en="Add people, click to connect edges, and measure your circle's ratio.">親手新增人物、點擊連線，測出你圈子的悖論倍率。</small></a>
+        <a class="road-card" href="#compare"><span>PAGE 03</span><b data-en="Stories vs. Math">故事 vs 原理</b><small data-en="Sample mythology & Water Margin heroes alongside full math proofs.">一邊抽神話與水滸角色，一邊看數學公式完整推演。</small></a>
+        <a class="road-card" href="#epidemic"><span>PAGE 04</span><b data-en="Epidemic Defense">疫情超前應用</b><small data-en="Simulate friend sensors & acquaintance vaccination in live outbreaks.">互動模擬朋友感測器與熟人疫苗，看悖論如何救命。</small></a>
+        <a class="road-card" href="#achievement"><span>PAGE 05</span><b data-en="Achievement PNG">關係網成就圖</b><small data-en="Export your Step 2 network as a shareable high-res PNG badge.">將第二步關係網打包成專屬高畫質 PNG 成就圖檔。</small></a>
       </div>
     </div>
   </div>
@@ -739,21 +846,21 @@ tbody td:not(:first-child){font-family:var(--fm)}
 <section id="v-build" hidden>
   <div class="wrap">
     <p class="kicker">02 / 05 · HANDS-ON NETWORK BUILDER</p>
-    <h2 class="pt">動手連結<b>自己的關係網</b></h2>
-    <p class="lead">新增人物、在畫布上直接點擊兩個人建立或取消連線（也可拖曳調整位置）。這張關係網會同步帶入<b>第 3 頁公式驗證</b>、<b>第 4 頁疫情模擬</b>，並在第 <b>5 頁</b>匯出成你的專屬成就圖片！</p>
+    <h2 class="pt" data-en-html="Build <b>Your Own Social Network</b>">動手連結<b>自己的關係網</b></h2>
+    <p class="lead" data-en-html="Add people and click any two nodes on the canvas to connect or disconnect them (drag to arrange). Your network automatically syncs to <b>Page 3 Formula Verification</b>, <b>Page 4 Epidemic Sims</b>, and <b>Page 5 PNG Badge Export</b>!">新增人物、在畫布上直接點擊兩個人建立或取消連線（也可拖曳調整位置）。這張關係網會同步帶入<b>第 3 頁公式驗證</b>、<b>第 4 頁疫情模擬</b>，並在第 <b>5 頁</b>匯出成你的專屬成就圖片！</p>
 
     <div class="builder-top">
       <div class="topic-wrap">
-        <label for="build-title">關係網主題</label>
-        <input id="build-title" type="text" value="我的朋友圈實驗" maxlength="28" placeholder="例如：高二三班朋友圈、社團關係網">
+        <label for="build-title" data-en="Network Title">關係網主題</label>
+        <input id="build-title" type="text" value="我的朋友圈實驗" maxlength="36" placeholder="例如：高二三班朋友圈、社團關係網" data-en-ph="e.g., My Friend Circle, Club Network">
       </div>
       <div class="preset-row" aria-label="快速套用關係網範本">
-        <button type="button" class="alt" data-bpreset="class">🏫 班級範例</button>
-        <button type="button" class="alt" data-bpreset="star">⭐ 星狀樞紐</button>
-        <button type="button" class="alt" data-bpreset="ring">⭕ 均等環狀</button>
-        <button type="button" class="alt" data-bpreset="clubs">🎭 雙社團橋接</button>
-        <button type="button" class="alt" id="b-random-gen">🎲 隨機生成</button>
-        <button type="button" class="danger" id="b-clear-all">清空</button>
+        <button type="button" class="alt" data-bpreset="class" data-en="🏫 Class Demo">🏫 班級範例</button>
+        <button type="button" class="alt" data-bpreset="star" data-en="⭐ Star Hub">⭐ 星狀樞紐</button>
+        <button type="button" class="alt" data-bpreset="ring" data-en="⭕ Equal Ring">⭕ 均等環狀</button>
+        <button type="button" class="alt" data-bpreset="clubs" data-en="🎭 Two Clubs">🎭 雙社團橋接</button>
+        <button type="button" class="alt" id="b-random-gen" data-en="🎲 Random">🎲 隨機生成</button>
+        <button type="button" class="danger" id="b-clear-all" data-en="Clear">清空</button>
       </div>
     </div>
 
@@ -762,36 +869,36 @@ tbody td:not(:first-child){font-family:var(--fm)}
         <div class="stage">
           <div class="mode-bar">
             <div class="seg-toggle" role="group" aria-label="畫布操作模式">
-              <button type="button" id="mode-connect" aria-pressed="true">🔗 連線模式（點兩人連／斷線）</button>
-              <button type="button" id="mode-inspect" aria-pressed="false">🔍 觀察模式（點一人看朋友）</button>
+              <button type="button" id="mode-connect" aria-pressed="true" data-en="🔗 Connect Mode (Click 2 to link)">🔗 連線模式（點兩人連／斷線）</button>
+              <button type="button" id="mode-inspect" aria-pressed="false" data-en="🔍 Inspect Mode (Click 1 to view)">🔍 觀察模式（點一人看朋友）</button>
             </div>
-            <button type="button" class="alt" id="b-auto-layout" style="padding:6px 11px;font-size:12.5px">✨ 自動整理排版</button>
+            <button type="button" class="alt" id="b-auto-layout" style="padding:6px 11px;font-size:12.5px" data-en="✨ Auto Layout">✨ 自動整理排版</button>
           </div>
 
           <div class="add-bar">
-            <input id="b-new-name" type="text" maxlength="16" placeholder="輸入人物名稱（例如：我、小明、社團學姊）後按 Enter">
-            <button type="button" class="jade" id="b-add-btn">＋ 加入人物</button>
-            <button type="button" class="danger" id="b-del-btn" disabled>× 刪除選取人物</button>
+            <input id="b-new-name" type="text" maxlength="18" placeholder="輸入人物名稱（例如：我、小明、社團學姊）後按 Enter" data-en-ph="Enter a name (e.g., Me, Alex, Sam) and press Enter">
+            <button type="button" class="jade" id="b-add-btn" data-en="＋ Add Person">＋ 加入人物</button>
+            <button type="button" class="danger" id="b-del-btn" disabled data-en="× Remove Selected">× 刪除選取人物</button>
           </div>
 
           <canvas id="build-canvas" role="img" aria-label="自訂關係網互動畫布"></canvas>
 
           <div class="canvas-status">
             <span id="b-status">連線模式：依序點擊兩位人物即可建立或取消連線；按住人物拖曳可自由調整位置。</span>
-            <span style="font-size:12px">紅圈＝高連結樞紐｜拖曳可排版</span>
+            <span style="font-size:12px" data-en="Red = Top Hub | Drag to reposition">紅圈＝高連結樞紐｜拖曳可排版</span>
           </div>
         </div>
 
         <details class="fold">
-          <summary>進階：用文字批次編輯，或匯入 CSV / TXT / JSON 檔案</summary>
+          <summary data-en="Advanced: Batch Text Editor or Import CSV / TXT / JSON">進階：用文字批次編輯，或匯入 CSV / TXT / JSON 檔案</summary>
           <div class="fold-body">
-            <p class="note" style="margin:0 0 8px">每行輸入 <code>人物A,人物B</code>（或 <code>人物A:朋友1,朋友2</code>），也支援 JSON。所有資料僅在你的瀏覽器本地運算，不會上傳任何伺服器。</p>
+            <p class="note" style="margin:0 0 8px" data-en-html="Enter <code>PersonA,PersonB</code> (or <code>PersonA:Friend1,Friend2</code>) per line, or paste JSON. Everything runs 100% locally in your browser—nothing is uploaded.">每行輸入 <code>人物A,人物B</code>（或 <code>人物A:朋友1,朋友2</code>），也支援 JSON。所有資料僅在你的瀏覽器本地運算，不會上傳任何伺服器。</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
               <input id="b-file" type="file" accept=".csv,.txt,.json,text/plain,text/csv,application/json" aria-label="匯入關係資料檔">
             </div>
             <textarea id="b-raw" spellcheck="false" aria-label="批次關係文字資料"></textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
-              <button type="button" class="jade" id="b-apply-raw">套用文字到關係圖</button>
+              <button type="button" class="jade" id="b-apply-raw" data-en="Apply Text to Graph">套用文字到關係圖</button>
               <span id="b-raw-msg" class="note" style="margin:0"></span>
             </div>
           </div>
@@ -808,32 +915,32 @@ tbody td:not(:first-child){font-family:var(--fm)}
         </div>
 
         <div class="stat-grid4">
-          <div class="stat-tile"><small>人物數 (N)</small><strong id="b-n">0</strong></div>
-          <div class="stat-tile"><small>關係連線 (E)</small><strong id="b-e">0</strong></div>
-          <div class="stat-tile"><small>全體平均朋友數 (μ)</small><strong id="b-avg">—</strong></div>
-          <div class="stat-tile"><small>朋友平均朋友數 (μ<sub>f</sub>)</small><strong id="b-favg" style="color:var(--jade)">—</strong></div>
+          <div class="stat-tile"><small data-en="People (N)">人物數 (N)</small><strong id="b-n">0</strong></div>
+          <div class="stat-tile"><small data-en="Friendships (E)">關係連線 (E)</small><strong id="b-e">0</strong></div>
+          <div class="stat-tile"><small data-en="Global Mean (μ)">全體平均朋友數 (μ)</small><strong id="b-avg">—</strong></div>
+          <div class="stat-tile"><small data-en-html="Friends' Mean (μ<sub>f</sub>)">朋友平均朋友數 (μ<sub>f</sub>)</small><strong id="b-favg" style="color:var(--jade)">—</strong></div>
         </div>
 
         <div class="degree-box">
-          <h4>朋友數分布（度數統計）</h4>
-          <div id="b-deg-list" class="note" style="margin:0">尚無資料</div>
+          <h4 data-en="Friend Count Distribution (Degree Histogram)">朋友數分布（度數統計）</h4>
+          <div id="b-deg-list" class="note" style="margin:0" data-en="No data yet">尚無資料</div>
         </div>
 
         <div class="inspect-box" aria-live="polite">
           <div class="inspect-head">
             <h4 class="inspect-name" id="b-sel-name">點選人物或隨機驗證</h4>
-            <button type="button" class="soft" id="b-pick-random" style="padding:6px 12px;font-size:13px">🎲 隨機抽一人驗證</button>
+            <button type="button" class="soft" id="b-pick-random" style="padding:6px 12px;font-size:13px" data-en="🎲 Pick Random Person">🎲 隨機抽一人驗證</button>
           </div>
           <div id="b-sel-bars" hidden>
-            <div class="row"><span>他的朋友數</span><div class="trk"><div class="fill" id="b-f1" style="background:var(--seal)"></div></div><b id="b-v1"></b></div>
-            <div class="row"><span>朋友的平均</span><div class="trk"><div class="fill" id="b-f2" style="background:var(--jade)"></div></div><b id="b-v2"></b></div>
+            <div class="row"><span data-en="Own Friends">他的朋友數</span><div class="trk"><div class="fill" id="b-f1" style="background:var(--seal)"></div></div><b id="b-v1"></b></div>
+            <div class="row"><span data-en="Friends' Avg">朋友的平均</span><div class="trk"><div class="fill" id="b-f2" style="background:var(--jade)"></div></div><b id="b-v2"></b></div>
           </div>
           <p class="note" id="b-sel-detail" style="margin-top:6px">在畫布切換為「觀察模式」點選人物，或按上方「隨機抽一人驗證」，看看這個人是否感受到友誼悖論。</p>
           <div class="chips" id="b-sel-chips" hidden></div>
         </div>
 
         <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn jade" href="#achievement" style="flex:1">🏆 直接預覽我的成就圖片（第 5 頁）</a>
+          <a class="btn jade" href="#achievement" style="flex:1" data-en="🏆 Preview My Achievement PNG (Page 5)">🏆 直接預覽我的成就圖片（第 5 頁）</a>
         </div>
       </div>
     </div>
@@ -844,30 +951,30 @@ tbody td:not(:first-child){font-family:var(--fm)}
 <section id="v-compare" hidden>
   <div class="wrap">
     <p class="kicker">03 / 05 · STORIES VS. MATHEMATICS</p>
-    <h2 class="pt">看看他人例子<b>（小說故事）</b> vs 看原理<b>（數學＋公式推演）</b></h2>
-    <p class="lead">一邊從希臘、北歐、埃及神話與水滸傳的大規模人物網抽人實測；一邊走進 6 人直覺模型與嚴謹公式推演，親眼對照真實數據與公式 <code>μ<sub>f</sub> = μ(1 + CV²)</code>。</p>
+    <h2 class="pt" data-en-html="Real Examples <b>(Mythology &amp; Novels)</b> vs. Theory <b>(Math &amp; Proof)</b>">看看他人例子<b>（小說故事）</b> vs 看原理<b>（數學＋公式推演）</b></h2>
+    <p class="lead" data-en-html="Sample characters from Greek, Norse, Egyptian mythology and <i>Water Margin</i>; then switch to the 6-node intuition model and formal proof to verify <code>μ<sub>f</sub> = μ(1 + CV²)</code> firsthand.">一邊從希臘、北歐、埃及神話與水滸傳的大規模人物網抽人實測；一邊走進 6 人直覺模型與嚴謹公式推演，親眼對照真實數據與公式 <code>μ<sub>f</sub> = μ(1 + CV²)</code>。</p>
 
     <div class="vs-switcher" role="tablist" aria-label="故事實例與數學原理切換">
       <button type="button" class="vs-tab" role="tab" data-vs="stories" aria-selected="true">
-        <span>TRACK A · 實戰觀察</span>
-        <b>📖 看看他人例子（小說與神話故事）</b>
-        <small>在希臘、北歐、埃及神話與水滸世界中抽人驗證樞紐效應</small>
+        <span data-en="TRACK A · CASE STUDIES">TRACK A · 實戰觀察</span>
+        <b data-en="📖 Literary &amp; Mythological Networks">📖 看看他人例子（小說與神話故事）</b>
+        <small data-en="Sample Greek, Norse, Egyptian &amp; Water Margin worlds to witness hub effects">在希臘、北歐、埃及神話與水滸世界中抽人驗證樞紐效應</small>
       </button>
       <div class="vs-badge" aria-hidden="true">VS</div>
       <button type="button" class="vs-tab" role="tab" data-vs="math" aria-selected="false">
-        <span>TRACK B · 底層機制</span>
-        <b>📐 看原理（數學原理 ＋ 公式推演）</b>
-        <small>從 6 人沙盒直覺出發，一步步推導 μ + σ²/μ 與柯西不等式證明</small>
+        <span data-en="TRACK B · MATHEMATICAL PROOF">TRACK B · 底層機制</span>
+        <b data-en="📐 Math Intuition &amp; Formula Derivation">📐 看原理（數學原理 ＋ 公式推演）</b>
+        <small data-en="Go from the 6-person sandbox to Feld's μ + σ²/μ and Cauchy–Schwarz proof">從 6 人沙盒直覺出發，一步步推導 μ + σ²/μ 與柯西不等式證明</small>
       </button>
     </div>
 
     <!-- TRACK A: 小說故事例子 -->
     <div id="vs-pane-stories">
       <div class="pk" id="pk">
-        <button type="button" data-k="greek" aria-pressed="true"><b>🏛️ 希臘神話</b><span id="pk-greek"></span></button>
-        <button type="button" data-k="norse" aria-pressed="false"><b>🛡️ 北歐神話</b><span id="pk-norse"></span></button>
-        <button type="button" data-k="egypt" aria-pressed="false"><b>𓂀 埃及神話</b><span id="pk-egypt"></span></button>
-        <button type="button" data-k="shuihu" aria-pressed="false"><b>📖 水滸世界</b><span id="pk-shuihu"></span></button>
+        <button type="button" data-k="greek" aria-pressed="true"><b data-en="🏛️ Greek Mythology">🏛️ 希臘神話</b><span id="pk-greek"></span></button>
+        <button type="button" data-k="norse" aria-pressed="false"><b data-en="🛡️ Norse Mythology">🛡️ 北歐神話</b><span id="pk-norse"></span></button>
+        <button type="button" data-k="egypt" aria-pressed="false"><b data-en="𓂀 Egyptian Mythology">𓂀 埃及神話</b><span id="pk-egypt"></span></button>
+        <button type="button" data-k="shuihu" aria-pressed="false"><b data-en="📖 Water Margin">📖 水滸世界</b><span id="pk-shuihu"></span></button>
       </div>
 
       <section id="v-greek" class="story-net" hidden></section>
@@ -877,24 +984,24 @@ tbody td:not(:first-child){font-family:var(--fm)}
 
       <div class="card" style="margin-top:22px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-          <h3 class="sh" style="margin:0">四組故事完整網路實測總表</h3>
-          <button type="button" class="soft" id="jump-to-math" style="padding:6px 12px;font-size:13px">為什麼倍率正好等於 1 + CV²？切到右側看推演 →</button>
+          <h3 class="sh" style="margin:0" data-en="Full-Network Comparison Across All 4 Worlds">四組故事完整網路實測總表</h3>
+          <button type="button" class="soft" id="jump-to-math" style="padding:6px 12px;font-size:13px" data-en="Why does the ratio equal 1 + CV²? See the proof →">為什麼倍率正好等於 1 + CV²？切到右側看推演 →</button>
         </div>
         <div class="tw" id="story-summary-table"></div>
-        <p class="note">判讀重點：「倍率」＝ 朋友的平均朋友數 ÷ 全網平均朋友數，數學上精準等於 <b>1 + CV²</b>（變異係數平方加一）。「個別符合」代表朋友平均比自己多的人所佔比例。</p>
+        <p class="note" data-en-html="Key insight: Ratio = Friends' Mean ÷ Global Mean, which mathematically equals <b>1 + CV²</b>. 'Paradox Share' shows the percentage of characters whose friends average more friends than they do.">判讀重點：「倍率」＝ 朋友的平均朋友數 ÷ 全網平均朋友數，數學上精準等於 <b>1 + CV²</b>（變異係數平方加一）。「個別符合」代表朋友平均比自己多的人所佔比例。</p>
       </div>
     </div>
 
     <!-- TRACK B: 數學原理 ＋ 公式推演 -->
     <div id="vs-pane-math" hidden>
       <div class="card" style="margin-bottom:22px">
-        <p class="kicker">PART 1 · 先抓直覺（6 位同學四步驟互動模型）</p>
-        <h3 class="sh">為什麼平均 1.67 位朋友，換個視角竟暴增成 4.33 位？</h3>
+        <p class="kicker" data-en="PART 1 · INTUITION FIRST (6-PERSON 4-STEP MODEL)">PART 1 · 先抓直覺（6 位同學四步驟互動模型）</p>
+        <h3 class="sh" data-en="Why Does an Average of 1.67 Friends Jump to 4.33 from Your Friends' View?">為什麼平均 1.67 位朋友，換個視角竟暴增成 4.33 位？</h3>
         <div class="px-steps" id="px-steps" role="tablist" aria-label="六人直覺步驟">
-          <button type="button" class="px-step-btn" role="tab" data-step="1" aria-selected="true"><span>STEP 01</span><b>每人有幾位朋友</b></button>
-          <button type="button" class="px-step-btn" role="tab" data-step="2" aria-selected="false"><span>STEP 02</span><b>朋友各有幾位</b></button>
-          <button type="button" class="px-step-btn" role="tab" data-step="3" aria-selected="false"><span>STEP 03</span><b>人氣王被算 5 次</b></button>
-          <button type="button" class="px-step-btn" role="tab" data-step="4" aria-selected="false"><span>STEP 04</span><b>自由破除對稱沙盒</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="1" aria-selected="true"><span>STEP 01</span><b data-en="Own Friends">每人有幾位朋友</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="2" aria-selected="false"><span>STEP 02</span><b data-en="Friends' View">朋友各有幾位</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="3" aria-selected="false"><span>STEP 03</span><b data-en="Hub Counted 5×">人氣王被算 5 次</b></button>
+          <button type="button" class="px-step-btn" role="tab" data-step="4" aria-selected="false"><span>STEP 04</span><b data-en="Free Sandbox">自由破除對稱沙盒</b></button>
         </div>
 
         <div class="grid two">
@@ -904,52 +1011,52 @@ tbody td:not(:first-child){font-family:var(--fm)}
             </div>
             <div class="canvas-status" id="px-status">步驟 1／4：圓圈內數字代表每個人自己的朋友數。</div>
             <div class="bar" id="px-bar" hidden>
-              <button type="button" id="px-star" class="alt">恢復星狀網</button>
-              <button type="button" id="px-ring" class="alt">環狀均等（每人 2 友）</button>
-              <button type="button" id="px-full" class="alt">完全連通（每人 5 友）</button>
-              <button type="button" id="px-zero" class="alt">清空連線</button>
+              <button type="button" id="px-star" class="alt" data-en="Reset Star">恢復星狀網</button>
+              <button type="button" id="px-ring" class="alt" data-en="Equal Ring (2 each)">環狀均等（每人 2 友）</button>
+              <button type="button" id="px-full" class="alt" data-en="Complete (5 each)">完全連通（每人 5 友）</button>
+              <button type="button" id="px-zero" class="alt" data-en="Clear Edges">清空連線</button>
             </div>
           </div>
 
           <div aria-live="polite">
             <div id="px-p1">
-              <p class="kicker">步驟 1／4 · 先算全體平均</p>
-              <h3 class="sh">6 個人直接平均：每人 1.67 位朋友</h3>
-              <p>班上有 1 位超受歡迎的「人氣王甲」（認識另外 5 人），與 5 位只認識甲的同學（乙～己，每人各 1 位朋友）。</p>
+              <p class="kicker" data-en="STEP 1 / 4 · GLOBAL MEAN">步驟 1／4 · 先算全體平均</p>
+              <h3 class="sh" data-en="Simple Average Across 6 People: 1.67 Friends Each">6 個人直接平均：每人 1.67 位朋友</h3>
+              <p data-en="One super-popular classmate A knows all 5 others, while classmates B–F each know only A (1 friend each).">班上有 1 位超受歡迎的「人氣王甲」（認識另外 5 人），與 5 位只認識甲的同學（乙～己，每人各 1 位朋友）。</p>
               <div class="px-math">
-                <div class="eq-main">( 5 + 1 + 1 + 1 + 1 + 1 ) ÷ 6 = <b>1.67 位</b></div>
-                <div class="eq-sub">每個人等權重計算一次，得出全體平均 μ = 1.67。</div>
+                <div class="eq-main" data-en-html="( 5 + 1 + 1 + 1 + 1 + 1 ) ÷ 6 = <b>1.67 friends</b>">( 5 + 1 + 1 + 1 + 1 + 1 ) ÷ 6 = <b>1.67 位</b></div>
+                <div class="eq-sub" data-en="Counting each person once gives the global mean μ = 1.67.">每個人等權重計算一次，得出全體平均 μ = 1.67。</div>
               </div>
-              <p>這很直覺——大多數人只有 1 位朋友。但平常我們感受「別人朋友多不多」，看的是自己的朋友！</p>
+              <p data-en="Intuitively, most people here have just 1 friend. Yet in daily life, we judge popularity by looking at our own friends!">這很直覺——大多數人只有 1 位朋友。但平常我們感受「別人朋友多不多」，看的是自己的朋友！</p>
             </div>
 
             <div id="px-p2" hidden>
-              <p class="kicker">步驟 2／4 · 換成朋友的視角</p>
-              <h3 class="sh">問大家「你的朋友有幾位朋友」：暴增至 4.33 位！</h3>
+              <p class="kicker" data-en="STEP 2 / 4 · FRIEND PERSPECTIVE">步驟 2／4 · 換成朋友的視角</p>
+              <h3 class="sh" data-en="Ask Everyone 'How Many Friends Do Your Friends Have?' — It Surges to 4.33!">問大家「你的朋友有幾位朋友」：暴增至 4.33 位！</h3>
               <div class="px-math">
-                <div class="eq-sub" style="margin:0 0 6px">• <b>乙～己（5 人）</b>的唯一朋友是甲 → 看到的都是 <b style="color:var(--jade)">5</b><br>• <b>甲（1 人）</b>的朋友都是普通同學 → 看到的平均是 <b style="color:var(--seal)">1</b></div>
-                <div class="eq-main">( 1 + 5 + 5 + 5 + 5 + 5 ) ÷ 6 = <b class="j">4.33 位</b></div>
-                <div class="eq-sub">同一張關係網，換成朋友視角竟從 1.67 變 4.33（6 人裡有 5 人覺得朋友比自己多）！</div>
+                <div class="eq-sub" style="margin:0 0 6px" data-en-html='• <b>B–F (5 peers)</b> only know A → each sees <b style="color:var(--jade)">5</b><br>• <b>A (the hub)</b> knows only B–F → sees an average of <b style="color:var(--seal)">1</b>'>• <b>乙～己（5 人）</b>的唯一朋友是甲 → 看到的都是 <b style="color:var(--jade)">5</b><br>• <b>甲（1 人）</b>的朋友都是普通同學 → 看到的平均是 <b style="color:var(--seal)">1</b></div>
+                <div class="eq-main" data-en-html='( 1 + 5 + 5 + 5 + 5 + 5 ) ÷ 6 = <b class="j">4.33 friends</b>'>( 1 + 5 + 5 + 5 + 5 + 5 ) ÷ 6 = <b class="j">4.33 位</b></div>
+                <div class="eq-sub" data-en="Same network, different lens: 1.67 jumps to 4.33, and 5 out of 6 people feel their friends are more popular!">同一張關係網，換成朋友視角竟從 1.67 變 4.33（6 人裡有 5 人覺得朋友比自己多）！</div>
               </div>
             </div>
 
             <div id="px-p3" hidden>
-              <p class="kicker">步驟 3／4 · 抽樣偏差的真相</p>
-              <h3 class="sh">人氣王甲出現在 5 份名單裡，被重複數了 5 次</h3>
+              <p class="kicker" data-en="STEP 3 / 4 · SAMPLING BIAS REVEALED">步驟 3／4 · 抽樣偏差的真相</p>
+              <h3 class="sh" data-en="Hub A Appears on 5 Friend Lists — Counted 5 Times!">人氣王甲出現在 5 份名單裡，被重複數了 5 次</h3>
               <div class="px-tally">
-                <div class="px-trow hub"><span>甲（人氣王）</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><b>被算 5 次</b></div>
-                <div class="px-trow"><span>乙～己（各同學）</span><span class="dots"><i></i></span><b>各只被算 1 次</b></div>
+                <div class="px-trow hub"><span data-en="A (Popular Hub)">甲（人氣王）</span><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><b data-en="Counted 5×">被算 5 次</b></div>
+                <div class="px-trow"><span data-en="B–F (Each Peer)">乙～己（各同學）</span><span class="dots"><i></i></span><b data-en="Counted 1× each">各只被算 1 次</b></div>
               </div>
-              <p>這在統計學稱為<b>按大小比例抽樣（Size-biased Sampling）</b>：連結越多的人，越容易被抽到、被看見；連結少的人則幾乎不被看見。</p>
+              <p data-en-html="Statisticians call this <b>Size-Biased Sampling</b>: people with more connections are disproportionately sampled and seen, while quieter nodes rarely appear.">這在統計學稱為<b>按大小比例抽樣（Size-biased Sampling）</b>：連結越多的人，越容易被抽到、被看見；連結少的人則幾乎不被看見。</p>
             </div>
 
             <div id="px-p4" hidden>
-              <p class="kicker">步驟 4／4 · 什麼時候悖論會消失？</p>
-              <h3 class="sh">點擊左側任意兩位同學新增／刪除連線！</h3>
-              <p>試著按左下「環狀均等」或「完全連通」：當所有人的朋友數<b>完全一樣</b>（變異數 σ² = 0）時，倍率會瞬間歸零變成 <b>1.00×</b>！</p>
+              <p class="kicker" data-en="STEP 4 / 4 · WHEN DOES IT VANISH?">步驟 4／4 · 什麼時候悖論會消失？</p>
+              <h3 class="sh" data-en="Click Any Two People on the Left to Add / Remove Edges!">點擊左側任意兩位同學新增／刪除連線！</h3>
+              <p data-en-html="Try 'Equal Ring' or 'Complete': whenever everyone has the <b>exact same</b> number of friends (variance σ² = 0), the paradox ratio drops cleanly to <b>1.00×</b>!">試著按左下「環狀均等」或「完全連通」：當所有人的朋友數<b>完全一樣</b>（變異數 σ² = 0）時，倍率會瞬間歸零變成 <b>1.00×</b>！</p>
               <div class="sum">
-                <div><strong id="px-avg">1.67</strong><small>全體平均 (μ)</small></div>
-                <div><strong id="px-favg" style="color:var(--jade)">4.33</strong><small>每人朋友均值平均</small></div>
+                <div><strong id="px-avg">1.67</strong><small data-en="Global Mean (μ)">全體平均 (μ)</small></div>
+                <div><strong id="px-favg" style="color:var(--jade)">4.33</strong><small data-en="Avg Friend-View">每人朋友均值平均</small></div>
                 <div><strong id="px-ratio">2.60×</strong><small id="px-share">5／6 人朋友較多</small></div>
               </div>
               <p id="px-explain" style="margin:8px 0 0;font-size:14px"></p>
@@ -957,7 +1064,7 @@ tbody td:not(:first-child){font-family:var(--fm)}
             </div>
 
             <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)">
-              <button type="button" id="px-prev" class="alt" hidden>← 上一步</button>
+              <button type="button" id="px-prev" class="alt" hidden data-en="← Previous">← 上一步</button>
               <button type="button" id="px-next" class="jade" style="margin-left:auto">換成朋友視角看看 →</button>
             </div>
           </div>
@@ -966,64 +1073,64 @@ tbody td:not(:first-child){font-family:var(--fm)}
 
       <!-- PART 2: 嚴謹數學公式推演 -->
       <div class="proof-section">
-        <p class="kicker">PART 2 · 數學原理與公式推演（Scott Feld, 1991）</p>
-        <h3 class="sh">六個步驟，把直覺寫成顛撲不破的數學定理</h3>
+        <p class="kicker" data-en="PART 2 · FORMAL MATHEMATICAL PROOF (SCOTT FELD, 1991)">PART 2 · 數學原理與公式推演（Scott Feld, 1991）</p>
+        <h3 class="sh" data-en="Six Steps from Intuition to an Unbreakable Theorem">六個步驟，把直覺寫成顛撲不破的數學定理</h3>
         <div class="proof-steps">
           <article class="proof-card">
-            <span class="proof-step-tag">STEP 01 · 基本定義與握手定理</span>
-            <h4>設網路有 N 個人、E 段雙向友誼</h4>
-            <p>令第 i 個人的朋友數（節點度數 degree）為 <b>d<sub>i</sub></b>。因為每一段雙向友誼都有兩個端點，把所有人的朋友數加起來恰好等於連線數的兩倍（握手定理）：</p>
+            <span class="proof-step-tag" data-en="STEP 01 · DEFINITIONS &amp; HANDSHAKING LEMMA">STEP 01 · 基本定義與握手定理</span>
+            <h4 data-en="Let a Network Have N People and E Mutual Friendships">設網路有 N 個人、E 段雙向友誼</h4>
+            <p data-en-html="Let person i have <b>d<sub>i</sub></b> friends (node degree). Since each mutual friendship has two endpoints, summing all degrees equals twice the edges (Handshaking Lemma):">令第 i 個人的朋友數（節點度數 degree）為 <b>d<sub>i</sub></b>。因為每一段雙向友誼都有兩個端點，把所有人的朋友數加起來恰好等於連線數的兩倍（握手定理）：</p>
             <div class="math-box">
               <span>Σ d<sub>i</sub> = 2E</span>
-              <span style="color:var(--mute)">，</span>
-              <span>全體平均朋友數 <b class="hj">μ</b> = <span class="frac"><span>1</span><span>N</span></span> Σ d<sub>i</sub> = <span class="frac"><span>2E</span><span>N</span></span></span>
+              <span style="color:var(--mute)">,</span>
+              <span data-en-html='Global mean <b class="hj">μ</b> = <span class="frac"><span>1</span><span>N</span></span> Σ d<sub>i</sub> = <span class="frac"><span>2E</span><span>N</span></span>'>全體平均朋友數 <b class="hj">μ</b> = <span class="frac"><span>1</span><span>N</span></span> Σ d<sub>i</sub> = <span class="frac"><span>2E</span><span>N</span></span></span>
             </div>
           </article>
 
           <article class="proof-card">
-            <span class="proof-step-tag">STEP 02 · 按大小比例抽樣</span>
-            <h4>隨機挑一段友誼、走到另一端，會遇到誰？</h4>
-            <p>所有友誼共有 <b>2E</b> 個「端點」（每人佔有 d<sub>i</sub> 個端點）。因此，隨機從某人的朋友名單選到第 i 個人的機率，不再是 1/N，而是正比於他的朋友數 d<sub>i</sub>：</p>
+            <span class="proof-step-tag" data-en="STEP 02 · SIZE-BIASED SAMPLING">STEP 02 · 按大小比例抽樣</span>
+            <h4 data-en="Pick a Random Friendship Endpoint—Who Do You Land On?">隨機挑一段友誼、走到另一端，會遇到誰？</h4>
+            <p data-en-html="Across <b>2E</b> friendship endpoints, person i owns d<sub>i</sub> of them. Thus, the chance of sampling person i as someone's friend is proportional to d<sub>i</sub>, not 1/N:">所有友誼共有 <b>2E</b> 個「端點」（每人佔有 d<sub>i</sub> 個端點）。因此，隨機從某人的朋友名單選到第 i 個人的機率，不再是 1/N，而是正比於他的朋友數 d<sub>i</sub>：</p>
             <div class="math-box">
-              <span>P(選到第 i 人) = <span class="frac"><span>d<sub>i</sub></span><span>2E</span></span> = <span class="frac"><span>d<sub>i</sub></span><span>Σ d<sub>k</sub></span></span></span>
+              <span data-en-html='P(pick person i) = <span class="frac"><span>d<sub>i</sub></span><span>2E</span></span> = <span class="frac"><span>d<sub>i</sub></span><span>Σ d<sub>k</sub></span></span>'>P(選到第 i 人) = <span class="frac"><span>d<sub>i</sub></span><span>2E</span></span> = <span class="frac"><span>d<sub>i</sub></span><span>Σ d<sub>k</sub></span></span></span>
             </div>
           </article>
 
           <article class="proof-card">
-            <span class="proof-step-tag">STEP 03 · 計算朋友的平均朋友數</span>
-            <h4>將每個人的朋友數 d<sub>i</sub> 乘上被選中的機率</h4>
-            <p>依照期望值定義，朋友的平均朋友數（連線加權平均 <b>μ<sub>f</sub></b>）等於「每人朋友數 × 被當成朋友抽到的機率」之總和：</p>
+            <span class="proof-step-tag" data-en="STEP 03 · FRIENDS' MEAN DEGREE">STEP 03 · 計算朋友的平均朋友數</span>
+            <h4 data-en="Multiply Each Degree d_i by Its Sampling Probability">將每個人的朋友數 d<sub>i</sub> 乘上被選中的機率</h4>
+            <p data-en-html="By expectation, the average friend count of a random friend (edge-weighted mean <b>μ<sub>f</sub></b>) is the sum of d<sub>i</sub> × P(pick i):">依照期望值定義，朋友的平均朋友數（連線加權平均 <b>μ<sub>f</sub></b>）等於「每人朋友數 × 被當成朋友抽到的機率」之總和：</p>
             <div class="math-box">
               <span><b class="hl">μ<sub>f</sub></b> = Σ d<sub>i</sub> · <span class="frac"><span>d<sub>i</sub></span><span>2E</span></span> = <span class="frac"><span>Σ d<sub>i</sub>²</span><span>Σ d<sub>i</sub></span></span></span>
             </div>
           </article>
 
           <article class="proof-card highlight">
-            <span class="proof-step-tag">STEP 04 · 核心主公式推演</span>
-            <h4>引入變異數 σ² 與變異係數 CV</h4>
-            <p>根據統計學變異數恆等式 <b>σ² = (1/N)Σ d<sub>i</sub>² − μ²</b>，移項得 <b>Σ d<sub>i</sub>² = N(μ² + σ²)</b>，代入 Step 03 立即得到著名公式：</p>
+            <span class="proof-step-tag" data-en="STEP 04 · THE MASTER EQUATION">STEP 04 · 核心主公式推演</span>
+            <h4 data-en="Introduce Variance σ² and Coefficient of Variation CV">引入變異數 σ² 與變異係數 CV</h4>
+            <p data-en-html="Using the variance identity <b>σ² = (1/N)Σ d<sub>i</sub>² − μ²</b>, we have <b>Σ d<sub>i</sub>² = N(μ² + σ²)</b>. Substituting into Step 03 yields Feld's famous formula:">根據統計學變異數恆等式 <b>σ² = (1/N)Σ d<sub>i</sub>² − μ²</b>，移項得 <b>Σ d<sub>i</sub>² = N(μ² + σ²)</b>，代入 Step 03 立即得到著名公式：</p>
             <div class="math-box">
               <span><b class="hl">μ<sub>f</sub></b> = <span class="frac"><span>N(μ² + σ²)</span><span>Nμ</span></span> = <b class="hj">μ</b> + <span class="frac"><span>σ²</span><span>μ</span></span> = <b class="hj">μ (1 + CV²)</b></span>
             </div>
-            <p>其中 <b>CV = σ / μ</b>（變異係數），衡量群體中朋友數懸殊的程度。</p>
+            <p data-en-html="Here <b>CV = σ / μ</b> (coefficient of variation) measures how unequal friend counts are across the network.">其中 <b>CV = σ / μ</b>（變異係數），衡量群體中朋友數懸殊的程度。</p>
           </article>
 
           <article class="proof-card">
-            <span class="proof-step-tag">STEP 05 · 必然成立與唯一例外</span>
-            <h4>柯西—施瓦茨不等式：為何 μ<sub>f</sub> 永遠 ≥ μ？</h4>
-            <p>因為變異數 <b>σ² ≥ 0</b> 恆不為負，所以必有 <b>μ<sub>f</sub> ≥ μ</b>（等價於柯西—施瓦茨不等式 <b>N·Σd<sub>i</sub>² ≥ (Σd<sub>i</sub>)²</b>）。</p>
+            <span class="proof-step-tag" data-en="STEP 05 · INEVITABILITY &amp; SOLE EXCEPTION">STEP 05 · 必然成立與唯一例外</span>
+            <h4 data-en="Cauchy–Schwarz Inequality: Why μ_f ≥ μ Always Holds">柯西—施瓦茨不等式：為何 μ<sub>f</sub> 永遠 ≥ μ？</h4>
+            <p data-en-html="Because variance <b>σ² ≥ 0</b> is never negative, <b>μ<sub>f</sub> ≥ μ</b> is guaranteed (equivalent to Cauchy–Schwarz: <b>N·Σd<sub>i</sub>² ≥ (Σd<sub>i</sub>)²</b>).">因為變異數 <b>σ² ≥ 0</b> 恆不為負，所以必有 <b>μ<sub>f</sub> ≥ μ</b>（等價於柯西—施瓦茨不等式 <b>N·Σd<sub>i</sub>² ≥ (Σd<sub>i</sub>)²</b>）。</p>
             <div class="math-box">
               <span>μ<sub>f</sub> − μ = <span class="frac"><span>σ²</span><span>μ</span></span> ≥ 0</span>
-              <span style="color:var(--mute)">｜</span>
-              <span>等號成立 ⇔ <b class="hl">σ² = 0</b>（所有人朋友數完全相同）</span>
+              <span style="color:var(--mute)">|</span>
+              <span data-en-html='Equality ⇔ <b class="hl">σ² = 0</b> (everyone has equal friends)'>等號成立 ⇔ <b class="hl">σ² = 0</b>（所有人朋友數完全相同）</span>
             </div>
-            <p>只要網路中有人朋友多、有人朋友少（存在落差），友誼悖論就必定成立；落差越大，倍率越高！</p>
+            <p data-en="As long as people differ in friend count, the paradox must hold—and greater disparity produces a larger ratio!">只要網路中有人朋友多、有人朋友少（存在落差），友誼悖論就必定成立；落差越大，倍率越高！</p>
           </article>
 
           <article class="proof-card">
-            <span class="proof-step-tag">STEP 06 · 第二種平均的優雅證明</span>
-            <h4>先算每人「自己朋友的平均」，再對所有人平均呢？</h4>
-            <p>即使改用「先幫每個人算出他朋友的均值，再把 N 個人平均」，結果同樣不小於 μ！把每段友誼 (i, j) 兩端配對，利用算幾不等式 <b>x + 1/x ≥ 2</b>：</p>
+            <span class="proof-step-tag" data-en="STEP 06 · ELEGANT SECOND-MEAN PROOF">STEP 06 · 第二種平均的優雅證明</span>
+            <h4 data-en="What If We Average Each Person's Own Friend-Average First?">先算每人「自己朋友的平均」，再對所有人平均呢？</h4>
+            <p data-en-html="Even if you compute each individual's friends-mean first and average across all N people, it still exceeds μ! Pairing both ends of each edge (i, j) via AM–GM (<b>x + 1/x ≥ 2</b>):">即使改用「先幫每個人算出他朋友的均值，再把 N 個人平均」，結果同樣不小於 μ！把每段友誼 (i, j) 兩端配對，利用算幾不等式 <b>x + 1/x ≥ 2</b>：</p>
             <div class="math-box">
               <span><span class="frac"><span>1</span><span>N</span></span> Σ<sub>(i,j)∈E</sub> (<span class="frac"><span>d<sub>j</sub></span><span>d<sub>i</sub></span></span> + <span class="frac"><span>d<sub>i</sub></span><span>d<sub>j</sub></span></span>) ≥ <span class="frac"><span>1</span><span>N</span></span> Σ<sub>(i,j)∈E</sub> 2 = <span class="frac"><span>2E</span><span>N</span></span> = <b class="hj">μ</b></span>
             </div>
@@ -1033,16 +1140,16 @@ tbody td:not(:first-child){font-family:var(--fm)}
         <!-- PART 3: 公式即時代入驗證器 -->
         <div class="verifier">
           <p class="kicker" style="margin-bottom:2px">PART 3 · LIVE FORMULA VERIFIER</p>
-          <h3 class="sh" style="margin-bottom:4px">眼見為憑：把真實網路代入公式驗證！</h3>
-          <p class="note" style="margin-top:0">點選任一個網路（包含你第 2 頁自訂的關係網與第 3 頁小說網路），程式會即時計算左右兩式是否完全相等：</p>
+          <h3 class="sh" style="margin-bottom:4px" data-en="Seeing Is Believing: Plug Any Real Network Into the Formula!">眼見為憑：把真實網路代入公式驗證！</h3>
+          <p class="note" style="margin-top:0" data-en="Pick any network below (including your custom Page 2 network or any Page 3 story world) to check both sides of the equation in real time:">點選任一個網路（包含你第 2 頁自訂的關係網與第 3 頁小說網路），程式會即時計算左右兩式是否完全相等：</p>
           <div class="verifier-btns" id="verifier-btns">
-            <button type="button" class="alt" data-vsrc="custom" aria-pressed="true">🧩 第 2 頁：我的關係網</button>
-            <button type="button" class="alt" data-vsrc="star">⭐ 六人星狀網</button>
-            <button type="button" class="alt" data-vsrc="ring">⭕ 六人環狀均等</button>
-            <button type="button" class="alt" data-vsrc="greek">🏛️ 希臘神話</button>
-            <button type="button" class="alt" data-vsrc="norse">🛡️ 北歐神話</button>
-            <button type="button" class="alt" data-vsrc="egypt">𓂀 埃及神話</button>
-            <button type="button" class="alt" data-vsrc="shuihu">📖 水滸世界</button>
+            <button type="button" class="alt" data-vsrc="custom" aria-pressed="true" data-en="🧩 Page 2: My Network">🧩 第 2 頁：我的關係網</button>
+            <button type="button" class="alt" data-vsrc="star" data-en="⭐ 6-Node Star">⭐ 六人星狀網</button>
+            <button type="button" class="alt" data-vsrc="ring" data-en="⭕ 6-Node Ring">⭕ 六人環狀均等</button>
+            <button type="button" class="alt" data-vsrc="greek" data-en="🏛️ Greek Myth">🏛️ 希臘神話</button>
+            <button type="button" class="alt" data-vsrc="norse" data-en="🛡️ Norse Myth">🛡️ 北歐神話</button>
+            <button type="button" class="alt" data-vsrc="egypt" data-en="𓂀 Egyptian Myth">𓂀 埃及神話</button>
+            <button type="button" class="alt" data-vsrc="shuihu" data-en="📖 Water Margin">📖 水滸世界</button>
           </div>
           <div class="verifier-eq" id="verifier-out" aria-live="polite">載入驗證資料中…</div>
         </div>
@@ -1055,28 +1162,28 @@ tbody td:not(:first-child){font-family:var(--fm)}
 <section id="v-epidemic" hidden>
   <div class="wrap">
     <p class="kicker">04 / 05 · REAL-WORLD APPLICATION · EPIDEMIOLOGY</p>
-    <h2 class="pt">生活上你想不到的應用：<b>用友誼悖論超前部署疫情！</b></h2>
-    <p class="lead">友誼悖論不只解釋社群焦慮——流行病學家發現，只要「追蹤隨機對象的朋友」或「幫隨機對象的朋友打疫苗」，就能在<b>不需要掌握全社會社交圖譜</b>的前提下，提早約兩週預警疫情並精準阻斷超級傳播！</p>
+    <h2 class="pt" data-en-html="Unexpected Real-World Power: <b>Outsmarting Epidemics!</b>">生活上你想不到的應用：<b>用友誼悖論超前部署疫情！</b></h2>
+    <p class="lead" data-en-html="The Friendship Paradox goes far beyond social media anxiety—epidemiologists discovered that simply monitoring or vaccinating <b>the friends of random people</b> detects outbreaks ~2 weeks early and halts superspreaders without mapping society's social graph!">友誼悖論不只解釋社群焦慮——流行病學家發現，只要「追蹤隨機對象的朋友」或「幫隨機對象的朋友打疫苗」，就能在<b>不需要掌握全社會社交圖譜</b>的前提下，提早約兩週預警疫情並精準阻斷超級傳播！</p>
 
     <div class="epi-tabs" role="tablist" aria-label="疫情應用模擬模式">
       <button type="button" class="epi-tab" role="tab" data-epi="warning" aria-selected="true">
-        <span>APPLICATION 01 · 疫情早期預警</span>
-        <b>📡 朋友感測器 vs 隨機監測組</b>
-        <small>模擬 2009 哈佛 H1N1 實驗：為什麼朋友組總是比隨機組更早出現感染高峰？</small>
+        <span data-en="APPLICATION 01 · EARLY WARNING">APPLICATION 01 · 疫情早期預警</span>
+        <b data-en="📡 Friend Sensors vs. Random Control">📡 朋友感測器 vs 隨機監測組</b>
+        <small data-en="Simulate the 2009 Harvard H1N1 study: why does the friend group peak weeks earlier?">模擬 2009 哈佛 H1N1 實驗：為什麼朋友組總是比隨機組更早出現感染高峰？</small>
       </button>
       <button type="button" class="epi-tab" role="tab" data-epi="vaccine" aria-selected="false">
-        <span>APPLICATION 02 · 有限疫苗最佳分配</span>
-        <b>💉 熟人免疫策略 vs 隨機接種</b>
-        <small>同樣只有 25% 疫苗劑量，為什麼「打在隨機對象的朋友身上」能大幅壓低感染總數？</small>
+        <span data-en="APPLICATION 02 · TARGETED VACCINATION">APPLICATION 02 · 有限疫苗最佳分配</span>
+        <b data-en="💉 Acquaintance Immunization vs. Random">💉 熟人免疫策略 vs 隨機接種</b>
+        <small data-en="With the same 25% vaccine supply, why does vaccinating friends of random people cut outbreaks sharply?">同樣只有 25% 疫苗劑量，為什麼「打在隨機對象的朋友身上」能大幅壓低感染總數？</small>
       </button>
     </div>
 
     <div class="epi-ctrl">
       <button type="button" class="jade" id="epi-play">▶ 開始模擬疫情</button>
-      <button type="button" class="alt" id="epi-step">⏭ 單步 (+1 天)</button>
-      <button type="button" class="alt" id="epi-reset">↺ 重新抽組與模擬</button>
-      <label>傳播率 <input type="range" id="epi-beta" min="15" max="45" value="28"><b id="epi-beta-val" style="font-family:var(--fm)">28%</b></label>
-      <label id="epi-vac-wrap" hidden>疫苗覆蓋 <input type="range" id="epi-vac" min="15" max="40" value="25"><b id="epi-vac-val" style="font-family:var(--fm)">25%</b></label>
+      <button type="button" class="alt" id="epi-step" data-en="⏭ Step (+1 Day)">⏭ 單步 (+1 天)</button>
+      <button type="button" class="alt" id="epi-reset" data-en="↺ Resample &amp; Reset">↺ 重新抽組與模擬</button>
+      <label><span data-en="Spread Rate">傳播率</span> <input type="range" id="epi-beta" min="15" max="45" value="28"><b id="epi-beta-val" style="font-family:var(--fm)">28%</b></label>
+      <label id="epi-vac-wrap" hidden><span data-en="Vaccination">疫苗覆蓋</span> <input type="range" id="epi-vac" min="15" max="40" value="25"><b id="epi-vac-val" style="font-family:var(--fm)">25%</b></label>
       <button type="button" class="soft" id="epi-net-toggle" style="padding:6px 11px;font-size:12.5px">🌐 目前：48 人社區網路</button>
       <span class="epi-day-badge" id="epi-day">DAY 00</span>
     </div>
@@ -1087,23 +1194,23 @@ tbody td:not(:first-child){font-family:var(--fm)}
         <div class="stage">
           <canvas id="epi-warn-cv" class="epi-canvas" role="img" aria-label="疫情早期預警社區傳播模擬"></canvas>
           <div class="legend">
-            <span><i style="background:var(--dim-node)"></i>尚未感染</span>
-            <span><i style="background:var(--seal)"></i>感染中</span>
-            <span><i style="background:var(--node)"></i>已康復</span>
-            <span>｜監測標記：</span>
-            <span><i style="background:var(--amb);border:2px solid var(--ink)"></i>朋友感測組（平均接觸 <b id="ew-fdeg">—</b> 人）</span>
-            <span><i style="background:var(--sky);border:2px solid var(--ink)"></i>隨機監測組（平均接觸 <b id="ew-rdeg">—</b> 人）</span>
+            <span data-en-html='<i style="background:var(--dim-node)"></i>Susceptible'><i style="background:var(--dim-node)"></i>尚未感染</span>
+            <span data-en-html='<i style="background:var(--seal)"></i>Infected'><i style="background:var(--seal)"></i>感染中</span>
+            <span data-en-html='<i style="background:var(--node)"></i>Recovered'><i style="background:var(--node)"></i>已康復</span>
+            <span data-en="| Monitors:">｜監測標記：</span>
+            <span><i style="background:var(--amb);border:2px solid var(--ink)"></i><span data-en="Friend Sensors (avg deg ">朋友感測組（平均接觸 </span><b id="ew-fdeg">—</b><span data-en=")"> 人）</span></span>
+            <span><i style="background:var(--sky);border:2px solid var(--ink)"></i><span data-en="Random Group (avg deg ">隨機監測組（平均接觸 </span><b id="ew-rdeg">—</b><span data-en=")"> 人）</span></span>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="sh" style="margin-bottom:4px">即時感染曲線對照（累計感染率）</h3>
-          <p class="note" style="margin:0 0 10px">觀察橘色線（朋友感測組）是否比藍色線（隨機監測組）更早飆升！</p>
+          <h3 class="sh" style="margin-bottom:4px" data-en="Live Cumulative Infection Curves">即時感染曲線對照（累計感染率）</h3>
+          <p class="note" style="margin:0 0 10px" data-en="Watch whether the amber curve (Friend Sensors) surges ahead of the blue curve (Random Group)!">觀察橘色線（朋友感測組）是否比藍色線（隨機監測組）更早飆升！</p>
           <canvas id="epi-warn-chart" class="epi-chart" role="img" aria-label="朋友感測組與隨機監測組累計感染曲線"></canvas>
           <div class="epi-kpi">
-            <article><small>朋友感測組累計</small><strong id="ew-fpct" style="color:var(--amb)">0%</strong></article>
-            <article><small>隨機監測組累計</small><strong id="ew-rpct" style="color:var(--sky)">0%</strong></article>
-            <article><small>提早預警天數</small><strong id="ew-lead" style="color:var(--jade)">等待達標</strong></article>
+            <article><small data-en="Friend Sensors Cumul.">朋友感測組累計</small><strong id="ew-fpct" style="color:var(--amb)">0%</strong></article>
+            <article><small data-en="Random Group Cumul.">隨機監測組累計</small><strong id="ew-rpct" style="color:var(--sky)">0%</strong></article>
+            <article><small data-en="Early Warning Lead">提早預警天數</small><strong id="ew-lead" style="color:var(--jade)">等待達標</strong></article>
           </div>
           <p class="note" id="ew-verdict" style="margin-top:4px">按下「▶ 開始模擬疫情」，觀察病毒如何先攻陷高接觸人數的「朋友感測組」，提前向公衛系統發出警報。</p>
         </div>
@@ -1113,25 +1220,25 @@ tbody td:not(:first-child){font-family:var(--fm)}
     <!-- 模式 B：熟人免疫策略 vs 隨機接種 -->
     <div id="epi-pane-vaccine" hidden>
       <div class="epi-kpi" style="margin-top:0">
-        <article><small>隨機接種｜最終累計感染</small><strong id="ev-r-inf" style="color:var(--seal)">—</strong><small id="ev-r-deg">接種者平均接觸 — 人</small></article>
-        <article><small>熟人免疫｜最終累計感染</small><strong id="ev-a-inf" style="color:var(--jade)">—</strong><small id="ev-a-deg">接種者平均接觸 — 人</small></article>
-        <article><small>熟人免疫策略效果</small><strong id="ev-diff" style="color:var(--jade)">尚未開始</strong><small>相同社區、相同零號病人與劑量</small></article>
+        <article><small data-en="Random | Total Infected">隨機接種｜最終累計感染</small><strong id="ev-r-inf" style="color:var(--seal)">—</strong><small id="ev-r-deg">接種者平均接觸 — 人</small></article>
+        <article><small data-en="Acquaintance | Total Infected">熟人免疫｜最終累計感染</small><strong id="ev-a-inf" style="color:var(--jade)">—</strong><small id="ev-a-deg">接種者平均接觸 — 人</small></article>
+        <article><small data-en="Strategy Impact">熟人免疫策略效果</small><strong id="ev-diff" style="color:var(--jade)">尚未開始</strong><small data-en="Identical community, seeds &amp; doses">相同社區、相同零號病人與劑量</small></article>
       </div>
       <div class="epi-dual">
         <div class="stage">
-          <div class="mode-bar"><b>方案 A：隨機挑選民眾接種疫苗</b><span id="ev-r-status" style="font:700 13px var(--fm);color:var(--seal)">感染 1 人</span></div>
+          <div class="mode-bar"><b data-en="Plan A: Random Vaccination">方案 A：隨機挑選民眾接種疫苗</b><span id="ev-r-status" style="font:700 13px var(--fm);color:var(--seal)">感染 1 人</span></div>
           <canvas id="epi-vac-r" role="img" aria-label="隨機接種疫情模擬"></canvas>
         </div>
         <div class="stage">
-          <div class="mode-bar"><b>方案 B：熟人免疫（幫隨機對象的朋友打疫苗）</b><span id="ev-a-status" style="font:700 13px var(--fm);color:var(--jade)">感染 1 人</span></div>
+          <div class="mode-bar"><b data-en="Plan B: Acquaintance Immunization">方案 B：熟人免疫（幫隨機對象的朋友打疫苗）</b><span id="ev-a-status" style="font:700 13px var(--fm);color:var(--jade)">感染 1 人</span></div>
           <canvas id="epi-vac-a" role="img" aria-label="熟人免疫疫情模擬"></canvas>
         </div>
       </div>
       <div class="legend" style="border:1px solid var(--line);border-radius:10px;margin-top:10px">
-        <span><i style="background:var(--dim-node)"></i>易感者</span>
-        <span><i style="background:var(--seal)"></i>感染中</span>
-        <span><i style="background:var(--node)"></i>已康復</span>
-        <span><i style="background:var(--jade)"></i>🛡️ 已接種疫苗（阻斷傳播）</span>
+        <span data-en-html='<i style="background:var(--dim-node)"></i>Susceptible'><i style="background:var(--dim-node)"></i>易感者</span>
+        <span data-en-html='<i style="background:var(--seal)"></i>Infected'><i style="background:var(--seal)"></i>感染中</span>
+        <span data-en-html='<i style="background:var(--node)"></i>Recovered'><i style="background:var(--node)"></i>已康復</span>
+        <span data-en-html='<i style="background:var(--jade)"></i>🛡️ Vaccinated (Blocks spread)'><i style="background:var(--jade)"></i>🛡️ 已接種疫苗（阻斷傳播）</span>
         <span style="margin-left:auto" id="ev-verdict">提示：注意右側綠色疫苗圓點明顯多落在較大的「社交樞紐」上！</span>
       </div>
     </div>
@@ -1139,21 +1246,21 @@ tbody td:not(:first-child){font-family:var(--fm)}
     <!-- 真實科學與生活解讀卡片 -->
     <div class="story-cards">
       <article class="info-card">
-        <span class="tag">REAL STUDY · 哈佛 H1N1 實證</span>
-        <h3>提早 13.9 天發現流感高峰</h3>
-        <p>Christakis 與 Fowler（2010, <i>PLoS ONE</i>）在 2009 年 H1N1 流行期間追蹤 744 位哈佛大學生，分成「隨機抽樣組」與「他們各自提名的朋友組」。結果朋友組平均比隨機組<b>提早約兩週（13.9 天）</b>達到感染高峰——給了醫院與校園極寶貴的準備時間。</p>
+        <span class="tag" data-en="REAL STUDY · HARVARD H1N1">REAL STUDY · 哈佛 H1N1 實證</span>
+        <h3 data-en="13.9 Days Earlier Flu Peak Warning">提早 13.9 天發現流感高峰</h3>
+        <p data-en-html="Christakis &amp; Fowler (2010, <i>PLoS ONE</i>) tracked 744 Harvard students during the 2009 H1N1 flu outbreak, comparing a random group with their nominated friends. The friend group peaked <b>13.9 days earlier</b> on average—giving hospitals nearly two vital weeks to prepare.">Christakis 與 Fowler（2010, <i>PLoS ONE</i>）在 2009 年 H1N1 流行期間追蹤 744 位哈佛大學生，分成「隨機抽樣組」與「他們各自提名的朋友組」。結果朋友組平均比隨機組<b>提早約兩週（13.9 天）</b>達到感染高峰——給了醫院與校園極寶貴的準備時間。</p>
       </article>
 
       <article class="info-card">
-        <span class="tag">SMART STRATEGY · 免隱私成本</span>
-        <h3>沒有全域人脈圖，怎麼找到超級傳播者？</h3>
-        <p>政府不可能調查全體國民「你認識誰」來畫出完整社交網。但 Cohen 等人（2003）提出的<b>熟人免疫法</b>運用友誼悖論：只要隨機找一個人，請他提名一位常接觸的朋友來打疫苗，不必知道全局，就能高機率打中超級樞紐，大幅壓低 R₀ 與感染規模！</p>
+        <span class="tag" data-en="SMART STRATEGY · ZERO PRIVACY COST">SMART STRATEGY · 免隱私成本</span>
+        <h3 data-en="Finding Superspreaders Without a Global Map">沒有全域人脈圖，怎麼找到超級傳播者？</h3>
+        <p data-en-html="Governments cannot map every citizen's friendships. Yet <b>Acquaintance Immunization</b> (Cohen et al., 2003) leverages the Friendship Paradox: pick random people and vaccinate one friend they nominate. Without global data, vaccines naturally concentrate on hubs, slashing R₀!">政府不可能調查全體國民「你認識誰」來畫出完整社交網。但 Cohen 等人（2003）提出的<b>熟人免疫法</b>運用友誼悖論：只要隨機找一個人，請他提名一位常接觸的朋友來打疫苗，不必知道全局，就能高機率打中超級樞紐，大幅壓低 R₀ 與感染規模！</p>
       </article>
 
       <article class="info-card warn">
-        <span class="tag">BEYOND EPIDEMICS · 延伸思考</span>
-        <h3>同一個原理：從假訊息預警到社群心態</h3>
-        <p>除了傳染病，研究也將「朋友感測器」用於提前偵測<b>假新聞擴散</b>與<b>金融系統風險</b>。回到日常，當你滑社群覺得「大家過得都比我精彩」，也別忘了——那只是演算法與友誼悖論共同放大了少數高曝光樞紐，不代表真實世界的平均。</p>
+        <span class="tag" data-en="BEYOND EPIDEMICS · TAKEAWAY">BEYOND EPIDEMICS · 延伸思考</span>
+        <h3 data-en="From Misinformation Alerts to Social Media Peace">同一個原理：從假訊息預警到社群心態</h3>
+        <p data-en-html="Researchers also apply friend sensors to detect <b>viral misinformation</b> and <b>financial contagion</b>. In daily life, whenever social feeds make everyone look more popular than you, remember—it's just the Friendship Paradox amplifying high-exposure hubs, not the true average.">除了傳染病，研究也將「朋友感測器」用於提前偵測<b>假新聞擴散</b>與<b>金融系統風險</b>。回到日常，當你滑社群覺得「大家過得都比我精彩」，也別忘了——那只是演算法與友誼悖論共同放大了少數高曝光樞紐，不代表真實世界的平均。</p>
       </article>
     </div>
   </div>
@@ -1163,8 +1270,8 @@ tbody td:not(:first-child){font-family:var(--fm)}
 <section id="v-achievement" hidden>
   <div class="wrap">
     <p class="kicker">05 / 05 · PERSONAL NETWORK ACHIEVEMENT</p>
-    <h2 class="pt">你的關係網<b>專屬成就圖片</b></h2>
-    <p class="lead">這張高解析度圖片直接呈現你在<b>第 2 頁</b>動手連結的關係網、關鍵樞紐與友誼悖論分析結果。你可以微調樣式與署名，立即下載成 PNG 成就檔案保存或分享！</p>
+    <h2 class="pt" data-en-html="Your Personal <b>Network Achievement Badge</b>">你的關係網<b>專屬成就圖片</b></h2>
+    <p class="lead" data-en-html="This high-resolution PNG card showcases the custom network you built on <b>Page 2</b>, highlighting top hubs and exact Friendship Paradox metrics. Customize the style and download or share it!">這張高解析度圖片直接呈現你在<b>第 2 頁</b>動手連結的關係網、關鍵樞紐與友誼悖論分析結果。你可以微調樣式與署名，立即下載成 PNG 成就檔案保存或分享！</p>
 
     <div class="ach-layout">
       <div class="ach-frame">
@@ -1172,46 +1279,46 @@ tbody td:not(:first-child){font-family:var(--fm)}
         <img id="ach-img" alt="第二步個人關係網成就圖片預覽">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
           <span class="note" id="ach-status" style="margin:0">高解析度 1200 × 900 PNG，已自動同步第 2 頁最新關係網（手機亦可長按圖片儲存）。</span>
-          <a class="btn alt" href="#build" style="padding:7px 12px;font-size:13px">✏️ 回第 2 頁修改關係網</a>
+          <a class="btn alt" href="#build" style="padding:7px 12px;font-size:13px" data-en="✏️ Edit Network on Page 2">✏️ 回第 2 頁修改關係網</a>
         </div>
       </div>
 
       <div class="ach-panel card">
-        <h3 class="sh" style="margin-bottom:2px">客製化你的成就圖檔</h3>
+        <h3 class="sh" style="margin-bottom:2px" data-en="Customize Your Badge">客製化你的成就圖檔</h3>
 
         <div class="ach-field">
-          <label for="ach-title-in">成就圖標題（與第 2 頁同步）</label>
-          <input id="ach-title-in" type="text" maxlength="28" placeholder="例如：我的朋友圈實驗">
+          <label for="ach-title-in" data-en="Card Title (Synced with Page 2)">成就圖標題（與第 2 頁同步）</label>
+          <input id="ach-title-in" type="text" maxlength="36" placeholder="例如：我的朋友圈實驗" data-en-ph="e.g., My Friend Circle Lab">
         </div>
 
         <div class="ach-field">
-          <label for="ach-author-in">實驗者署名（選填）</label>
-          <input id="ach-author-in" type="text" maxlength="20" placeholder="例如：王小明">
+          <label for="ach-author-in" data-en="Author Signature (Optional)">實驗者署名（選填）</label>
+          <input id="ach-author-in" type="text" maxlength="24" placeholder="例如：王小明" data-en-ph="e.g., Alex Chen">
         </div>
 
         <div class="ach-field">
-          <label>圖片視覺風格</label>
+          <label data-en="Visual Theme">圖片視覺風格</label>
           <div class="theme-picks" id="ach-themes">
-            <button type="button" class="theme-pick" data-atheme="classic" aria-pressed="true"><span class="swatch" style="background:linear-gradient(90deg,#f2f4f1 50%,#146b5a 50%)"></span>實驗室米白</button>
-            <button type="button" class="theme-pick" data-atheme="night" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#0f1c1e 50%,#4dc2a6 50%)"></span>深夜星圖</button>
-            <button type="button" class="theme-pick" data-atheme="editorial" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#b3261e 50%)"></span>簡約白報</button>
+            <button type="button" class="theme-pick" data-atheme="classic" aria-pressed="true"><span class="swatch" style="background:linear-gradient(90deg,#f2f4f1 50%,#146b5a 50%)"></span><span data-en="Lab Ivory">實驗室米白</span></button>
+            <button type="button" class="theme-pick" data-atheme="night" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#0f1c1e 50%,#4dc2a6 50%)"></span><span data-en="Night Star">深夜星圖</span></button>
+            <button type="button" class="theme-pick" data-atheme="editorial" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#b3261e 50%)"></span><span data-en="Editorial">簡約白報</span></button>
           </div>
         </div>
 
         <div class="ach-checks">
-          <label><input type="checkbox" id="ach-show-names" checked> 顯示人物名稱標籤</label>
-          <label><input type="checkbox" id="ach-show-hub" checked> 特別標記最高連結樞紐（人氣王）</label>
-          <label><input type="checkbox" id="ach-show-ms" checked> 底部附帶全站探索里程碑</label>
+          <label><input type="checkbox" id="ach-show-names" checked> <span data-en="Show node name labels">顯示人物名稱標籤</span></label>
+          <label><input type="checkbox" id="ach-show-hub" checked> <span data-en="Highlight top hub(s)">特別標記最高連結樞紐（人氣王）</span></label>
+          <label><input type="checkbox" id="ach-show-ms" checked> <span data-en="Include 5-page exploration milestones">底部附帶全站探索里程碑</span></label>
         </div>
 
         <div style="border-top:1px solid var(--line-soft);padding-top:12px">
-          <div style="font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px">你的五頁探索里程碑</div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px" data-en="Your Exploration Milestones">你的五頁探索里程碑</div>
           <div class="milestone-list" id="ach-ms-list"></div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-          <button type="button" class="jade" id="ach-download" style="padding:12px 16px;font-size:15.5px">⬇ 下載成就圖片（PNG 檔案）</button>
-          <button type="button" class="alt" id="ach-share">🔗 使用裝置分享圖片</button>
+          <button type="button" class="jade" id="ach-download" style="padding:12px 16px;font-size:15.5px" data-en="⬇ Download Achievement PNG">⬇ 下載成就圖片（PNG 檔案）</button>
+          <button type="button" class="alt" id="ach-share" data-en="🔗 Share via Device">🔗 使用裝置分享圖片</button>
         </div>
       </div>
     </div>
@@ -1223,15 +1330,20 @@ tbody td:not(:first-child){font-family:var(--fm)}
    全域共用狀態（串聯第 1～5 頁：使用者第 2 頁關係網、探索里程碑、四組故事）
    ========================================================================= */
 window.FP = {
+  lang: "zh",
+  isEn() { return this.lang === "en"; },
+  t(zh, en) { return this.lang === "en" ? en : zh; },
   // 第 2 頁使用者關係網狀態
-  graph: { title: "我的朋友圈實驗", author: "", names: [], edges: [], pos: [] },
+  graph: { title: "我的朋友圈實驗", author: "", names: [], edges: [], pos: [], presetKey: "class" },
   // 全站探索里程碑
   milestones: { built: false, story: false, math: false, epidemic: false, card: false },
   // 故事完整網路統計註冊表
   storyNets: {},
   listeners: [],
+  langListeners: [],
   onGraphChange(fn) { this.listeners.push(fn); },
   emitGraphChange() { this.listeners.forEach(fn => { try { fn(); } catch(e){} }); },
+  onLangChange(fn) { this.langListeners.push(fn); },
   markMilestone(k) {
     if (!this.milestones[k]) {
       this.milestones[k] = true;
@@ -1244,6 +1356,59 @@ try {
   const ms = JSON.parse(localStorage.getItem("fp-v2-ms") || "null");
   if (ms && typeof ms === "object") Object.assign(window.FP.milestones, ms);
 } catch(e) {}
+
+/* 雙語靜態文字切換引擎 + 進入語言選擇視窗 */
+(function(){
+  let snapDone = false;
+  function snapshotStatic() {
+    if (snapDone) return;
+    snapDone = true;
+    document.querySelectorAll("[data-en]").forEach(el => { el.dataset.zh = el.textContent; });
+    document.querySelectorAll("[data-en-html]").forEach(el => { el.dataset.zhHtml = el.innerHTML; });
+    document.querySelectorAll("[data-en-ph]").forEach(el => { el.dataset.zhPh = el.placeholder || ""; });
+  }
+  window.FP.setLang = function(lang) {
+    snapshotStatic();
+    const target = lang === "en" ? "en" : "zh";
+    window.FP.lang = target;
+    document.documentElement.lang = target === "en" ? "en" : "zh-Hant";
+    document.documentElement.setAttribute("data-lang", target);
+    document.title = target === "en"
+      ? "Friendship Paradox Lab: Do Your Friends Have More Friends Than You?"
+      : "友誼悖論實驗室：你的朋友，真的比你多嗎？";
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = target === "en" ? el.dataset.en : el.dataset.zh;
+    });
+    document.querySelectorAll("[data-en-html]").forEach(el => {
+      el.innerHTML = target === "en" ? el.dataset.enHtml : el.dataset.zhHtml;
+    });
+    document.querySelectorAll("[data-en-ph]").forEach(el => {
+      el.placeholder = target === "en" ? el.dataset.enPh : el.dataset.zhPh;
+    });
+
+    const toggleBtn = document.getElementById("lang-toggle");
+    if (toggleBtn) toggleBtn.textContent = target === "en" ? "🌐 中文" : "🌐 EN";
+
+    window.FP.langListeners.forEach(fn => { try { fn(target); } catch(e){} });
+    setTimeout(() => dispatchEvent(new Event("resize")), 0);
+  };
+
+  // 進入語言選擇覆蓋層
+  const gate = document.getElementById("lang-gate");
+  document.querySelectorAll("[data-choose-lang]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      window.FP.setLang(btn.dataset.chooseLang);
+      if (gate) gate.hidden = true;
+    });
+  });
+  const toggleBtn = document.getElementById("lang-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      window.FP.setLang(window.FP.isEn() ? "zh" : "en");
+    });
+  }
+})();
 
 function computeGraphMetrics(names, edges) {
   const N = names.length, E = edges.length;
@@ -1334,9 +1499,11 @@ function rrect(ctx, x, y, w, h, r) {
     for (let i = 0; i < lastPos.length; i++) {
       if (Math.hypot(lastPos[i][0] - mx, lastPos[i][1] - my) <= 15) { hov = i; break; }
     }
-    tip.textContent = hov >= 0 ? `此節點目前有 ${lastDeg[hov]} 條連線` : "移動滑鼠可檢視節點連線數";
+    tip.textContent = hov >= 0
+      ? window.FP.t(`此節點目前有 ${lastDeg[hov]} 條連線`, `This node currently has ${lastDeg[hov]} connection${lastDeg[hov] === 1 ? "" : "s"}`)
+      : window.FP.t("移動滑鼠可檢視節點連線數", "Hover over any node to inspect connections");
   });
-  cv.addEventListener("mouseleave", () => { hov = -1; tip.textContent = "移動滑鼠可檢視節點連線數"; });
+  cv.addEventListener("mouseleave", () => { hov = -1; tip.textContent = window.FP.t("移動滑鼠可檢視節點連線數", "Hover over any node to inspect connections"); });
 
   function loop() {
     if (cv.offsetParent) {
@@ -1378,14 +1545,19 @@ function rrect(ctx, x, y, w, h, r) {
   }
   loop();
 
-  window.FP.onGraphChange(() => {
+  function updateHomeSnapshot() {
     const g = window.FP.graph;
     const st = computeGraphMetrics(g.names, g.edges);
     document.getElementById("home-avg").textContent = st.E ? st.avg.toFixed(2) : "—";
     document.getElementById("home-favg").textContent = st.E ? st.friendAvg.toFixed(2) : "—";
     document.getElementById("home-ratio").textContent = st.E ? st.ratio.toFixed(2) + "×" : "—";
-    document.getElementById("home-source").textContent = `即時同步第 2 頁「${g.title || "我的關係網"}」（${st.N} 人・${st.E} 段關係）`;
-  });
+    document.getElementById("home-source").textContent = window.FP.t(
+      `即時同步第 2 頁「${g.title || "我的關係網"}」（${st.N} 人・${st.E} 段關係）`,
+      `Live from Page 2: "${g.title || "My Network"}" (${st.N} people · ${st.E} edges)`
+    );
+  }
+  window.FP.onGraphChange(updateHomeSnapshot);
+  window.FP.onLangChange(updateHomeSnapshot);
 })();
 
 /* =========================================================================
@@ -1405,23 +1577,23 @@ function rrect(ctx, x, y, w, h, r) {
 
   const PRESETS = {
     class: {
-      title: "班級朋友圈範例",
-      names: ["我", "小安", "小美", "阿哲", "小豪", "小凱", "小芸", "班長"],
+      zh: { title: "班級朋友圈範例", names: ["我", "小安", "小美", "阿哲", "小豪", "小凱", "小芸", "班長"] },
+      en: { title: "Classroom Friend Circle", names: ["Me", "Alex", "Mia", "Leo", "Ryan", "Kai", "Chloe", "Class Rep"] },
       edges: [[0,1],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[1,2],[2,3],[4,5]]
     },
     star: {
-      title: "單一核心星狀網",
-      names: ["人氣王", "小安", "小美", "阿哲", "小豪", "小凱", "小芸"],
+      zh: { title: "單一核心星狀網", names: ["人氣王", "小安", "小美", "阿哲", "小豪", "小凱", "小芸"] },
+      en: { title: "Single-Hub Star Network", names: ["Top Hub", "Alex", "Mia", "Leo", "Ryan", "Kai", "Chloe"] },
       edges: [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]]
     },
     ring: {
-      title: "均等環狀網（無悖論對照）",
-      names: ["成員A", "成員B", "成員C", "成員D", "成員E", "成員F", "成員G"],
+      zh: { title: "均等環狀網（無悖論對照）", names: ["成員A", "成員B", "成員C", "成員D", "成員E", "成員F", "成員G"] },
+      en: { title: "Equal Ring (No Paradox)", names: ["Node A", "Node B", "Node C", "Node D", "Node E", "Node F", "Node G"] },
       edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]
     },
     clubs: {
-      title: "雙社團跨界關係網",
-      names: ["吉他社長", "主唱", "鼓手", "貝斯", "跨社橋梁", "熱舞社長", "編舞", "燈控", "美宣", "攝影"],
+      zh: { title: "雙社團跨界關係網", names: ["吉他社長", "主唱", "鼓手", "貝斯", "跨社橋梁", "熱舞社長", "編舞", "燈控", "美宣", "攝影"] },
+      en: { title: "Two-Club Bridge Network", names: ["Guitar Pres", "Vocal", "Drums", "Bass", "Bridge", "Dance Pres", "Choreo", "Lights", "Design", "Photo"] },
       edges: [[0,1],[0,2],[0,3],[1,2],[0,4],[4,5],[5,6],[5,7],[5,8],[5,9],[6,7],[8,9]]
     }
   };
@@ -1527,8 +1699,8 @@ function rrect(ctx, x, y, w, h, r) {
     ctx.fillStyle = c("--surface"); ctx.fillRect(0, 0, W, H);
 
     if (!g.names.length) {
-      ctx.fillStyle = c("--mute"); ctx.font = "15px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("在上方輸入名稱加入人物，或點選一個範本開始！", W / 2, H / 2);
+      ctx.fillStyle = c("--mute"); ctx.font = window.FP.isEn() ? '14.5px "Plus Jakarta Sans",sans-serif' : '15px "Noto Sans TC",sans-serif'; ctx.textAlign = "center";
+      ctx.fillText(window.FP.t("在上方輸入名稱加入人物，或點選一個範本開始！", "Type a name above to add people, or pick a preset to begin!"), W / 2, H / 2);
       return;
     }
 
@@ -1577,7 +1749,7 @@ function rrect(ctx, x, y, w, h, r) {
 
       // 姓名標籤
       ctx.textBaseline = "alphabetic";
-      ctx.font = `${(isSel || isHub || isFriend) ? "700" : "500"} 13px "Noto Sans TC",sans-serif`;
+      ctx.font = `${(isSel || isHub || isFriend) ? "700" : "500"} ${window.FP.isEn() ? "12.5px \"Plus Jakarta Sans\",sans-serif" : "13px \"Noto Sans TC\",sans-serif"}`;
       ctx.lineJoin = "round"; ctx.lineWidth = 3.5; ctx.strokeStyle = c("--surface");
       ctx.strokeText(name, p.x, p.y + r + 15);
       ctx.fillStyle = (mode === "inspect" && selected >= 0 && !isSel && !isFriend) ? c("--mute") : c("--ink");
@@ -1588,10 +1760,13 @@ function rrect(ctx, x, y, w, h, r) {
   function inspectPerson(i) {
     const g = window.FP.graph, st = computeGraphMetrics(g.names, g.edges);
     if (i < 0 || i >= g.names.length) {
-      $("b-sel-name").textContent = "點選人物或隨機驗證";
+      $("b-sel-name").textContent = window.FP.t("點選人物或隨機驗證", "Select a Person or Pick Randomly");
       $("b-sel-bars").hidden = true;
       $("b-sel-chips").hidden = true;
-      $("b-sel-detail").textContent = "在「觀察模式」點選任一圓點，或按「🎲 隨機抽一人驗證」，比較他的朋友數與朋友的平均朋友數。";
+      $("b-sel-detail").textContent = window.FP.t(
+        "在「觀察模式」點選任一圓點，或按「🎲 隨機抽一人驗證」，比較他的朋友數與朋友的平均朋友數。",
+        "Switch to Inspect Mode and click any node—or click '🎲 Pick Random Person'—to compare their friend count with their friends' average."
+      );
       return;
     }
     const name = g.names[i], d = st.deg[i], m = st.indivMean[i];
@@ -1600,7 +1775,10 @@ function rrect(ctx, x, y, w, h, r) {
     if (m === null) {
       $("b-sel-bars").hidden = true;
       $("b-sel-chips").hidden = true;
-      $("b-sel-detail").textContent = `${name} 目前還沒有建立任何朋友連線。切回「連線模式」幫他連上朋友吧！`;
+      $("b-sel-detail").textContent = window.FP.t(
+        `${name} 目前還沒有建立任何朋友連線。切回「連線模式」幫他連上朋友吧！`,
+        `${name} has no connections yet. Switch back to Connect Mode to link them with friends!`
+      );
       return;
     }
     const mx = Math.max(d, m, 1) * 1.1;
@@ -1610,10 +1788,19 @@ function rrect(ctx, x, y, w, h, r) {
     $("b-f2").style.width = (m / mx * 100) + "%";
     const diff = m - d;
     $("b-sel-detail").textContent = diff > 1e-9
-      ? `${name} 有 ${d} 位朋友，但他的朋友平均有 ${m.toFixed(2)} 位朋友——他親身感受到友誼悖論！`
+      ? window.FP.t(
+          `${name} 有 ${d} 位朋友，但他的朋友平均有 ${m.toFixed(2)} 位朋友——他親身感受到友誼悖論！`,
+          `${name} has ${d} friend${d === 1 ? "" : "s"}, while their friends average ${m.toFixed(2)}—they experience the Friendship Paradox firsthand!`
+        )
       : diff < -1e-9
-      ? `${name} 有 ${d} 位朋友，多於朋友平均的 ${m.toFixed(2)} 位——他是這張網路的人脈樞紐（悖論的反例）。`
-      : `${name} 的朋友數（${d}）與朋友平均（${m.toFixed(2)}）完全相等。`;
+      ? window.FP.t(
+          `${name} 有 ${d} 位朋友，多於朋友平均的 ${m.toFixed(2)} 位——他是這張網路的人脈樞紐（悖論的反例）。`,
+          `${name} has ${d} friends, more than their friends' average (${m.toFixed(2)})—they are a social hub (a paradox exception).`
+        )
+      : window.FP.t(
+          `${name} 的朋友數（${d}）與朋友平均（${m.toFixed(2)}）完全相等。`,
+          `${name}'s friend count (${d}) exactly matches their friends' average (${m.toFixed(2)}).`
+        );
     $("b-sel-chips").hidden = false;
     $("b-sel-chips").innerHTML = friends.map(j =>
       `<button type="button" class="chip ${st.deg[j] > d ? "up" : st.deg[j] < d ? "dn" : ""}" data-bi="${j}">${g.names[j]}<em>${st.deg[j]}</em></button>`
@@ -1640,40 +1827,64 @@ function rrect(ctx, x, y, w, h, r) {
     const banner = $("b-ratio-banner");
     if (!st.E) {
       banner.className = "ratio-banner neutral";
-      $("b-verdict-tag").textContent = "等待建立連線";
-      $("b-verdict-txt").textContent = "請點選任意兩位人物建立友誼連線，系統將即時計算友誼悖論倍率。";
+      $("b-verdict-tag").textContent = window.FP.t("等待建立連線", "Waiting for Connections");
+      $("b-verdict-txt").textContent = window.FP.t(
+        "請點選任意兩位人物建立友誼連線，系統將即時計算友誼悖論倍率。",
+        "Click any two people to create a friendship edge and see the live Friendship Paradox ratio."
+      );
     } else if (st.ratio > 1.001) {
       banner.className = "ratio-banner";
-      $("b-verdict-tag").textContent = `友誼悖論成立！（${st.sharePct}% 的人覺得朋友比自己多）`;
-      const hubNames = st.hubs.map(i => g.names[i]).join("、");
-      $("b-verdict-txt").textContent = `沿著友誼遇到的人平均有 ${st.friendAvg.toFixed(2)} 位朋友，高於全體平均 ${st.avg.toFixed(2)} 位。最高人氣樞紐：${hubNames}（${st.maxDeg} 位朋友）。`;
+      $("b-verdict-tag").textContent = window.FP.t(
+        `友誼悖論成立！（${st.sharePct}% 的人覺得朋友比自己多）`,
+        `Paradox Holds! (${st.sharePct}% see more popular friends)`
+      );
+      const hubNames = st.hubs.map(i => g.names[i]).join(window.FP.isEn() ? ", " : "、");
+      $("b-verdict-txt").textContent = window.FP.t(
+        `沿著友誼遇到的人平均有 ${st.friendAvg.toFixed(2)} 位朋友，高於全體平均 ${st.avg.toFixed(2)} 位。最高人氣樞紐：${hubNames}（${st.maxDeg} 位朋友）。`,
+        `Friends encountered along edges average ${st.friendAvg.toFixed(2)} friends—higher than the global mean (${st.avg.toFixed(2)}). Top hub: ${hubNames} (${st.maxDeg} friends).`
+      );
     } else {
       banner.className = "ratio-banner neutral";
-      $("b-verdict-tag").textContent = "完美對稱：友誼悖論消失（1.00×）";
-      $("b-verdict-txt").textContent = `所有有連線的人朋友數都相同（變異數 σ² = 0），所以沒有樞紐把平均拉高！試著增減一條線打破對稱看看。`;
+      $("b-verdict-tag").textContent = window.FP.t("完美對稱：友誼悖論消失（1.00×）", "Perfect Symmetry: Paradox Vanishes (1.00×)");
+      $("b-verdict-txt").textContent = window.FP.t(
+        `所有有連線的人朋友數都相同（變異數 σ² = 0），所以沒有樞紐把平均拉高！試著增減一條線打破對稱看看。`,
+        `Everyone has the exact same friend count (variance σ² = 0), so no hub pulls the average up! Try adding or removing one edge to break symmetry.`
+      );
     }
 
     // 度數分布
     if (!st.N) {
-      $("b-deg-list").innerHTML = "尚無資料";
+      $("b-deg-list").innerHTML = window.FP.t("尚無資料", "No data yet");
     } else {
       const counts = {};
       st.deg.forEach(d => counts[d] = (counts[d] || 0) + 1);
       const mx = Math.max(1, ...Object.values(counts));
       $("b-deg-list").innerHTML = Object.keys(counts).sort((a, b) => +a - +b).map(d =>
-        `<div class="degree-row"><span>${d} 位朋友</span><div class="degree-track"><div class="degree-fill" style="width:${counts[d] / mx * 100}%"></div></div><span>${counts[d]} 人</span></div>`
+        `<div class="degree-row"><span>${window.FP.t(d + " 位朋友", d + (+d === 1 ? " friend" : " friends"))}</span><div class="degree-track"><div class="degree-fill" style="width:${counts[d] / mx * 100}%"></div></div><span>${window.FP.t(counts[d] + " 人", counts[d] + (counts[d] === 1 ? " person" : " people"))}</span></div>`
       ).join("");
     }
 
     // 底部狀態提示
     if (mode === "connect") {
       statusEl.innerHTML = selected >= 0
-        ? `已選取 <b>${g.names[selected]}</b> —— 再點另一位人物即可建立／取消連線（再點自己取消選取）。`
-        : "連線模式：依序點擊兩位人物即可建立或取消連線；按住拖曳可自由排版。";
+        ? window.FP.t(
+            `已選取 <b>${g.names[selected]}</b> —— 再點另一位人物即可建立／取消連線（再點自己取消選取）。`,
+            `Selected <b>${g.names[selected]}</b> — click another person to connect/disconnect (click again to deselect).`
+          )
+        : window.FP.t(
+            "連線模式：依序點擊兩位人物即可建立或取消連線；按住拖曳可自由排版。",
+            "Connect Mode: click two people in sequence to link or unlink; drag any node to rearrange."
+          );
     } else {
       statusEl.innerHTML = selected >= 0
-        ? `觀察模式：正在檢視 <b>${g.names[selected]}</b>（可點擊其他人物或拖曳排版）。`
-        : "觀察模式：點擊任一人物查看他的朋友數與朋友平均數。";
+        ? window.FP.t(
+            `觀察模式：正在檢視 <b>${g.names[selected]}</b>（可點擊其他人物或拖曳排版）。`,
+            `Inspect Mode: viewing <b>${g.names[selected]}</b> (click others or drag nodes to arrange).`
+          )
+        : window.FP.t(
+            "觀察模式：點擊任一人物查看他的朋友數與朋友平均數。",
+            "Inspect Mode: click any node to compare their friend count with their friends' average."
+          );
     }
 
     inspectPerson(selected);
@@ -1749,17 +1960,18 @@ function rrect(ctx, x, y, w, h, r) {
     if (!name) { newNameIn.focus(); return; }
     const g = window.FP.graph;
     if (g.names.includes(name)) {
-      statusEl.innerHTML = `「<b>${name}</b>」已經在關係網中囉！請換一個名稱。`;
+      statusEl.innerHTML = window.FP.t(`「<b>${name}</b>」已經在關係網中囉！請換一個名稱。`, `"<b>${name}</b>" is already in the network! Try a different name.`);
       return;
     }
     if (g.names.length >= 60) {
-      statusEl.textContent = "畫布互動模式建議維持 60 人以內，畫面最清晰。";
+      statusEl.textContent = window.FP.t("畫布互動模式建議維持 60 人以內，畫面最清晰。", "Keep interactive canvas graphs under 60 people for optimal clarity.");
       return;
     }
     const angle = g.names.length * 2.399;
     const rad = Math.min(0.36, 0.14 + g.names.length * 0.025);
     g.names.push(name);
     g.pos.push({ x: 0.5 + rad * Math.cos(angle), y: 0.5 + rad * Math.sin(angle) });
+    g.presetKey = null;
     newNameIn.value = "";
     selected = g.names.length - 1;
     window.FP.markMilestone("built");
@@ -1776,6 +1988,7 @@ function rrect(ctx, x, y, w, h, r) {
     g.edges = g.edges
       .filter(([a, b]) => a !== idx && b !== idx)
       .map(([a, b]) => [a > idx ? a - 1 : a, b > idx ? b - 1 : b]);
+    g.presetKey = null;
     selected = -1;
     window.FP.markMilestone("built");
     updateUI();
@@ -1799,14 +2012,16 @@ function rrect(ctx, x, y, w, h, r) {
   // 套用預設與隨機生成
   function loadPreset(key, markBuilt) {
     const p = PRESETS[key]; if (!p) return;
+    const loc = p[window.FP.lang] || p.zh;
     window.FP.graph = {
-      title: p.title,
+      title: loc.title,
       author: window.FP.graph.author || "",
-      names: [...p.names],
+      names: [...loc.names],
       edges: p.edges.map(e => [...e]),
-      pos: runForceLayout(p.names, p.edges)
+      pos: runForceLayout(loc.names, p.edges),
+      presetKey: key
     };
-    titleIn.value = p.title;
+    titleIn.value = loc.title;
     selected = -1;
     if (markBuilt) window.FP.markMilestone("built");
     updateUI();
@@ -1817,7 +2032,7 @@ function rrect(ctx, x, y, w, h, r) {
 
   $("b-random-gen").onclick = () => {
     const n = 8 + Math.floor(Math.random() * 5);
-    const names = Array.from({ length: n }, (_, i) => i === 0 ? "我" : "朋友" + i);
+    const names = Array.from({ length: n }, (_, i) => i === 0 ? window.FP.t("我", "Me") : window.FP.t("朋友" + i, "Friend " + i));
     const edges = [], seen = new Set();
     const hub = 1 + Math.floor(Math.random() * (n - 1));
     for (let i = 0; i < n; i++) {
@@ -1830,7 +2045,7 @@ function rrect(ctx, x, y, w, h, r) {
       }
     }
     if (!edges.length) edges.push([0, 1]);
-    window.FP.graph = { title: "隨機生成的關係網", author: window.FP.graph.author || "", names, edges, pos: runForceLayout(names, edges) };
+    window.FP.graph = { title: window.FP.t("隨機生成的關係網", "Random Social Network"), author: window.FP.graph.author || "", names, edges, pos: runForceLayout(names, edges), presetKey: null };
     titleIn.value = window.FP.graph.title;
     selected = -1;
     window.FP.markMilestone("built");
@@ -1838,13 +2053,14 @@ function rrect(ctx, x, y, w, h, r) {
   };
 
   $("b-clear-all").onclick = () => {
-    window.FP.graph = { title: titleIn.value.trim() || "我的關係網", author: window.FP.graph.author || "", names: [], edges: [], pos: [] };
+    window.FP.graph = { title: titleIn.value.trim() || window.FP.t("我的關係網", "My Network"), author: window.FP.graph.author || "", names: [], edges: [], pos: [], presetKey: null };
     selected = -1;
     updateUI();
   };
 
   titleIn.addEventListener("input", () => {
-    window.FP.graph.title = titleIn.value.trim() || "我的關係網";
+    window.FP.graph.title = titleIn.value.trim() || window.FP.t("我的關係網", "My Network");
+    window.FP.graph.presetKey = null;
     saveGraph();
     window.FP.emitGraphChange();
   });
@@ -1852,7 +2068,7 @@ function rrect(ctx, x, y, w, h, r) {
   // 批次文字／檔案匯入
   function parseRawText(raw) {
     const t = raw.trim();
-    if (!t) throw Error("內容為空，請輸入至少兩位人物。");
+    if (!t) throw Error(window.FP.t("內容為空，請輸入至少兩位人物。", "Input is empty—please enter at least two people."));
     let names = [], pairs = [];
     if (t.startsWith("{") || t.startsWith("[")) {
       const obj = JSON.parse(t);
@@ -1885,7 +2101,7 @@ function rrect(ctx, x, y, w, h, r) {
       if (!seen.has(k)) { seen.add(k); edgePairs.push([a, b]); }
     });
     const finalNames = [...set];
-    if (finalNames.length > 100) throw Error("最多支援 100 位人物。");
+    if (finalNames.length > 100) throw Error(window.FP.t("最多支援 100 位人物。", "Maximum 100 people supported."));
     const map = new Map(finalNames.map((n, i) => [n, i]));
     const edges = edgePairs.map(([a, b]) => [map.get(a), map.get(b)]);
     return { names: finalNames, edges };
@@ -1897,12 +2113,16 @@ function rrect(ctx, x, y, w, h, r) {
       window.FP.graph.names = parsed.names;
       window.FP.graph.edges = parsed.edges;
       window.FP.graph.pos = runForceLayout(parsed.names, parsed.edges);
+      window.FP.graph.presetKey = null;
       selected = -1;
-      $("b-raw-msg").textContent = `已成功套用 ${parsed.names.length} 位人物、${parsed.edges.length} 段關係！`;
+      $("b-raw-msg").textContent = window.FP.t(
+        `已成功套用 ${parsed.names.length} 位人物、${parsed.edges.length} 段關係！`,
+        `Applied ${parsed.names.length} people and ${parsed.edges.length} friendships!`
+      );
       window.FP.markMilestone("built");
       updateUI();
     } catch (err) {
-      $("b-raw-msg").textContent = "格式有誤：" + err.message;
+      $("b-raw-msg").textContent = window.FP.t("格式有誤：", "Format error: ") + err.message;
     }
   };
   $("b-file").addEventListener("change", () => {
@@ -1919,12 +2139,34 @@ function rrect(ctx, x, y, w, h, r) {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && Array.isArray(saved.names) && saved.names.length >= 2 && Array.isArray(saved.pos) && saved.pos.length === saved.names.length) {
       window.FP.graph = saved;
+      // 偵測是否為任一預設範本（確保語言切換能自動翻譯預設名稱）
+      if (!saved.presetKey) {
+        for (const [k, p] of Object.entries(PRESETS)) {
+          const sameZh = saved.names.length === p.zh.names.length && saved.names.every((n, i) => n === p.zh.names[i]);
+          const sameEn = saved.names.length === p.en.names.length && saved.names.every((n, i) => n === p.en.names[i]);
+          if (sameZh || sameEn) { window.FP.graph.presetKey = k; break; }
+        }
+      }
       titleIn.value = saved.title || "我的朋友圈實驗";
       loaded = true;
     }
   } catch(e) {}
   if (!loaded) loadPreset("class", false);
   else updateUI(true);
+
+  // 切換語言時同步預設範本名稱與 UI 文字
+  window.FP.onLangChange(lang => {
+    const g = window.FP.graph;
+    if (g.presetKey && PRESETS[g.presetKey]) {
+      const loc = PRESETS[g.presetKey][lang] || PRESETS[g.presetKey].zh;
+      if (g.names.length === loc.names.length) {
+        g.names = [...loc.names];
+        g.title = loc.title;
+        titleIn.value = loc.title;
+      }
+    }
+    updateUI(true);
+  });
 
   addEventListener("resize", sizeCanvas);
   sizeCanvas();
@@ -2028,10 +2270,108 @@ function rrect(ctx, x, y, w, h, r) {
   }
 ];
 
+  const STORY_EN = {
+    greek: {
+      title: "Greek Mythology",
+      sub: n => `Gods & heroes (${n} figures)`,
+      srcPrefix: "Faction: ",
+      tableCol: "Figure",
+      defaultSrc: "Mortals & Royalty",
+      legendTitle: "Factions:",
+      hint: "Links cover family, lovers, allies, mentors, and rivals. Draws do not repeat; click any friend chip to jump to them.",
+      groups: {
+        "奧林帕斯神祇": "Olympians",
+        "泰坦與古神": "Titans & Primordials",
+        "怪物與精靈": "Monsters & Spirits",
+        "英雄": "Heroes",
+        "凡人與王族": "Mortals & Royalty",
+        "特洛伊": "Trojans"
+      },
+      names: {
+        "宙斯":"Zeus","希拉":"Hera","波塞頓":"Poseidon","黑帝斯":"Hades","狄蜜特":"Demeter","赫斯提亞":"Hestia","雅典娜":"Athena","阿波羅":"Apollo","阿特蜜斯":"Artemis","阿瑞斯":"Ares","赫菲斯托斯":"Hephaestus","荷米斯":"Hermes","戴奧尼索斯":"Dionysus","阿芙羅黛蒂":"Aphrodite","赫柏":"Hebe","泊瑟芬":"Persephone","克洛諾斯":"Cronus","瑞亞":"Rhea","墨提斯":"Metis","勒托":"Leto","邁亞":"Maia","塞墨勒":"Semele","忒彌斯":"Themis","阿爾克墨涅":"Alcmene","赫拉克勒斯":"Heracles","帕修斯":"Perseus","達娜厄":"Danae","歐羅巴":"Europa","伊娥":"Io","麗妲":"Leda","海倫":"Helen","卡斯托爾":"Castor","波魯克斯":"Pollux","米諾斯":"Minos","普羅米修斯":"Prometheus","提豐":"Typhon","蓋亞":"Gaia","坦塔洛斯":"Tantalus","尼俄伯":"Niobe","繆斯":"Muses","阿斯克勒庇俄斯":"Asclepius","法厄同":"Phaethon","安菲特律翁":"Amphitryon","伊阿宋":"Jason","帕里斯":"Paris","九頭蛇":"Hydra","歐律斯透斯":"Eurystheus","斯芬克斯":"Sphinx","安菲特里忒":"Amphitrite","特里同":"Triton","波呂斐摩斯":"Polyphemus","奧德修斯":"Odysseus","忒修斯":"Theseus","帕西淮":"Pasiphae","珀伽索斯":"Pegasus","美杜莎":"Medusa","希波呂托斯":"Hippolytus","珀羅普斯":"Pelops","安德洛墨達":"Andromeda","卡西奧佩婭":"Cassiopeia","柏勒洛豐":"Bellerophon","刻耳柏洛斯":"Cerberus","俄耳甫斯":"Orpheus","歐律狄刻":"Eurydice","西西弗斯":"Sisyphus","阿多尼斯":"Adonis","皮里托奧斯":"Pirithous","阿拉克尼":"Arachne","特勒馬科斯":"Telemachus","俄瑞斯忒斯":"Orestes","瑙西卡":"Nausicaa","馬爾緒阿斯":"Marsyas","潘朵拉":"Pandora","達芙妮":"Daphne","彌達斯":"Midas","卡珊德拉":"Cassandra","阿基里斯":"Achilles","赫克特":"Hector","伊底帕斯":"Oedipus","厄洛斯":"Eros","阿克泰翁":"Actaeon","阿塔蘭塔":"Atalanta","墨勒阿革洛斯":"Meleager","阿伽門農":"Agamemnon","伊菲革涅亞":"Iphigenia","狄奧墨德斯":"Diomedes","忒提斯":"Thetis","卡呂普索":"Calypso","阿里阿德涅":"Ariadne","彭透斯":"Pentheus","卡德摩斯":"Cadmus","烏拉諾斯":"Uranus","賽姬":"Psyche","皮格馬利翁":"Pygmalion","埃涅阿斯":"Aeneas","安基塞斯":"Anchises","菲德拉":"Phaedra","許珀里翁":"Hyperion","厄喀德那":"Echidna","奇戎":"Chiron","赫利俄斯":"Helios","賽勒涅":"Selene","厄俄斯":"Eos","喀耳刻":"Circe","美狄亞":"Medea","艾比米修斯":"Epimetheus","阿特拉斯":"Atlas","涅柔斯":"Nereus","珀琉斯":"Peleus","喀邁拉":"Chimera","涅墨亞獅":"Nemean Lion","米諾陶洛斯":"Minotaur","代達羅斯":"Daedalus","斯庫拉":"Scylla","塞壬":"Sirens","阿克里西俄斯":"Acrisius","刻甫斯":"Cepheus","得伊阿尼拉":"Deianira","涅索斯":"Nessus","埃勾斯":"Aegeus","伊卡洛斯":"Icarus","克呂泰涅斯特拉":"Clytemnestra","廷達瑞俄斯":"Tyndareus","墨涅拉俄斯":"Menelaus","涅斯托爾":"Nestor","阿特柔斯":"Atreus","伊萊克特拉":"Electra","埃癸斯托斯":"Aegisthus","埃阿斯":"Ajax","帕特羅克洛斯":"Patroclus","普里阿摩斯":"Priam","佩涅洛佩":"Penelope","赫卡柏":"Hecuba","安德洛瑪刻":"Andromache","拉伊奧斯":"Laius","伊俄卡斯忒":"Jocasta","安提岡妮":"Antigone","克瑞翁":"Creon","波呂尼刻斯":"Polynices","厄忒俄克勒斯":"Eteocles"
+      },
+      bios: {
+        "宙斯":"King of the Olympian gods, ruler of sky and thunder","希拉":"Queen of Olympus and goddess of marriage","波塞頓":"God of the sea, storms, and earthquakes","黑帝斯":"Ruler of the Underworld and brother of Zeus","狄蜜特":"Goddess of harvest and agriculture","雅典娜":"Goddess of wisdom and strategic warfare","阿波羅":"God of light, music, prophecy, and healing","阿特蜜斯":"Goddess of the hunt and the moon","阿瑞斯":"God of war and battle","赫菲斯托斯":"God of fire and craftsmanship","荷米斯":"Messenger of the gods and guide of travelers","戴奧尼索斯":"God of wine and festivity","阿芙羅黛蒂":"Goddess of love and beauty","美杜莎":"Serpent-haired Gorgon slain by Perseus","赫拉克勒斯":"Greatest Greek hero famed for the Twelve Labors","奧德修斯":"Cunning king of Ithaca who wandered ten years returning from Troy","阿基里斯":"Foremost Greek warrior of the Trojan War","帕修斯":"Hero who slew Medusa and rescued Andromeda","忒修斯":"Athenian hero who defeated the Minotaur"
+      }
+    },
+    norse: {
+      title: "Norse Mythology",
+      sub: n => `Aesir, giants & heroes (${n} figures)`,
+      srcPrefix: "Faction: ",
+      tableCol: "Figure",
+      defaultSrc: "Heroes & Mortals",
+      legendTitle: "Factions:",
+      hint: "Links cover kinship, allies, rivals, and companions. Draws do not repeat; click any friend chip to inspect.",
+      groups: {
+        "阿薩神族": "Aesir",
+        "華納神族": "Vanir",
+        "巨人與原初存在": "Giants & Primordials",
+        "怪物與神獸": "Monsters & Beasts",
+        "矮人、命運與英靈": "Dwarves, Norns & Einherjar",
+        "英雄與凡人": "Heroes & Mortals"
+      },
+      names: {
+        "奧丁":"Odin","弗麗嘉":"Frigg","索爾":"Thor","巴德爾":"Baldr","霍德爾":"Hodr","維達":"Vidar","瓦利":"Vali","赫爾莫德":"Hermod","海姆達爾":"Heimdall","洛基":"Loki","提爾":"Tyr","布拉基":"Bragi","密米爾":"Mimir","弗蕾雅":"Freyja","尼約德":"Njord","芬里爾":"Fenrir","斯雷普尼爾":"Sleipnir","瓦爾基麗":"Valkyrie","愛因赫里亞":"Einherjar","胡金":"Huginn","穆寧":"Muninn","格麗德":"Gridr","琳達":"Rindr","伊米爾":"Ymir","包爾":"Borr","貝斯特拉":"Bestla","維利":"Vili","維伊":"Ve","尤克特拉希爾":"Yggdrasil","烏爾德":"Urd","海尼爾":"Hoenir","奎斯爾":"Kvasir","斯卡蒂":"Skadi","提亞齊":"Thjazi","辛德里":"Sindri","布洛克":"Brokkr","安德瓦里":"Andvari","西格魯德":"Sigurd","弗爾松":"Volsung","西格蒙德":"Sigmund","布倫希爾德":"Brynhildr","約爾德":"Jord","西芙":"Sif","烏爾":"Ullr","斯露德":"Thrud","馬格尼":"Magni","莫迪":"Modi","蒂亞爾菲":"Thjalfi","洛斯克瓦":"Roskva","耶夢加得":"Jormungandr","赫隆尼爾":"Hrungnir","莫庫爾卡爾菲":"Mokkurkalfi","瑟魯姆":"Thrym","希米爾":"Hymir","烏特迦洛基":"Utgard-Loki","弗雷":"Freyr","安格爾博達":"Angrboda","西吉恩":"Sigyn","納爾菲":"Narfi","赫爾":"Hel","伊登":"Idunn","蘇圖爾":"Surtr","南娜":"Nanna","芙拉":"Fulla","福爾賽蒂":"Forseti","加姆":"Garmr","格爾德":"Gerdr","斯基尼爾":"Skirnir","吉米爾":"Gymir","歐德":"Odr","斯庫爾":"Skoll","哈提":"Hati","尼德霍格":"Nidhogg","拉塔托斯克":"Ratatoskr","蘇爾":"Sol","馬尼":"Mani","薇兒丹蒂":"Verdandi","詩寇蒂":"Skuld","法夫納":"Fafnir","雷金":"Regin","古德倫":"Gudrun","貢納爾":"Gunnar","霍格尼":"Hogni","西格妮":"Signy","阿提拉":"Atli"
+      },
+      bios: {
+        "奧丁":"Allfather of the Aesir who traded an eye for wisdom and rules Valhalla","索爾":"God of thunder wielding Mjolnir, defender of Asgard","洛基":"Shape-shifting trickster god, blood-brother to Odin","海姆達爾":"Watchman of the Bifrost rainbow bridge with keen sight and hearing","弗蕾雅":"Vanir goddess of love, magic, and battle","芬里爾":"Monstrous wolf fated to swallow Odin at Ragnarok","巴德爾":"Beloved god of light slain by a mistletoe arrow"
+      }
+    },
+    egypt: {
+      title: "Egyptian Mythology",
+      sub: n => `Ennead & Underworld (${n} figures)`,
+      srcPrefix: "Pantheon: ",
+      tableCol: "Deity",
+      defaultSrc: "Foreign & Late Deities",
+      legendTitle: "Pantheons:",
+      hint: "Links cover kinship, consorts, allies, and rivalries across dynasties. Draws do not repeat; click any friend chip to jump.",
+      groups: {
+        "拉與九神": "Ra & the Ennead",
+        "拉與赫里奧波里斯九神": "Ra & the Ennead",
+        "孟斐斯與底比斯": "Memphis & Thebes",
+        "孟斐斯與底比斯諸神": "Memphis & Thebes",
+        "原初與八元神": "Primordial & Ogdoad",
+        "原初之水與八元神": "Primordial & Ogdoad",
+        "冥界與審判": "Underworld & Judgment",
+        "守護與動物神": "Guardian & Animal Gods",
+        "守護神與動物神": "Guardian & Animal Gods",
+        "外來與後期": "Foreign & Late Deities",
+        "外來與後期神祇": "Foreign & Late Deities"
+      },
+      names: {
+        "拉":"Ra","努恩":"Nun","阿圖姆":"Atum","舒":"Shu","泰芙努特":"Tefnut","蓋布":"Geb","努特":"Nut","哈索爾":"Hathor","塞赫邁特":"Sekhmet","巴斯特":"Bastet","瑪亞特":"Ma'at","托特":"Thoth","荷魯斯":"Horus","奧西里斯":"Osiris","伊西斯":"Isis","塞特":"Set","阿佩普":"Apep","阿蒙":"Amun","阿頓":"Aten","索貝克":"Sobek","克努姆":"Khnum","瓦吉特":"Wadjet","奈赫貝特":"Nekhbet","阿納特":"Anat","阿斯塔特":"Astarte","奈特":"Neith","穆特":"Mut","努內特":"Naunet","荷赫":"Heh","庫克":"Kuk","奈芙蒂斯":"Nephthys","阿努比斯":"Anubis","阿米特":"Ammit","索卡爾":"Sokar","阿匹斯":"Apis","瑟拉皮斯":"Serapis","哈波克拉底":"Harpocrates","烏普奧特":"Wepwawet","塞爾凱特":"Serqet","赫凱特":"Heqet","伊姆塞特":"Imsety","貝斯":"Bes","敏":"Min","塔沃里特":"Taweret","哈碧":"Hapi","杜阿穆特夫":"Duamutef","凱貝塞努夫":"Qebehsenuef","塞沙特":"Seshat","孔蘇":"Khonsu","普塔":"Ptah","納夫圖姆":"Nefertem","伊姆霍特普":"Imhotep","阿穆奈特":"Amunet","荷赫特":"Hauhet","庫凱特":"Kauket","薩提斯":"Satis","阿努凱特":"Anuket"
+      },
+      bios: {
+        "拉":"Sun god and king of the gods sailing the solar barque across sky and Duat","奧西里斯":"Lord of the Underworld and resurrection, husband of Isis","伊西斯":"Goddess of magic and motherhood, mother of Horus","荷魯斯":"Falcon-headed sky god and protector of the pharaohs","阿努比斯":"Jackal-headed god of embalming and guide of souls","巴斯特":"Cat goddess protecting homes, joy, and fertility","塞特":"God of desert storms and chaos who battles Apep each night","托特":"Ibis-headed god of wisdom, writing, and the moon"
+      }
+    },
+    shuihu: {
+      title: "Water Margin",
+      sub: n => `Liangshan & spin-offs (${n} figures)`,
+      srcPrefix: "Work: ",
+      tableCol: "Character",
+      defaultSrc: "Water Margin",
+      legendTitle: "Sources:",
+      hint: "Links cover sworn brothers, mentors, companions, and allies. Draws do not repeat; click any friend chip to switch.",
+      groups: {
+        "水滸傳": "Water Margin",
+        "金瓶梅": "Jin Ping Mei",
+        "水滸後傳": "Water Margin Sequel",
+        "蕩寇志": "Quelling the Bandits"
+      },
+      names: {
+        "宋江":"Song Jiang","吳用":"Wu Yong","花榮":"Hua Rong","柴進":"Chai Jin","武松":"Wu Song","李逵":"Li Kui","戴宗":"Dai Zong","晁蓋":"Chao Gai","盧俊義":"Lu Junyi","秦明":"Qin Ming","朱仝":"Zhu Tong","雷橫":"Lei Heng","李俊":"Li Jun","燕青":"Yan Qing","劉唐":"Liu Tang","石秀":"Shi Xiu","楊雄":"Yang Xiong","張順":"Zhang Shun","呼延灼":"Huyan Zhuo","史進":"Shi Jin","公孫勝":"Gongsun Sheng","李應":"Li Ying","穆弘":"Mu Hong","關勝":"Guan Sheng","林沖":"Lin Chong","董平":"Dong Ping","張清":"Zhang Qing","扈三娘":"Hu Sanniang","王英":"Wang Ying","阮小二":"Ruan Xiao'er","阮小五":"Ruan Xiaowu","阮小七":"Ruan Xiaoqi","魯智深":"Lu Zhishen","楊志":"Yang Zhi","張青":"Zhang Qing (Inn)","施恩":"Shi En","孫二娘":"Sun Erniang","徐寧":"Xu Ning","時遷":"Shi Qian","索超":"Suo Chao","張橫":"Zhang Heng","朱武":"Zhu Wu","陳達":"Chen Da","楊春":"Yang Chun","樊瑞":"Fan Rui","王進":"Wang Jin","李忠":"Li Zhong","周通":"Zhou Tong","王倫":"Wang Lun","杜遷":"Du Qian","宋萬":"Song Wan","朱貴":"Zhu Gui","朱富":"Zhu Fu","白勝":"Bai Sheng","孔明":"Kong Ming","孔亮":"Kong Liang","宋清":"Song Qing","鄒淵":"Zou Yuan","鄒潤":"Zou Run","孫立":"Sun Li","顧大嫂":"Gu Dasao","解珍":"Xie Zhen","解寶":"Xie Bao","孫新":"Sun Xin","樂和":"Yue He","黃信":"Huang Xin","燕順":"Yan Shun","鄭天壽":"Zheng Tianshou","薛永":"Xue Yong","侯健":"Hou Jian","李雲":"Li Yun","蔡福":"Cai Fu","蔡慶":"Cai Qing","湯隆":"Tang Long","蔣敬":"Jiang Jing","馬麟":"Ma Lin","陶宗旺":"Tao Zongwang","凌振":"Ling Zhen","安道全":"An Daoquan","皇甫端":"Huangfu Duan","段景住":"Duan Jingzhu","蕭讓":"Xiao Rang","金大堅":"Jin Dajian","童威":"Tong Wei","童猛":"Tong Meng","孟康":"Meng Kang","郝思文":"Hao Siwen","宣贊":"Xuan Zan","單廷珪":"Shan Tinggui","魏定國":"Wei Dingguo","彭玘":"Peng Qi","韓滔":"Han Tao","項充":"Xiang Chong","李袞":"Li Gun","鮑旭":"Bao Xu","焦挺":"Jiao Ting","王定六":"Wang Dingliu","郁保四":"Yu Baosi","杜興":"Du Xing","曹正":"Cao Zheng","龔旺":"Gong Wang","丁得孫":"Ding Desun","裴宣":"Pei Xuan","楊林":"Yang Lin","李立":"Li Li","瓊英":"Qiong Ying","武大郎":"Wu Dalang","潘金蓮":"Pan Jinlian","鄆哥":"Yun Ge","西門慶":"Ximen Qing","王婆":"Dame Wang","應伯爵":"Ying Bojue","謝希大":"Xie Xida","花子虛":"Hua Zixu","祝日念":"Zhu Rinian","孫天化":"Sun Tianhua","常時節":"Chang Shijie","吳典恩":"Wu Dian'en","雲理守":"Yun Lishou","白賚光":"Bai Laiguang","吳月娘":"Wu Yueniang","李瓶兒":"Li Ping'er","龐春梅":"Pang Chunmei","孟玉樓":"Meng Yulou","李嬌兒":"Li Jiao'er","孫雪娥":"Sun Xue'e","陳經濟":"Chen Jingji","蔡京":"Cai Jing","夏提刑":"Judge Xia","韓道國":"Han Daoguo","蔣竹山":"Jiang Zhushan","高俅":"Gao Qiu","童貫":"Tong Guan","楊戩":"Yang Jian","宋徽宗":"Emperor Huizong","高衙內":"Gao Yanei","陸謙":"Lu Qian","富安":"Fu An","李小二":"Li Xiao'er","洪教頭":"Instructor Hong","李師師":"Li Shishi","宿元景":"Su Yuanjing","閻婆惜":"Yan Poxi","張文遠":"Zhang Wenyuan","閻婆":"Dame Yan","潘巧雲":"Pan Qiaoyun","裴如海":"Pei Ruhai","迎兒":"Ying'er","李固":"Li Gu","賈氏":"Lady Jia","張都監":"Gen. Zhang","張團練":"Cmdr. Zhang","蔣門神":"Jiang Menshen","方臘":"Fang La","石寶":"Shi Bao","鄧元覺":"Deng Yuanjue","方天定":"Fang Tianding","田虎":"Tian Hu","喬道清":"Qiao Daoqing","孫安":"Sun An","田豹":"Tian Bao","王慶":"Wang Qing","段三娘":"Duan Sanniang","李助":"Li Zhu","龐元":"Pang Yuan","費保":"Fei Bao","倪雲":"Ni Yun","狄成":"Di Cheng","柴桂":"Chai Gui","花逢春":"Hua Fengchun","卜青":"Bu Qing","薛燦":"Xue Can","許貫忠":"Xu Guanzhong","蕭嘉穗":"Xiao Jiasui","徐晟":"Xu Sheng","陳希真":"Chen Xizhen","陳麗卿":"Chen Liqing","劉廣":"Liu Guang","祝永清":"Zhu Yongqing","雲天彪":"Yun Tianbiao","張叔夜":"Zhang Shuye","劉慧娘":"Liu Huiniang","雲龍":"Yun Long","雲麟":"Yun Lin"
+      },
+      bios: {
+        "宋江":"'Timely Rain' — clerk turned leader of the 108 Liangshan Marsh outlaws","吳用":"'Resourceful Star' — master strategist of Liangshan Marsh","李師師":"Famed courtesan of the Northern Song capital with ties to Emperor Huizong and Song Jiang","武松":"Tiger-slaying hero of Jingyang Ridge","林沖":"'Panther Head' — imperial arms instructor framed by Gao Qiu","魯智深":"'Flowery Monk' — fearless warrior monk of immense strength","李逵":"'Black Whirlwind' — twin-axe fighter fiercely loyal to Song Jiang","燕青":"'Prodigal' — versatile attendant to Lu Junyi","西門慶":"Wealthy merchant and central protagonist of Jin Ping Mei"
+      }
+    }
+  };
+
   function mountStoryNetwork(cfg) {
     const PFX = cfg.pfx, KEY = cfg.key;
+    const EN = STORY_EN[KEY];
     const el = document.getElementById(cfg.container);
-    const legHtml = cfg.legend.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
 
     const fNames = [], fAdj = [], fEdges = [], fIdx = {};
     const getId = n => { if (!(n in fIdx)) { fIdx[n] = fNames.length; fNames.push(n); fAdj.push(new Set()); } return fIdx[n]; };
@@ -2059,6 +2399,16 @@ function rrect(ctx, x, y, w, h, r) {
     const fSRC = fNames.map(n => grp(n) ? grp(n)[0] : cfg.defaultSrc);
     const fCOL = fNames.map(n => grp(n) ? grp(n)[1] : cfg.defaultCol);
     const BIOS = {}; cfg.bio.split(";").forEach(s => { const k = s.indexOf(":"); if (k > 0) BIOS[s.slice(0, k)] = s.slice(k + 1); });
+    const trName = zh => window.FP.isEn() ? (EN.names[zh] || zh) : zh;
+    const isZhDual = () => KEY === "shuihu" && window.FP.isEn();
+    const trNameHtml = zh => isZhDual()
+      ? `${zh} <small style="font-size:.55em;font-weight:600;color:var(--mute);font-family:var(--fb)">${EN.names[zh] || ""}</small>`
+      : trName(zh);
+    const trNameChip = zh => isZhDual()
+      ? `${zh} <small style="font-size:10.5px;opacity:.75;font-weight:500">${EN.names[zh] || ""}</small>`
+      : trName(zh);
+    const trNameBtn = zh => isZhDual() ? `${zh} (${EN.names[zh] || ""})` : trName(zh);
+    const trSrc = zh => window.FP.isEn() ? (EN.groups[zh] || EN.defaultSrc) : zh;
 
     function layoutStory(gN, gEdges) {
       const deg = Array(gN).fill(0);
@@ -2134,21 +2484,21 @@ function rrect(ctx, x, y, w, h, r) {
         <section class="stage story-stage" aria-label="${cfg.stageLabel}">
           <div class="story-bar">
             <div class="seg-toggle" role="group" aria-label="網路視角切換">
-              <button type="button" id="${PFX}m-core" aria-pressed="true">精簡短版（${coreGraph.N} 人）</button>
-              <button type="button" id="${PFX}m-full" aria-pressed="false">完整長版（${fN} 人）</button>
+              <button type="button" id="${PFX}m-core" aria-pressed="true"></button>
+              <button type="button" id="${PFX}m-full" aria-pressed="false"></button>
             </div>
             <div class="demo-pair">
-              <span>一鍵對比：</span>
-              <button type="button" class="demo-btn hub" id="${PFX}dh">樞紐：${cfg.demoHub}</button>
-              <button type="button" class="demo-btn peer" id="${PFX}dp">一般：${cfg.demoPeer}</button>
+              <span id="${PFX}dp-lbl">一鍵對比：</span>
+              <button type="button" class="demo-btn hub" id="${PFX}dh"></button>
+              <button type="button" class="demo-btn peer" id="${PFX}dp"></button>
             </div>
           </div>
           <div style="position:relative">
             <canvas id="${PFX}cv" role="img" aria-label="${cfg.canvasLabel}"></canvas>
             <div class="zb">
-              <button type="button" class="alt" id="${PFX}zi" aria-label="放大">＋</button>
-              <button type="button" class="alt" id="${PFX}zo" aria-label="縮小">－</button>
-              <button type="button" class="alt" id="${PFX}zr" aria-label="重置視角" style="font-size:12px">重置</button>
+              <button type="button" class="alt" id="${PFX}zi" aria-label="Zoom in">＋</button>
+              <button type="button" class="alt" id="${PFX}zo" aria-label="Zoom out">－</button>
+              <button type="button" class="alt" id="${PFX}zr" aria-label="Reset view" style="font-size:12px">重置</button>
             </div>
           </div>
           <div class="bar">
@@ -2158,20 +2508,20 @@ function rrect(ctx, x, y, w, h, r) {
             <button type="button" id="${PFX}go" class="alt">選取</button>
             <button type="button" id="${PFX}rs" class="alt">清除</button>
           </div>
-          <div class="legend"><span>${cfg.legendTitle}</span>${legHtml}<span>｜</span><span><i style="background:var(--seal)"></i>抽中者</span><span><i style="background:var(--jade)"></i>朋友較多</span><span><i style="background:var(--amb)"></i>朋友較少</span></div>
+          <div class="legend" id="${PFX}leg"></div>
         </section>
 
         <div class="card">
           <div class="panel-tabs" role="tablist">
             <button type="button" role="tab" id="${PFX}tab-single" aria-selected="true">本次抽樣</button>
-            <button type="button" role="tab" id="${PFX}tab-cumul" aria-selected="false">累積紀錄 <span class="tab-cnt" id="${PFX}cnt">0</span></button>
+            <button type="button" role="tab" id="${PFX}tab-cumul" aria-selected="false"><span id="${PFX}tab-cumul-txt">累積紀錄</span> <span class="tab-cnt" id="${PFX}cnt">0</span></button>
           </div>
           <section id="${PFX}pane-single" aria-live="polite">
             <p class="note" id="${PFX}src" style="margin:0"></p>
             <p class="name" id="${PFX}nm">尚未抽選</p>
             <div id="${PFX}rs-box" hidden>
-              <div class="row"><span>他的朋友數</span><div class="trk"><div class="fill" id="${PFX}f1" style="background:var(--seal)"></div></div><b id="${PFX}v1"></b></div>
-              <div class="row"><span>朋友的平均</span><div class="trk"><div class="fill" id="${PFX}f2" style="background:var(--jade)"></div></div><b id="${PFX}v2"></b></div>
+              <div class="row"><span id="${PFX}r1">他的朋友數</span><div class="trk"><div class="fill" id="${PFX}f1" style="background:var(--seal)"></div></div><b id="${PFX}v1"></b></div>
+              <div class="row"><span id="${PFX}r2">朋友的平均</span><div class="trk"><div class="fill" id="${PFX}f2" style="background:var(--jade)"></div></div><b id="${PFX}v2"></b></div>
               <div class="verdict" id="${PFX}vd"></div>
               <div class="chips" id="${PFX}ch"></div>
               <p class="bio" id="${PFX}bio"></p>
@@ -2180,12 +2530,12 @@ function rrect(ctx, x, y, w, h, r) {
           </section>
           <section id="${PFX}pane-cumul" hidden>
             <div class="sum">
-              <div><strong id="${PFX}sn">0</strong><small>抽選次數</small></div>
-              <div><strong id="${PFX}sa">–</strong><small>樣本平均</small></div>
-              <div><strong id="${PFX}sb" style="color:var(--jade)">–</strong><small>朋友平均</small></div>
+              <div><strong id="${PFX}sn">0</strong><small id="${PFX}sm1">抽選次數</small></div>
+              <div><strong id="${PFX}sa">–</strong><small id="${PFX}sm2">樣本平均</small></div>
+              <div><strong id="${PFX}sb" style="color:var(--jade)">–</strong><small id="${PFX}sm3">朋友平均</small></div>
             </div>
             <div class="verdict" id="${PFX}sv">抽幾次之後，這裡會顯示累積趨勢。</div>
-            <div class="tw scroll"><table><thead><tr><th>${cfg.tableCol}</th><th>朋友數</th><th>朋友均值</th><th>符合悖論</th></tr></thead><tbody id="${PFX}tb"></tbody></table></div>
+            <div class="tw scroll"><table><thead><tr id="${PFX}thead"></tr></thead><tbody id="${PFX}tb"></tbody></table></div>
           </section>
         </div>
       </div>`;
@@ -2205,6 +2555,46 @@ function rrect(ctx, x, y, w, h, r) {
     $("tab-single").onclick = () => setTab("single");
     $("tab-cumul").onclick = () => setTab("cumul");
 
+    function updateStoryChrome() {
+      const en = window.FP.isEn();
+      $("m-core").textContent = en ? `Core Circle (${coreGraph.N})` : `精簡短版（${coreGraph.N} 人）`;
+      $("m-full").textContent = en ? `Full Graph (${fN})` : `完整長版（${fN} 人）`;
+      $("dp-lbl").textContent = en ? "Quick Compare:" : "一鍵對比：";
+      $("dh").textContent = (en ? "Hub: " : "樞紐：") + trNameBtn(cfg.demoHub);
+      $("dp").textContent = (en ? "Peer: " : "一般：") + trNameBtn(cfg.demoPeer);
+      $("zr").textContent = en ? "Reset" : "重置";
+      $("b1").textContent = en ? "🎲 Draw One" : "🎲 抽選人物";
+      $("b10").textContent = en ? "Draw 10 Fast" : "快速連抽十次";
+      $("pk").placeholder = en ? "Search or pick a name" : "輸入或選取人物";
+      $("go").textContent = en ? "Select" : "選取";
+      $("rs").textContent = en ? "Clear" : "清除";
+      $("tab-single").textContent = en ? "Current Draw" : "本次抽樣";
+      $("tab-cumul-txt").textContent = en ? "Sample Log" : "累積紀錄";
+      $("r1").textContent = en ? "Own Friends" : "他的朋友數";
+      $("r2").textContent = en ? "Friends' Avg" : "朋友的平均";
+      $("sm1").textContent = en ? "Draws" : "抽選次數";
+      $("sm2").textContent = en ? "Sample Mean" : "樣本平均";
+      $("sm3").textContent = en ? "Friends' Mean" : "朋友平均";
+      $("hint").textContent = en ? EN.hint : cfg.hint;
+      $("thead").innerHTML = en
+        ? `<th>${EN.tableCol}</th><th>Friends</th><th>Friends' Avg</th><th>Paradox?</th>`
+        : `<th>${cfg.tableCol}</th><th>朋友數</th><th>朋友均值</th><th>符合悖論</th>`;
+      const legItems = cfg.legend.map(([n, c]) => `<span><i style="background:${c}"></i>${en ? (EN.groups[n] || n) : n}</span>`).join("");
+      $("leg").innerHTML = `<span>${en ? EN.legendTitle : cfg.legendTitle}</span>${legItems}<span>|</span><span><i style="background:var(--seal)"></i>${en ? "Selected" : "抽中者"}</span><span><i style="background:var(--jade)"></i>${en ? "More Friends" : "朋友較多"}</span><span><i style="background:var(--amb)"></i>${en ? "Fewer" : "朋友較少"}</span>`;
+      $("pl").innerHTML = names.map((n, i) => [trName(n), deg[i]]).sort((a, b) => b[1] - a[1]).map(x => `<option value="${x[0]}">`).join("");
+      const avg = mean(deg), fAvg = deg.reduce((s, d) => s + d * d, 0) / deg.reduce((s, d) => s + d, 0), rat = fAvg / avg;
+      const share = Math.round(deg.filter((d, i) => mean([...adj[i]].map(j => deg[j])) > d).length / N * 100);
+      $("cur-bf").innerHTML = en
+        ? `${mode === "core" ? "Core" : "Full"} (${N}): μ <b>${avg.toFixed(1)}</b>, μ<sub>f</sub> <b>${fAvg.toFixed(1)}</b> (<b>${rat.toFixed(2)}×</b>, <b>${share}%</b> paradox)`
+        : `${mode === "core" ? "短版" : "長版"} ${N} 人：平均 <b>${avg.toFixed(1)}</b>，朋友平均 <b>${fAvg.toFixed(1)}</b>（<b>${rat.toFixed(2)}×</b>，符合率 <b>${share}%</b>）`;
+      $("cue-txt").textContent = mode === "core"
+        ? (en ? `Core circle (${N} figures) with clear labels; use Quick Compare to contrast a hub vs. a regular node.` : `精簡短版（${N} 人核心圈），姓名一目了然；點「一鍵對比」立刻比較樞紐與一般角色。`)
+        : (en ? `Full network (${fN} figures); scroll/drag to zoom or search any character.` : `完整長版（${fN} 位人物全圖）；可拖曳縮放或搜尋指定角色。`);
+      if (sel >= 0) show(sel, true);
+      else $("nm").textContent = en ? "No draw yet" : "尚未抽選";
+      renderRec();
+    }
+
     function setMode(m) {
       if (busy) return;
       mode = m;
@@ -2214,13 +2604,8 @@ function rrect(ctx, x, y, w, h, r) {
       view.k = 1; view.tx = view.ty = 0;
       $("m-core").setAttribute("aria-pressed", m === "core");
       $("m-full").setAttribute("aria-pressed", m === "full");
-      $("nm").textContent = "尚未抽選"; $("src").textContent = ""; $("rs-box").hidden = true; $("hint").hidden = false;
-      $("pl").innerHTML = names.map((n, i) => [n, deg[i]]).sort((a, b) => b[1] - a[1]).map(x => `<option value="${x[0]}">`).join("");
-      const avg = mean(deg), fAvg = deg.reduce((s, d) => s + d * d, 0) / deg.reduce((s, d) => s + d, 0), rat = fAvg / avg;
-      const share = Math.round(deg.filter((d, i) => mean([...adj[i]].map(j => deg[j])) > d).length / N * 100);
-      $("cur-bf").innerHTML = `${m === "core" ? "短版" : "長版"} ${N} 人：平均 <b>${avg.toFixed(1)}</b>，朋友平均 <b>${fAvg.toFixed(1)}</b>（<b>${rat.toFixed(2)}×</b>，符合率 <b>${share}%</b>）`;
-      $("cue-txt").textContent = m === "core" ? `精簡短版（${N} 人核心圈），姓名一目了然；點「一鍵對比」立刻比較樞紐與一般角色。` : `完整長版（${fN} 位人物全圖）；可拖曳縮放或搜尋指定角色。`;
-      renderRec();
+      $("src").textContent = ""; $("rs-box").hidden = true; $("hint").hidden = false;
+      updateStoryChrome();
     }
     $("m-core").onclick = () => setMode("core");
     $("m-full").onclick = () => setMode("full");
@@ -2243,7 +2628,7 @@ function rrect(ctx, x, y, w, h, r) {
       if (!W || !H) { size(); if (!W || !H) return; }
       const cs = getComputedStyle(cv), c = n => cs.getPropertyValue(n).trim();
       ctx.clearRect(0, 0, W, H);
-      const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 34;
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - (window.FP.isEn() ? 42 : 34);
       const pos = P.map(p => ({ x: cx + view.tx + (p.x - .5) * 2 * R * view.k, y: cy + view.ty + (p.y - .5) * 2 * R * view.k }));
       lastPos = pos;
       const rev = new Set(friends.slice(0, shown)), hovSet = hov >= 0 ? new Set([hov, ...adj[hov]]) : null;
@@ -2283,10 +2668,26 @@ function rrect(ctx, x, y, w, h, r) {
         const isHubDef = sel < 0 && hov < 0 && topHubs.has(i);
         if (inView && (bold || isHubDef || showAll || zoomed)) (bold || isHubDef ? lblTop : lblNormal).push({ i, x: Math.round(p.x), y: Math.round(p.y + r + 12), bold: bold || isHubDef });
       }
+      const lblFont = window.FP.isEn() ? '"Plus Jakarta Sans",sans-serif' : '"Noto Sans TC",sans-serif';
+      const dual = isZhDual();
       const drawLbl = list => list.forEach(o => {
-        ctx.font = (o.bold ? "700 12.5px" : "500 11px") + ' "Noto Sans TC",sans-serif';
-        ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = surf; ctx.strokeText(names[o.i], o.x, o.y);
-        ctx.fillStyle = (o.bold || sel < 0) ? ink : mute; ctx.fillText(names[o.i], o.x, o.y);
+        const zh = names[o.i];
+        ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = surf;
+        if (dual) {
+          ctx.font = (o.bold ? "700 12px " : "600 10.5px ") + '"Noto Sans TC",sans-serif';
+          ctx.strokeText(zh, o.x, o.y);
+          ctx.fillStyle = (o.bold || sel < 0) ? ink : mute; ctx.fillText(zh, o.x, o.y);
+          const enSub = EN.names[zh] || "";
+          if (enSub) {
+            ctx.font = '500 8.5px "Plus Jakarta Sans",sans-serif';
+            ctx.strokeText(enSub, o.x, o.y + 9.5);
+            ctx.fillStyle = mute; ctx.fillText(enSub, o.x, o.y + 9.5);
+          }
+        } else {
+          ctx.font = (o.bold ? (window.FP.isEn() ? "700 11.5px " : "700 12.5px ") : (window.FP.isEn() ? "600 10px " : "500 11px ")) + lblFont;
+          ctx.strokeText(trName(zh), o.x, o.y);
+          ctx.fillStyle = (o.bold || sel < 0) ? ink : mute; ctx.fillText(trName(zh), o.x, o.y);
+        }
       });
       drawLbl(lblNormal); drawLbl(lblTop);
       rafId = requestAnimationFrame(frame);
@@ -2314,26 +2715,40 @@ function rrect(ctx, x, y, w, h, r) {
     const fm = i => mean([...adj[i]].map(j => deg[j]));
 
     function renderRec() {
+      const en = window.FP.isEn();
       const n = rec.length; $("sn").textContent = n + "/" + N; $("cnt").textContent = n; sync();
-      $("tb").innerHTML = rec.slice().reverse().slice(0, 60).map(r => `<tr><td>${names[r.i]}</td><td>${deg[r.i]}</td><td>${fm(r.i).toFixed(2)}</td><td class="${fm(r.i) > deg[r.i] ? "yes" : "no"}">${fm(r.i) > deg[r.i] ? "是" : "否"}</td></tr>`).join("");
-      if (!n) { $("sa").textContent = $("sb").textContent = "–"; $("sv").textContent = "抽幾次之後，這裡會顯示整體趨勢。"; return; }
+      $("tb").innerHTML = rec.slice().reverse().slice(0, 60).map(r => `<tr><td>${trNameChip(names[r.i])}</td><td>${deg[r.i]}</td><td>${fm(r.i).toFixed(2)}</td><td class="${fm(r.i) > deg[r.i] ? "yes" : "no"}">${fm(r.i) > deg[r.i] ? (en ? "Yes" : "是") : (en ? "No" : "否")}</td></tr>`).join("");
+      if (!n) { $("sa").textContent = $("sb").textContent = "–"; $("sv").textContent = en ? "Draw a few characters to see the cumulative trend." : "抽幾次之後，這裡會顯示整體趨勢。"; return; }
       const a = mean(rec.map(r => deg[r.i])), b = mean(rec.map(r => fm(r.i))), k = rec.filter(r => fm(r.i) > deg[r.i]).length;
       $("sa").textContent = a.toFixed(2); $("sb").textContent = b.toFixed(2);
-      $("sv").textContent = `${n} 次抽選中有 ${k} 次（${Math.round(k / n * 100)}%）朋友比本人更多。` + (b > a ? "整體而言朋友平均高於本人，友誼悖論成立！" : "樣本尚少，可多抽幾次觀察。");
+      $("sv").textContent = en
+        ? `${k} of ${n} draws (${Math.round(k / n * 100)}%) had more popular friends. ` + (b > a ? "Overall, friends' average exceeds own average—the paradox holds!" : "Small sample so far—draw a few more!")
+        : `${n} 次抽選中有 ${k} 次（${Math.round(k / n * 100)}%）朋友比本人更多。` + (b > a ? "整體而言朋友平均高於本人，友誼悖論成立！" : "樣本尚少，可多抽幾次觀察。");
     }
 
-    function show(i) {
+    function show(i, skipMilestone) {
+      const en = window.FP.isEn();
       const d = deg[i], m = fm(i), mx = Math.max(d, m, 1) * 1.08;
-      $("nm").textContent = names[i]; $("src").textContent = cfg.srcPrefix + SRC[i]; $("rs-box").hidden = false; $("hint").hidden = true;
+      const disp = trName(names[i]);
+      $("nm").innerHTML = trNameHtml(names[i]); $("src").textContent = (en ? EN.srcPrefix : cfg.srcPrefix) + trSrc(SRC[i]); $("rs-box").hidden = false; $("hint").hidden = true;
       $("v1").textContent = d; $("v2").textContent = m.toFixed(2);
       $("f1").style.width = d / mx * 100 + "%"; $("f2").style.width = m / mx * 100 + "%";
       const diff = m - d;
-      $("vd").textContent = diff > 1e-9 ? `朋友平均 ${m.toFixed(2)} 位 > 本人 ${d} 位，符合友誼悖論！` : diff < -1e-9 ? `本人 ${d} 位 > 朋友平均 ${m.toFixed(2)} 位，屬於人脈樞紐反例。` : `兩者剛好相等（${d} 位）。`;
+      $("vd").textContent = diff > 1e-9
+        ? (en ? `Friends' average (${m.toFixed(2)}) > Own friends (${d}) — Friendship Paradox holds!` : `朋友平均 ${m.toFixed(2)} 位 > 本人 ${d} 位，符合友誼悖論！`)
+        : diff < -1e-9
+        ? (en ? `Own friends (${d}) > Friends' average (${m.toFixed(2)}) — Social Hub Exception.` : `本人 ${d} 位 > 朋友平均 ${m.toFixed(2)} 位，屬於人脈樞紐反例。`)
+        : (en ? `Exactly equal (${d} friends).` : `兩者剛好相等（${d} 位）。`);
       $("vd").style.borderColor = diff > 1e-9 ? "var(--jade)" : diff < -1e-9 ? "var(--seal)" : "var(--ink)";
-      $("ch").innerHTML = friends.map(j => `<button type="button" class="chip ${deg[j] > d ? "up" : deg[j] < d ? "dn" : ""}" data-i="${j}">${names[j]}<em>${deg[j]}</em></button>`).join("");
-      const fb = cfg.bioFallback ? cfg.bioFallback(SRC[i], d) : `${SRC[i]}人物，有 ${d} 位朋友`;
-      $("bio").textContent = names[i] + "：" + (BIOS[names[i]] || fb) + "。";
-      window.FP.markMilestone("story");
+      $("ch").innerHTML = friends.map(j => `<button type="button" class="chip ${deg[j] > d ? "up" : deg[j] < d ? "dn" : ""}" data-i="${j}">${trNameChip(names[j])}<em>${deg[j]}</em></button>`).join("");
+      if (en) {
+        const enBio = EN.bios[names[i]] || `${trSrc(SRC[i])} figure with ${d} friend${d === 1 ? "" : "s"} in this network`;
+        $("bio").textContent = `${isZhDual() ? `${names[i]} (${disp})` : disp}: ${enBio}.`;
+      } else {
+        const fb = cfg.bioFallback ? cfg.bioFallback(SRC[i], d) : `${SRC[i]}人物，有 ${d} 位朋友`;
+        $("bio").textContent = names[i] + "：" + (BIOS[names[i]] || fb) + "。";
+      }
+      if (!skipMilestone) window.FP.markMilestone("story");
     }
     $("ch").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) choose(+b.dataset.i); });
 
@@ -2341,7 +2756,7 @@ function rrect(ctx, x, y, w, h, r) {
       sel = i; friends = [...adj[i]].sort((a, b) => deg[b] - deg[a]); flash = -1;
       if (!drawn.has(i)) { drawn.add(i); rec.push({ i }); }
       if (!animate) { shown = friends.length; show(i); renderRec(); done && done(); return; }
-      shown = 0; $("nm").textContent = names[i];
+      shown = 0; $("nm").textContent = trName(names[i]);
       (function step() { if (shown < friends.length) { shown++; setTimeout(step, Math.min(50, 420 / friends.length)); } else { show(i); renderRec(); done && done(); } })();
     }
 
@@ -2352,17 +2767,22 @@ function rrect(ctx, x, y, w, h, r) {
       (function tick() { flash = Math.floor(Math.random() * N); if (n++ < 12) { delay *= 1.08; setTimeout(tick, delay); } else setTimeout(() => pick(target, true, () => { busy = false; sync(); }), 80); })();
     };
     function choose(i) { if (busy) return; setTab("single"); busy = true; sync(); sel = -1; flash = -1; pick(i, true, () => { busy = false; sync(); }); }
-    const go = () => { const v = $("pk").value.trim(), i = names.indexOf(v); if (i < 0) { $("pk").style.borderColor = "var(--seal)"; return; } $("pk").style.borderColor = ""; $("pk").value = ""; choose(i); };
-    $("go").onclick = go; $("pk").onchange = () => { if (names.includes($("pk").value.trim())) go(); };
+    const findIndex = val => {
+      const low = val.toLowerCase();
+      return names.findIndex(n => n === val || (EN.names[n] && EN.names[n].toLowerCase() === low));
+    };
+    const go = () => { const v = $("pk").value.trim(), i = findIndex(v); if (i < 0) { $("pk").style.borderColor = "var(--seal)"; return; } $("pk").style.borderColor = ""; $("pk").value = ""; choose(i); };
+    $("go").onclick = go; $("pk").onchange = () => { if (findIndex($("pk").value.trim()) >= 0) go(); };
     $("b10").onclick = () => {
       if (busy) return; const left = [...Array(N).keys()].filter(x => !drawn.has(x)); if (!left.length) return;
       let last = 0; for (let k = 0; k < 10 && left.length; k++) { last = left.splice(Math.floor(Math.random() * left.length), 1)[0]; drawn.add(last); rec.push({ i: last }); }
       sel = last; friends = [...adj[last]].sort((a, b) => deg[b] - deg[a]); shown = friends.length; flash = -1; show(last); renderRec(); setTab("cumul");
     };
-    $("rs").onclick = () => { if (busy) return; rec = []; drawn = new Set(); sel = -1; shown = 0; friends = []; flash = -1; $("nm").textContent = "尚未抽選"; $("src").textContent = ""; $("rs-box").hidden = true; $("hint").hidden = false; renderRec(); };
+    $("rs").onclick = () => { if (busy) return; rec = []; drawn = new Set(); sel = -1; shown = 0; friends = []; flash = -1; $("nm").textContent = window.FP.t("尚未抽選", "No draw yet"); $("src").textContent = ""; $("rs-box").hidden = true; $("hint").hidden = false; renderRec(); };
 
     setMode("core");
-    window.FP.storyNets[KEY] = { title: cfg.key === "greek" ? "希臘神話" : cfg.key === "norse" ? "北歐神話" : cfg.key === "egypt" ? "埃及神話" : "水滸世界", names: fNames, edges: fEdges, adj: fAdj, deg: fDeg, N: fN };
+    window.FP.onLangChange(updateStoryChrome);
+    window.FP.storyNets[KEY] = { title: cfg.key === "greek" ? "希臘神話" : cfg.key === "norse" ? "北歐神話" : cfg.key === "egypt" ? "埃及神話" : "水滸世界", titleEn: EN.title, names: fNames, edges: fEdges, adj: fAdj, deg: fDeg, N: fN };
   }
 
   STORIES.forEach(mountStoryNetwork);
@@ -2378,22 +2798,31 @@ function rrect(ctx, x, y, w, h, r) {
   selectStory("greek");
 
   const SN = window.FP.storyNets;
-  document.getElementById("pk-greek").textContent = `諸神與英雄，共 ${SN.greek.N} 位`;
-  document.getElementById("pk-norse").textContent = `阿薩神族與巨人，共 ${SN.norse.N} 位`;
-  document.getElementById("pk-egypt").textContent = `九神與冥界諸神，共 ${SN.egypt.N} 位`;
-  document.getElementById("pk-shuihu").textContent = `梁山好漢與衍生，共 ${SN.shuihu.N} 位`;
+  function renderStorySummary() {
+    const en = window.FP.isEn();
+    document.getElementById("pk-greek").textContent = en ? STORY_EN.greek.sub(SN.greek.N) : `諸神與英雄，共 ${SN.greek.N} 位`;
+    document.getElementById("pk-norse").textContent = en ? STORY_EN.norse.sub(SN.norse.N) : `阿薩神族與巨人，共 ${SN.norse.N} 位`;
+    document.getElementById("pk-egypt").textContent = en ? STORY_EN.egypt.sub(SN.egypt.N) : `九神與冥界諸神，共 ${SN.egypt.N} 位`;
+    document.getElementById("pk-shuihu").textContent = en ? STORY_EN.shuihu.sub(SN.shuihu.N) : `梁山好漢與衍生，共 ${SN.shuihu.N} 位`;
 
-  const rows = ["greek", "norse", "egypt", "shuihu"].map(k => {
-    const g = SN[k], st = computeGraphMetrics(g.names, g.edges);
-    const dens = (st.sumD / (st.N * (st.N - 1)) * 100).toFixed(1);
-    return `<tr><td>${g.title}</td><td>${st.N}</td><td>${dens}%</td><td>${st.avg.toFixed(2)}</td><td>${st.friendAvg.toFixed(2)}</td><td>${st.cv.toFixed(2)}</td><td class="yes">${st.ratio.toFixed(2)}×</td><td>${st.sharePct}%</td></tr>`;
-  }).join("");
-  document.getElementById("story-summary-table").innerHTML = `<table><thead><tr><th>故事世界</th><th>人物數</th><th>密度</th><th>全體平均 (μ)</th><th>朋友平均 (μ<sub>f</sub>)</th><th>變異係數 (CV)</th><th>倍率 (1+CV²)</th><th>個別符合</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const rows = ["greek", "norse", "egypt", "shuihu"].map(k => {
+      const g = SN[k], st = computeGraphMetrics(g.names, g.edges);
+      const dens = (st.sumD / (st.N * (st.N - 1)) * 100).toFixed(1);
+      return `<tr><td>${en ? g.titleEn : g.title}</td><td>${st.N}</td><td>${dens}%</td><td>${st.avg.toFixed(2)}</td><td>${st.friendAvg.toFixed(2)}</td><td>${st.cv.toFixed(2)}</td><td class="yes">${st.ratio.toFixed(2)}×</td><td>${st.sharePct}%</td></tr>`;
+    }).join("");
+    document.getElementById("story-summary-table").innerHTML = en
+      ? `<table><thead><tr><th>Story World</th><th>Nodes</th><th>Density</th><th>Global Mean (μ)</th><th>Friends' Mean (μ<sub>f</sub>)</th><th>CV</th><th>Ratio (1+CV²)</th><th>Paradox Share</th></tr></thead><tbody>${rows}</tbody></table>`
+      : `<table><thead><tr><th>故事世界</th><th>人物數</th><th>密度</th><th>全體平均 (μ)</th><th>朋友平均 (μ<sub>f</sub>)</th><th>變異係數 (CV)</th><th>倍率 (1+CV²)</th><th>個別符合</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  renderStorySummary();
+  window.FP.onLangChange(renderStorySummary);
 
   /* ---------- TRACK B: 6 人四步驟模型 ＋ 公式即時代入驗證 ---------- */
   const svg = document.getElementById("px-svg");
-  const labels = ["甲", "乙", "丙", "丁", "戊", "己"];
-  const roles = ["甲（人氣王）", "乙", "丙", "丁", "戊", "己"];
+  const labelsZh = ["甲", "乙", "丙", "丁", "戊", "己"];
+  const labelsEn = ["A", "B", "C", "D", "E", "F"];
+  const rolesZh = ["甲（人氣王）", "乙", "丙", "丁", "戊", "己"];
+  const rolesEn = ["A (Hub)", "B", "C", "D", "E", "F"];
   const CX = 210, CY = 158, R = 92, POS = [{ x: CX, y: CY }];
   for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; POS.push({ x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) }); }
   const LPOS = [
@@ -2406,9 +2835,13 @@ function rrect(ctx, x, y, w, h, r) {
   let step = 1, sbEdges = new Set(STAR), sel6 = -1;
   const stepBtns = [...document.querySelectorAll("#px-steps .px-step-btn")];
   const bar6 = document.getElementById("px-bar"), prev6 = document.getElementById("px-prev"), next6 = document.getElementById("px-next");
-  const nextLbl = { 1: "換成朋友視角看看 →", 2: "看為什麼變 4.33 位 →", 3: "解鎖沙盒動手試試 →", 4: "↺ 重新走一次四步驟" };
+  const nextLblZh = { 1: "換成朋友視角看看 →", 2: "看為什麼變 4.33 位 →", 3: "解鎖沙盒動手試試 →", 4: "↺ 重新走一次四步驟" };
+  const nextLblEn = { 1: "Switch to Friend View →", 2: "See Why It Jumps to 4.33 →", 3: "Unlock Free Sandbox →", 4: "↺ Replay All 4 Steps" };
 
   function render6() {
+    const en = window.FP.isEn();
+    const labels = en ? labelsEn : labelsZh;
+    const roles = en ? rolesEn : rolesZh;
     const active = step < 4 ? new Set(STAR) : sbEdges;
     const adj = Array.from({ length: 6 }, () => []);
     active.forEach(k => { const [a, b] = k.split("-").map(Number); adj[a].push(b); adj[b].push(a); });
@@ -2441,32 +2874,37 @@ function rrect(ctx, x, y, w, h, r) {
       s += `<g${step === 4 ? ` data-node="${i}" style="cursor:pointer"` : ""}><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" stroke="var(--surface)" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" fill="${tf}" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="var(--fm)">${txt}</text></g>`;
       const lp = LPOS[i];
       let sub = "", sc = "var(--mute)";
-      if (step === 1) { sub = d + " 位"; sc = i === 0 ? "var(--seal)" : "var(--mute)"; }
-      else if (step === 2) { sub = i === 0 ? "看到 1" : "看到 5"; sc = i === 0 ? "var(--seal)" : "var(--jade)"; }
-      else if (step === 3) { sub = i === 0 ? "算 5 次" : "算 1 次"; sc = i === 0 ? "var(--seal)" : "var(--mute)"; }
+      if (step === 1) { sub = en ? `${d} fr.` : d + " 位"; sc = i === 0 ? "var(--seal)" : "var(--mute)"; }
+      else if (step === 2) { sub = i === 0 ? (en ? "Sees 1" : "看到 1") : (en ? "Sees 5" : "看到 5"); sc = i === 0 ? "var(--seal)" : "var(--jade)"; }
+      else if (step === 3) { sub = i === 0 ? (en ? "5×" : "算 5 次") : (en ? "1×" : "算 1 次"); sc = i === 0 ? "var(--seal)" : "var(--mute)"; }
       s += `<text x="${lp.x.toFixed(1)}" y="${lp.y.toFixed(1)}" fill="var(--ink)" stroke="var(--surface)" stroke-width="4" paint-order="stroke" font-size="12.5" font-weight="700" text-anchor="${lp.anc}" dominant-baseline="central">${step < 4 ? roles[i] : labels[i]}</text>`;
       if (sub) s += `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 15).toFixed(1)}" fill="${sc}" stroke="var(--surface)" stroke-width="4" paint-order="stroke" font-size="11.5" font-weight="700" text-anchor="${lp.anc}" dominant-baseline="central" font-family="var(--fm)">${sub}</text>`;
     });
     svg.innerHTML = s;
     const stEl = document.getElementById("px-status");
-    if (step === 1) stEl.textContent = "步驟 1／4：圓圈內數字代表每個人自己的朋友數。";
-    else if (step === 2) stEl.textContent = "步驟 2／4：外圍 5 位同學唯一的朋友都是甲，所以他們看到的都是 5。";
-    else if (step === 3) stEl.textContent = "步驟 3／4：人氣王甲出現在 5 份名單中，被重複計算了 5 次！";
-    else stEl.innerHTML = sel6 >= 0 ? `已選取 <b>${labels[sel6]}</b> —— 再點另一位同學新增／刪除連線。` : "自由沙盒：點擊任兩位同學建立或刪除連線。";
+    if (step === 1) stEl.textContent = en ? "Step 1 / 4: Numbers inside circles show each person's own friend count." : "步驟 1／4：圓圈內數字代表每個人自己的朋友數。";
+    else if (step === 2) stEl.textContent = en ? "Step 2 / 4: All 5 outer peers only know Hub A, so each sees 5." : "步驟 2／4：外圍 5 位同學唯一的朋友都是甲，所以他們看到的都是 5。";
+    else if (step === 3) stEl.textContent = en ? "Step 3 / 4: Hub A appears on 5 friend lists—counted 5 times!" : "步驟 3／4：人氣王甲出現在 5 份名單中，被重複計算了 5 次！";
+    else stEl.innerHTML = sel6 >= 0
+      ? (en ? `Selected <b>${labels[sel6]}</b> — click another node to add or remove an edge.` : `已選取 <b>${labels[sel6]}</b> —— 再點另一位同學新增／刪除連線。`)
+      : (en ? "Free Sandbox: click any two nodes to add or remove friendships." : "自由沙盒：點擊任兩位同學建立或刪除連線。");
+
+    next6.textContent = (en ? nextLblEn : nextLblZh)[step];
 
     if (step === 4) {
       document.getElementById("px-avg").textContent = avg.toFixed(2);
       if (favg === null) {
         document.getElementById("px-favg").textContent = "–"; document.getElementById("px-ratio").textContent = "–";
-        document.getElementById("px-share").textContent = "尚無連線"; document.getElementById("px-explain").textContent = "請點擊兩位同學建立連線。";
+        document.getElementById("px-share").textContent = en ? "No edges yet" : "尚無連線";
+        document.getElementById("px-explain").textContent = en ? "Click two nodes on the left to add an edge." : "請點擊兩位同學建立連線。";
       } else {
         const rat = avg > 0 ? favg / avg : 1;
         document.getElementById("px-favg").textContent = favg.toFixed(2);
         document.getElementById("px-ratio").textContent = rat.toFixed(2) + "×";
-        document.getElementById("px-share").textContent = `${higher}／6 人朋友較多`;
+        document.getElementById("px-share").textContent = en ? `${higher} / 6 see more` : `${higher}／6 人朋友較多`;
         document.getElementById("px-explain").innerHTML = allEq
-          ? `每人皆為 <b>${deg[0]}</b> 位朋友，沒有樞紐（σ² = 0），悖論歸零！`
-          : `全體平均 <b>${avg.toFixed(2)}</b>，每人朋友均值平均 <b>${favg.toFixed(2)}</b>（<b>${rat.toFixed(2)}×</b>），共 <b>${higher}</b> 人覺得朋友較多。`;
+          ? (en ? `Everyone has <b>${deg[0]}</b> friends—no hubs (σ² = 0), so the paradox vanishes!` : `每人皆為 <b>${deg[0]}</b> 位朋友，沒有樞紐（σ² = 0），悖論歸零！`)
+          : (en ? `Global mean <b>${avg.toFixed(2)}</b>, average friend-view <b>${favg.toFixed(2)}</b> (<b>${rat.toFixed(2)}×</b>); <b>${higher}</b> of 6 see more popular friends.` : `全體平均 <b>${avg.toFixed(2)}</b>，每人朋友均值平均 <b>${favg.toFixed(2)}</b>（<b>${rat.toFixed(2)}×</b>），共 <b>${higher}</b> 人覺得朋友較多。`);
       }
       document.getElementById("px-pills").innerHTML = labels.map((lb, i) => {
         const cls = allEq || fm[i] === null ? "" : (fm[i] > deg[i] + 1e-9 ? "hi" : deg[i] > fm[i] + 1e-9 ? "hub" : "");
@@ -2479,7 +2917,6 @@ function rrect(ctx, x, y, w, h, r) {
     stepBtns.forEach(b => b.setAttribute("aria-selected", +b.dataset.step === step));
     [1, 2, 3, 4].forEach(n => { document.getElementById("px-p" + n).hidden = n !== step; });
     bar6.hidden = step !== 4; prev6.hidden = step === 1;
-    next6.textContent = nextLbl[step];
     render6();
   }
   stepBtns.forEach(b => b.onclick = () => setStep6(+b.dataset.step));
@@ -2503,27 +2940,34 @@ function rrect(ctx, x, y, w, h, r) {
   document.getElementById("px-full").onclick = () => { sbEdges = new Set(); for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) sbEdges.add(ekey(i, j)); render6(); };
   document.getElementById("px-zero").onclick = () => { sbEdges = new Set(); render6(); };
   setStep6(1);
+  window.FP.onLangChange(render6);
 
   /* 公式即時代入驗證器 */
   let curVsrc = "custom";
   const vBtns = [...document.querySelectorAll("#verifier-btns button")];
   function updateVerifier() {
+    const en = window.FP.isEn();
     let label = "", names = [], edges = [];
-    if (curVsrc === "custom") { label = `第 2 頁「${window.FP.graph.title}」`; names = window.FP.graph.names; edges = window.FP.graph.edges; }
-    else if (curVsrc === "star") { label = "六人星狀網"; names = labels; edges = [[0,1],[0,2],[0,3],[0,4],[0,5]]; }
-    else if (curVsrc === "ring") { label = "六人環狀均等網"; names = labels; edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]; }
-    else if (SN[curVsrc]) { label = SN[curVsrc].title + "（完整全圖）"; names = SN[curVsrc].names; edges = SN[curVsrc].edges; }
+    if (curVsrc === "custom") { label = en ? `Page 2: "${window.FP.graph.title}"` : `第 2 頁「${window.FP.graph.title}」`; names = window.FP.graph.names; edges = window.FP.graph.edges; }
+    else if (curVsrc === "star") { label = en ? "6-Node Star Network" : "六人星狀網"; names = en ? labelsEn : labelsZh; edges = [[0,1],[0,2],[0,3],[0,4],[0,5]]; }
+    else if (curVsrc === "ring") { label = en ? "6-Node Equal Ring" : "六人環狀均等網"; names = en ? labelsEn : labelsZh; edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]; }
+    else if (SN[curVsrc]) { label = en ? `${SN[curVsrc].titleEn} (Full Graph)` : `${SN[curVsrc].title}（完整全圖）`; names = SN[curVsrc].names; edges = SN[curVsrc].edges; }
     const out = document.getElementById("verifier-out");
     const st = computeGraphMetrics(names, edges);
-    if (!st.E) { out.textContent = `${label}目前沒有連線，請先在第 2 頁建立至少一段關係再代入驗證。`; return; }
+    if (!st.E) { out.textContent = en ? `${label} has no edges yet—add at least one friendship on Page 2 to verify.` : `${label}目前沒有連線，請先在第 2 頁建立至少一段關係再代入驗證。`; return; }
     const formulaVal = st.avg + st.variance / st.avg;
     const cvFactor = 1 + st.cv * st.cv;
-    out.innerHTML =
-      `<div><b>資料來源：</b>${label}（N = ${st.N} 人，E = ${st.E} 段關係，Σd = ${st.sumD}，Σd² = ${st.sumD2}）</div>` +
-      `<div>① 全體平均 <b class="j">μ</b> = ${st.sumD} ÷ ${st.N} = <b class="j">${st.avg.toFixed(4)}</b>　｜　標準差 σ = ${st.sd.toFixed(4)}（變異數 σ² = ${st.variance.toFixed(4)}，CV = ${st.cv.toFixed(4)}）</div>` +
-      `<div>② 直接定義 <b class="s">μ<sub>f</sub> = Σd² / Σd</b> = ${st.sumD2} ÷ ${st.sumD} = <b class="s">${st.friendAvg.toFixed(4)}</b></div>` +
-      `<div>③ 公式推演 <b class="s">μ + σ²/μ</b> = ${st.avg.toFixed(4)} + (${st.variance.toFixed(4)} ÷ ${st.avg.toFixed(4)}) = <b class="s">${formulaVal.toFixed(4)}</b>　⇔　倍率 1 + CV² = <b class="s">${cvFactor.toFixed(4)}×</b></div>` +
-      `<div style="margin-top:4px;color:var(--jade);font-family:var(--fb)"><b>✓ 驗證結果：</b>直接定義與公式推演完全吻合（誤差 0.0000）！${st.variance < 1e-9 ? "因為 σ² = 0，友誼悖論消失（1.00×）。" : `因為存在社交落差（σ² > 0），朋友平均比全體平均高出 ${(st.friendAvg - st.avg).toFixed(2)} 位。`}</div>`;
+    out.innerHTML = en
+      ? `<div><b>Dataset:</b> ${label} (N = ${st.N}, E = ${st.E}, Σd = ${st.sumD}, Σd² = ${st.sumD2})</div>` +
+        `<div>① Global mean <b class="j">μ</b> = ${st.sumD} ÷ ${st.N} = <b class="j">${st.avg.toFixed(4)}</b> &nbsp;|&nbsp; σ = ${st.sd.toFixed(4)} (σ² = ${st.variance.toFixed(4)}, CV = ${st.cv.toFixed(4)})</div>` +
+        `<div>② Direct definition <b class="s">μ<sub>f</sub> = Σd² / Σd</b> = ${st.sumD2} ÷ ${st.sumD} = <b class="s">${st.friendAvg.toFixed(4)}</b></div>` +
+        `<div>③ Formula check <b class="s">μ + σ²/μ</b> = ${st.avg.toFixed(4)} + (${st.variance.toFixed(4)} ÷ ${st.avg.toFixed(4)}) = <b class="s">${formulaVal.toFixed(4)}</b> &nbsp;⇔&nbsp; Ratio 1 + CV² = <b class="s">${cvFactor.toFixed(4)}×</b></div>` +
+        `<div style="margin-top:4px;color:var(--jade);font-family:var(--fb)"><b>✓ Verified:</b> Direct definition and derived formula match identically (error 0.0000)! ${st.variance < 1e-9 ? "Because σ² = 0, the paradox vanishes (1.00×)." : `Due to degree variance (σ² > 0), friends average ${(st.friendAvg - st.avg).toFixed(2)} more friends than the global mean.`}</div>`
+      : `<div><b>資料來源：</b>${label}（N = ${st.N} 人，E = ${st.E} 段關係，Σd = ${st.sumD}，Σd² = ${st.sumD2}）</div>` +
+        `<div>① 全體平均 <b class="j">μ</b> = ${st.sumD} ÷ ${st.N} = <b class="j">${st.avg.toFixed(4)}</b>　｜　標準差 σ = ${st.sd.toFixed(4)}（變異數 σ² = ${st.variance.toFixed(4)}，CV = ${st.cv.toFixed(4)}）</div>` +
+        `<div>② 直接定義 <b class="s">μ<sub>f</sub> = Σd² / Σd</b> = ${st.sumD2} ÷ ${st.sumD} = <b class="s">${st.friendAvg.toFixed(4)}</b></div>` +
+        `<div>③ 公式推演 <b class="s">μ + σ²/μ</b> = ${st.avg.toFixed(4)} + (${st.variance.toFixed(4)} ÷ ${st.avg.toFixed(4)}) = <b class="s">${formulaVal.toFixed(4)}</b>　⇔　倍率 1 + CV² = <b class="s">${cvFactor.toFixed(4)}×</b></div>` +
+        `<div style="margin-top:4px;color:var(--jade);font-family:var(--fb)"><b>✓ 驗證結果：</b>直接定義與公式推演完全吻合（誤差 0.0000）！${st.variance < 1e-9 ? "因為 σ² = 0，友誼悖論消失（1.00×）。" : `因為存在社交落差（σ² > 0），朋友平均比全體平均高出 ${(st.friendAvg - st.avg).toFixed(2)} 位。`}</div>`;
   }
   vBtns.forEach(b => b.onclick = () => {
     curVsrc = b.dataset.vsrc;
@@ -2532,6 +2976,7 @@ function rrect(ctx, x, y, w, h, r) {
   });
   window.__updateVerifier = updateVerifier;
   window.FP.onGraphChange(() => { if (curVsrc === "custom") updateVerifier(); });
+  window.FP.onLangChange(updateVerifier);
   updateVerifier();
 })();
 
@@ -2645,9 +3090,6 @@ function rrect(ctx, x, y, w, h, r) {
     // 若剩餘劑量無法由鄰居補足，從其餘補滿
     for (const u of nonSeed) { if (vAcqVac.size >= doses) break; vAcqVac.add(u); }
 
-    $("ev-r-deg").textContent = `接種者平均接觸 ${avgDeg(vRandVac).toFixed(1)} 人`;
-    $("ev-a-deg").textContent = `接種者平均接觸 ${avgDeg(vAcqVac).toFixed(1)} 人`;
-
     vRandState = Array(N).fill(0); vRandInfDay = Array(N).fill(-1);
     vAcqState = Array(N).fill(0); vAcqInfDay = Array(N).fill(-1);
     vRandVac.forEach(i => vRandState[i] = 3); // 3:Vaccinated
@@ -2707,7 +3149,7 @@ function rrect(ctx, x, y, w, h, r) {
 
   function stopSim() {
     if (timer) { clearInterval(timer); timer = null; }
-    $("epi-play").textContent = "▶ 開始模擬疫情";
+    $("epi-play").textContent = window.FP.t("▶ 開始模擬疫情", "▶ Start Simulation");
   }
 
   function drawEpiNetwork(cv, state, opts) {
@@ -2789,7 +3231,7 @@ function rrect(ctx, x, y, w, h, r) {
     ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = c("--seal");
     ctx.beginPath(); ctx.moveTo(ml, y30); ctx.lineTo(ml + pw, y30); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = c("--seal"); ctx.textAlign = "left"; ctx.fillText("30% 警戒線", ml + 4, y30 - 4);
+    ctx.fillStyle = c("--seal"); ctx.textAlign = "left"; ctx.fillText(window.FP.t("30% 警戒線", "30% Alert Threshold"), ml + 4, y30 - 4);
 
     const maxX = Math.max(12, wHist.length - 1);
     const toX = dd => ml + (dd / maxX) * pw;
@@ -2806,11 +3248,22 @@ function rrect(ctx, x, y, w, h, r) {
     plotLine("f", c("--amb"), 3.2);
 
     ctx.fillStyle = c("--mute"); ctx.textAlign = "center";
-    ctx.fillText("天數 (Day 0 → Day " + maxX + ")", ml + pw / 2, H - 7);
+    ctx.fillText(window.FP.t("天數 (Day 0 → Day " + maxX + ")", "Days (Day 0 → Day " + maxX + ")"), ml + pw / 2, H - 7);
   }
 
   function renderEpiAll() {
     if (!net) return;
+    const en = window.FP.isEn();
+    const ug = window.FP.graph;
+    $("epi-play").textContent = timer ? (en ? "⏸ Pause Sim" : "⏸ 暫停模擬") : (en ? "▶ Start Simulation" : "▶ 開始模擬疫情");
+    $("epi-net-toggle").textContent = useCustomNet
+      ? (en ? `🧩 Using: Page 2 Net (${ug.names.length})` : `🧩 目前：第 2 頁網路（${ug.names.length} 人）`)
+      : (en ? "🌐 Using: 48-Node Community" : "🌐 目前：48 人社區網路");
+
+    const avgDeg = s => s.size ? [...s].reduce((t, i) => t + net.deg[i], 0) / s.size : 0;
+    $("ev-r-deg").textContent = en ? `Vaccinated avg degree: ${avgDeg(vRandVac).toFixed(1)}` : `接種者平均接觸 ${avgDeg(vRandVac).toFixed(1)} 人`;
+    $("ev-a-deg").textContent = en ? `Vaccinated avg degree: ${avgDeg(vAcqVac).toFixed(1)}` : `接種者平均接觸 ${avgDeg(vAcqVac).toFixed(1)} 人`;
+
     if (epiMode === "warning") {
       drawEpiNetwork($("epi-warn-cv"), wState, { showGroups: true });
       drawWarnChart();
@@ -2821,34 +3274,43 @@ function rrect(ctx, x, y, w, h, r) {
       const rCross = wHist.find(h => h.r >= 0.30);
       if (fCross && rCross) {
         const diff = rCross.day - fCross.day;
-        $("ew-lead").textContent = diff > 0 ? `提早 ${diff} 天` : diff === 0 ? "同日達標" : `慢 ${-diff} 天`;
+        $("ew-lead").textContent = en
+          ? (diff > 0 ? `${diff}d earlier` : diff === 0 ? "Same day" : `${-diff}d slower`)
+          : (diff > 0 ? `提早 ${diff} 天` : diff === 0 ? "同日達標" : `慢 ${-diff} 天`);
         $("ew-verdict").textContent = diff > 0
-          ? `朋友感測組在第 ${fCross.day} 天就率先衝破 30% 警戒線，比隨機監測組（第 ${rCross.day} 天）提早了 ${diff} 天發出警報！`
-          : `本次隨機擴散兩組相近，按「重新抽組與模擬」多跑幾次，會發現朋友組絕大多數時候都更早預警！`;
+          ? (en ? `Friend Sensors crossed the 30% alert threshold on Day ${fCross.day}—warning ${diff} day(s) earlier than the Random Group (Day ${rCross.day})!` : `朋友感測組在第 ${fCross.day} 天就率先衝破 30% 警戒線，比隨機監測組（第 ${rCross.day} 天）提早了 ${diff} 天發出警報！`)
+          : (en ? `This random run was close—click "Resample & Reset" a few times to see how consistently Friend Sensors warn earlier!` : `本次隨機擴散兩組相近，按「重新抽組與模擬」多跑幾次，會發現朋友組絕大多數時候都更早預警！`);
       } else if (fCross && !rCross) {
-        $("ew-lead").textContent = `已領先 ${day - fCross.day}+ 天`;
-        $("ew-verdict").textContent = `朋友感測組已在第 ${fCross.day} 天突破 30% 警戒線，而隨機監測組還沒達標！這就是友誼悖論帶來的預警優勢。`;
+        $("ew-lead").textContent = en ? `${day - fCross.day}+ days ahead` : `已領先 ${day - fCross.day}+ 天`;
+        $("ew-verdict").textContent = en
+          ? `Friend Sensors already crossed 30% on Day ${fCross.day}, while the Random Group hasn't yet! That's the early-warning edge.`
+          : `朋友感測組已在第 ${fCross.day} 天突破 30% 警戒線，而隨機監測組還沒達標！這就是友誼悖論帶來的預警優勢。`;
       } else {
-        $("ew-lead").textContent = "觀察中…";
+        $("ew-lead").textContent = day === 0 ? (en ? "Waiting…" : "等待達標") : (en ? "Tracking…" : "觀察中…");
+        if (day === 0) $("ew-verdict").textContent = en
+          ? "Click '▶ Start Simulation' to watch the outbreak hit high-degree Friend Sensors first, alerting public health earlier."
+          : "按下「▶ 開始模擬疫情」，觀察病毒如何先攻陷高接觸人數的「朋友感測組」，提前向公衛系統發出警報。";
       }
     } else {
       drawEpiNetwork($("epi-vac-r"), vRandState, null);
       drawEpiNetwork($("epi-vac-a"), vAcqState, null);
       const rInf = vRandState.filter(s => s === 1 || s === 2).length;
       const aInf = vAcqState.filter(s => s === 1 || s === 2).length;
-      $("ev-r-status").textContent = `累計感染 ${rInf} 人（${Math.round(rInf / net.N * 100)}%）`;
-      $("ev-a-status").textContent = `累計感染 ${aInf} 人（${Math.round(aInf / net.N * 100)}%）`;
-      $("ev-r-inf").textContent = `${rInf} 人（${Math.round(rInf / net.N * 100)}%）`;
-      $("ev-a-inf").textContent = `${aInf} 人（${Math.round(aInf / net.N * 100)}%）`;
+      $("ev-r-status").textContent = en ? `${rInf} infected (${Math.round(rInf / net.N * 100)}%)` : `累計感染 ${rInf} 人（${Math.round(rInf / net.N * 100)}%）`;
+      $("ev-a-status").textContent = en ? `${aInf} infected (${Math.round(aInf / net.N * 100)}%)` : `累計感染 ${aInf} 人（${Math.round(aInf / net.N * 100)}%）`;
+      $("ev-r-inf").textContent = en ? `${rInf} (${Math.round(rInf / net.N * 100)}%)` : `${rInf} 人（${Math.round(rInf / net.N * 100)}%）`;
+      $("ev-a-inf").textContent = en ? `${aInf} (${Math.round(aInf / net.N * 100)}%)` : `${aInf} 人（${Math.round(aInf / net.N * 100)}%）`;
       const saved = rInf - aInf;
-      if (day === 0) $("ev-diff").textContent = "準備就緒";
-      else if (saved > 0) {
-        $("ev-diff").textContent = `少感染 ${saved} 人！`;
-        $("ev-verdict").textContent = `熟人免疫把疫苗集中在高接觸樞紐上，比隨機接種少感染了 ${saved} 人！`;
+      if (day === 0) {
+        $("ev-diff").textContent = en ? "Ready" : "準備就緒";
+        $("ev-verdict").textContent = en ? "Tip: Notice green vaccinated shields on the right naturally cluster onto larger social hubs!" : "提示：注意右側綠色疫苗圓點明顯多落在較大的「社交樞紐」上！";
+      } else if (saved > 0) {
+        $("ev-diff").textContent = en ? `${saved} fewer cases!` : `少感染 ${saved} 人！`;
+        $("ev-verdict").textContent = en ? `Acquaintance immunization focused doses on high-contact hubs, preventing ${saved} infection(s)!` : `熟人免疫把疫苗集中在高接觸樞紐上，比隨機接種少感染了 ${saved} 人！`;
       } else if (saved === 0) {
-        $("ev-diff").textContent = "目前持平";
+        $("ev-diff").textContent = en ? "Tied so far" : "目前持平";
       } else {
-        $("ev-diff").textContent = `本次差 ${-saved} 人`;
+        $("ev-diff").textContent = en ? `+${-saved} this run` : `本次差 ${-saved} 人`;
       }
     }
   }
@@ -2868,7 +3330,7 @@ function rrect(ctx, x, y, w, h, r) {
   $("epi-play").onclick = () => {
     if (timer) { stopSim(); return; }
     if (day >= 26) initSim();
-    $("epi-play").textContent = "⏸ 暫停模擬";
+    $("epi-play").textContent = window.FP.t("⏸ 暫停模擬", "⏸ Pause Sim");
     stepOnce();
     timer = setInterval(stepOnce, 520);
   };
@@ -2879,15 +3341,18 @@ function rrect(ctx, x, y, w, h, r) {
   $("epi-net-toggle").onclick = () => {
     const ug = window.FP.graph;
     if (!useCustomNet && (ug.names.length < 6 || ug.edges.length < 5)) {
-      $("ew-verdict").textContent = "第 2 頁自訂關係網需至少 6 位人物與 5 段連線才適合跑疫情模擬，目前已維持 48 人社區網路。";
+      $("ew-verdict").textContent = window.FP.t(
+        "第 2 頁自訂關係網需至少 6 位人物與 5 段連線才適合跑疫情模擬，目前已維持 48 人社區網路。",
+        "Your Page 2 custom network needs at least 6 people and 5 edges for epidemic simulation—keeping the 48-node community for now."
+      );
       return;
     }
     useCustomNet = !useCustomNet;
-    $("epi-net-toggle").textContent = useCustomNet ? `🧩 目前：第 2 頁網路（${ug.names.length} 人）` : "🌐 目前：48 人社區網路";
     initSim();
   };
 
   addEventListener("resize", renderEpiAll);
+  window.FP.onLangChange(renderEpiAll);
   window.__renderEpi = renderEpiAll;
   initSim();
 })();
@@ -2908,34 +3373,47 @@ function rrect(ctx, x, y, w, h, r) {
   };
 
   const MS_META = [
-    ["built", "動手建網"],
-    ["story", "故事驗證"],
-    ["math", "公式推演"],
-    ["epidemic", "疫情模擬"],
-    ["card", "成就圖檔"]
+    ["built", "動手建網", "Build Net"],
+    ["story", "故事驗證", "Stories"],
+    ["math", "公式推演", "Math Proof"],
+    ["epidemic", "疫情模擬", "Epidemics"],
+    ["card", "成就圖檔", "Badge PNG"]
   ];
 
-  function getRank(st) {
-    if (!st.E) return { icon: "🌱", title: "關係網探索啟程", comment: "加入更多人物與連線，發掘專屬於你的社交結構！" };
-    if (st.ratio <= 1.005) return { icon: "⚖️", title: "完美對稱破局者", comment: "你打造出罕見的均等網路，成功讓友誼悖論歸零！" };
-    if (st.ratio >= 1.55) return { icon: "⚡", title: "超級樞紐引力場", comment: "少數核心樞紐產生強大磁吸效應，友誼悖論極為顯著！" };
-    if (st.N >= 10) return { icon: "🏙️", title: "大型社群架構師", comment: "你描繪了豐富的多人網路，清楚呈現真實社會的連結落差。" };
-    return { icon: "🔭", title: "友誼悖論實證家", comment: "從自己的朋友圈出發，親手驗證了「朋友的朋友通常更多」！" };
+  function getRank(st, en) {
+    if (!st.E) return en
+      ? { icon: "🌱", title: "Network Explorer", comment: "Add more people and edges to reveal your unique social structure!" }
+      : { icon: "🌱", title: "關係網探索啟程", comment: "加入更多人物與連線，發掘專屬於你的社交結構！" };
+    if (st.ratio <= 1.005) return en
+      ? { icon: "⚖️", title: "Symmetry Breaker", comment: "You built a rare regular network where the Friendship Paradox vanishes!" }
+      : { icon: "⚖️", title: "完美對稱破局者", comment: "你打造出罕見的均等網路，成功讓友誼悖論歸零！" };
+    if (st.ratio >= 1.55) return en
+      ? { icon: "⚡", title: "Super-Hub Gravity", comment: "A few core hubs exert strong pull, creating a dramatic paradox ratio!" }
+      : { icon: "⚡", title: "超級樞紐引力場", comment: "少數核心樞紐產生強大磁吸效應，友誼悖論極為顯著！" };
+    if (st.N >= 10) return en
+      ? { icon: "🏙️", title: "Community Architect", comment: "You mapped a rich multi-node community showing realistic degree disparity." }
+      : { icon: "🏙️", title: "大型社群架構師", comment: "你描繪了豐富的多人網路，清楚呈現真實社會的連結落差。" };
+    return en
+      ? { icon: "🔭", title: "Paradox Investigator", comment: "Starting from your own circle, you verified that friends average more friends!" }
+      : { icon: "🔭", title: "友誼悖論實證家", comment: "從自己的朋友圈出發，親手驗證了「朋友的朋友通常更多」！" };
   }
 
   function renderAchievementCard() {
     window.FP.milestones.card = true;
+    const en = window.FP.isEn();
     const g = window.FP.graph;
     const st = computeGraphMetrics(g.names, g.edges);
     const T = THEMES[cardTheme] || THEMES.classic;
     const W = cv.width, H = cv.height;
+    const serifFont = en ? '"Fraunces",Georgia,serif' : '"Noto Serif TC","Microsoft JhengHei",serif';
+    const sansFont = en ? '"Plus Jakarta Sans",sans-serif' : '"Noto Sans TC","Microsoft JhengHei",sans-serif';
 
-    const showTitle = titleIn.value.trim() || g.title || "我的朋友關係網";
+    const showTitle = titleIn.value.trim() || g.title || (en ? "My Friend Network" : "我的朋友關係網");
     const showAuthor = authorIn.value.trim();
     const showNames = $("ach-show-names").checked;
     const showHub = $("ach-show-hub").checked;
     const showMs = $("ach-show-ms").checked;
-    const rank = getRank(st);
+    const rank = getRank(st, en);
     const today = new Date().toISOString().slice(0, 10);
 
     // 1. 背景與外框
@@ -2949,15 +3427,15 @@ function rrect(ctx, x, y, w, h, r) {
 
     // 2. 頁首標題
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = T.jade; ctx.font = '700 16px "IBM Plex Mono",monospace';
-    ctx.fillText("FRIENDSHIP PARADOX LAB · 個人關係網成就檔案", 76, 70);
+    ctx.fillStyle = T.jade; ctx.font = '700 15.5px "IBM Plex Mono",monospace';
+    ctx.fillText(en ? "FRIENDSHIP PARADOX LAB · PERSONAL NETWORK ACHIEVEMENT" : "FRIENDSHIP PARADOX LAB · 個人關係網成就檔案", 76, 70);
 
-    ctx.fillStyle = T.ink; ctx.font = '700 38px "Noto Serif TC","Microsoft JhengHei",serif';
+    ctx.fillStyle = T.ink; ctx.font = `700 ${en ? 36 : 38}px ${serifFont}`;
     ctx.fillText(showTitle, 76, 114);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = T.mute; ctx.font = '500 17px "IBM Plex Mono","Noto Sans TC",sans-serif';
-    ctx.fillText((showAuthor ? `實驗者：${showAuthor}　｜　` : "") + today, W - 56, 108);
+    ctx.fillStyle = T.mute; ctx.font = `500 16px "IBM Plex Mono",${sansFont}`;
+    ctx.fillText((showAuthor ? (en ? `By: ${showAuthor}  |  ` : `實驗者：${showAuthor}　｜　`) : "") + today, W - 56, 108);
 
     // 分隔線
     ctx.strokeStyle = T.line; ctx.lineWidth = 1.5;
@@ -2969,16 +3447,16 @@ function rrect(ctx, x, y, w, h, r) {
     ctx.strokeStyle = T.line; ctx.lineWidth = 1.5; ctx.stroke();
 
     ctx.textAlign = "left";
-    ctx.fillStyle = T.mute; ctx.font = '700 14px "IBM Plex Mono",monospace';
-    ctx.fillText("NETWORK MAP · 第二步關係網實測圖", gx + 22, gy + 32);
+    ctx.fillStyle = T.mute; ctx.font = '700 13.5px "IBM Plex Mono",monospace';
+    ctx.fillText(en ? "NETWORK MAP · STEP 2 RESULT" : "NETWORK MAP · 第二步關係網實測圖", gx + 22, gy + 32);
 
     // 畫布內圖例
-    ctx.textAlign = "right"; ctx.font = '500 13.5px "Noto Sans TC",sans-serif';
-    ctx.fillStyle = T.seal; ctx.fillText("● 最高連結樞紐", gx + gw - 122, gy + 32);
-    ctx.fillStyle = T.node; ctx.fillText("● 一般節點", gx + gw - 22, gy + 32);
+    ctx.textAlign = "right"; ctx.font = `600 13px ${sansFont}`;
+    ctx.fillStyle = T.seal; ctx.fillText(en ? "● Top Hub" : "● 最高連結樞紐", gx + gw - (en ? 116 : 122), gy + 32);
+    ctx.fillStyle = T.node; ctx.fillText(en ? "● Peer Node" : "● 一般節點", gx + gw - 22, gy + 32);
 
     if (g.names.length) {
-      const padX = 64, padY = 72;
+      const padX = 68, padY = 72;
       const pts = g.pos.map(p => ({ x: gx + padX + p.x * (gw - 2 * padX), y: gy + padY + p.y * (gh - padY - 54) }));
       const hubSet = new Set(st.hubs);
 
@@ -3013,7 +3491,7 @@ function rrect(ctx, x, y, w, h, r) {
         // 姓名
         if (showNames) {
           ctx.textBaseline = "alphabetic";
-          ctx.font = `${isHub ? "700" : "500"} 15px "Noto Sans TC","Microsoft JhengHei",sans-serif`;
+          ctx.font = `${isHub ? "700" : "600"} ${en ? 14 : 15}px ${sansFont}`;
           ctx.lineWidth = 4; ctx.strokeStyle = T.card; ctx.lineJoin = "round";
           ctx.strokeText(name, p.x, p.y + r + 19);
           ctx.fillStyle = isHub ? T.seal : T.ink;
@@ -3021,8 +3499,8 @@ function rrect(ctx, x, y, w, h, r) {
         }
       });
     } else {
-      ctx.fillStyle = T.mute; ctx.font = '500 20px "Noto Sans TC",sans-serif'; ctx.textAlign = "center";
-      ctx.fillText("請先至第 2 頁建立關係網", gx + gw / 2, gy + gh / 2);
+      ctx.fillStyle = T.mute; ctx.font = `500 19px ${sansFont}`; ctx.textAlign = "center";
+      ctx.fillText(en ? "Build your network on Page 2 first" : "請先至第 2 頁建立關係網", gx + gw / 2, gy + gh / 2);
     }
 
     // 4. 右側成就稱號與關鍵數據面板
@@ -3032,33 +3510,39 @@ function rrect(ctx, x, y, w, h, r) {
     ctx.strokeStyle = T.jade; ctx.lineWidth = 1.8; ctx.stroke();
 
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = T.jade; ctx.font = '700 13px "IBM Plex Mono",monospace';
-    ctx.fillText("ACHIEVEMENT RANK · 專屬成就稱號", rx + 20, gy + 32);
+    ctx.fillStyle = T.jade; ctx.font = '700 12.5px "IBM Plex Mono",monospace';
+    ctx.fillText(en ? "ACHIEVEMENT RANK" : "ACHIEVEMENT RANK · 專屬成就稱號", rx + 20, gy + 32);
 
-    ctx.fillStyle = T.ink; ctx.font = '700 28px "Noto Serif TC","Microsoft JhengHei",serif';
-    ctx.fillText(rank.icon + " " + rank.title, rx + 20, gy + 74);
+    ctx.fillStyle = T.ink; ctx.font = `700 ${en ? 25 : 28}px ${serifFont}`;
+    ctx.fillText(rank.icon + " " + rank.title, rx + 20, gy + 72);
 
-    // 自動換行評語
-    ctx.fillStyle = T.mute; ctx.font = '500 15px "Noto Sans TC","Microsoft JhengHei",sans-serif';
-    wrapText(ctx, rank.comment, rx + 20, gy + 106, rw - 40, 23);
+    // 自動換行評語（英文按單字換行，中文按字元換行）
+    ctx.fillStyle = T.mute; ctx.font = `500 14.5px ${sansFont}`;
+    wrapText(ctx, rank.comment, rx + 20, gy + 104, rw - 40, 22, en);
 
     // 數據卡
     const dy = gy + 178, dh = showMs ? 418 : 490;
     ctx.fillStyle = T.card; rrect(ctx, rx, dy, rw, dh, 18); ctx.fill();
     ctx.strokeStyle = T.line; ctx.lineWidth = 1.5; ctx.stroke();
 
-    ctx.fillStyle = T.mute; ctx.font = '700 13.5px "IBM Plex Mono",monospace';
-    ctx.fillText("STATISTICS · 友誼悖論實測結果", rx + 22, dy + 34);
+    ctx.fillStyle = T.mute; ctx.font = '700 13px "IBM Plex Mono",monospace';
+    ctx.fillText(en ? "STATISTICS · PARADOX METRICS" : "STATISTICS · 友誼悖論實測結果", rx + 22, dy + 34);
 
     // 大數字：倍率
     ctx.fillStyle = T.sealSoft; rrect(ctx, rx + 20, dy + 50, rw - 40, 88, 12); ctx.fill();
-    ctx.fillStyle = T.seal; ctx.font = '700 14px "Noto Sans TC",sans-serif';
-    ctx.fillText("友誼悖論倍率 (μf / μ = 1 + CV²)", rx + 36, dy + 78);
+    ctx.fillStyle = T.seal; ctx.font = `700 13.5px ${sansFont}`;
+    ctx.fillText(en ? "Paradox Ratio (μf / μ = 1 + CV²)" : "友誼悖論倍率 (μf / μ = 1 + CV²)", rx + 36, dy + 78);
     ctx.font = '700 42px "IBM Plex Mono",monospace';
     ctx.fillText(st.E ? st.ratio.toFixed(2) + "×" : "—", rx + 36, dy + 125);
 
-    // 四項指標列表
-    const metricsList = [
+    // 五項指標列表
+    const metricsList = en ? [
+      ["Total People (N)", `${st.N}`],
+      ["Friendships (E)", `${st.E}`],
+      ["Global Mean (μ)", st.E ? st.avg.toFixed(2) : "—"],
+      ["Friends' Mean (μf)", st.E ? st.friendAvg.toFixed(2) : "—"],
+      ["Paradox Share", st.E ? `${st.sharePct}% (${st.higher}/${st.active})` : "—"]
+    ] : [
       ["人物總數 (N)", `${st.N} 位`],
       ["友誼連線 (E)", `${st.E} 段`],
       ["全體平均朋友數 (μ)", st.E ? `${st.avg.toFixed(2)} 位` : "—"],
@@ -3067,9 +3551,9 @@ function rrect(ctx, x, y, w, h, r) {
     ];
     let my = dy + 174;
     metricsList.forEach(([k, v], idx) => {
-      ctx.textAlign = "left"; ctx.fillStyle = T.mute; ctx.font = '500 16px "Noto Sans TC",sans-serif';
+      ctx.textAlign = "left"; ctx.fillStyle = T.mute; ctx.font = `500 15.5px ${sansFont}`;
       ctx.fillText(k, rx + 22, my);
-      ctx.textAlign = "right"; ctx.fillStyle = idx === 3 ? T.jade : T.ink; ctx.font = '700 18px "IBM Plex Mono","Noto Sans TC",monospace';
+      ctx.textAlign = "right"; ctx.fillStyle = idx === 3 ? T.jade : T.ink; ctx.font = `700 17.5px "IBM Plex Mono",${sansFont}`;
       ctx.fillText(v, rx + rw - 22, my);
       if (idx < metricsList.length - 1) {
         ctx.strokeStyle = T.line; ctx.lineWidth = 0.8;
@@ -3079,9 +3563,11 @@ function rrect(ctx, x, y, w, h, r) {
     });
 
     // 樞紐焦點
-    const hubText = st.hubs.length ? st.hubs.slice(0, 3).map(i => g.names[i]).join("、") + `（${st.maxDeg} 位朋友）` : "尚未建立連線";
-    ctx.textAlign = "left"; ctx.fillStyle = T.jade; ctx.font = '700 14px "Noto Sans TC",sans-serif';
-    ctx.fillText("★ 本網核心樞紐：" + hubText, rx + 22, dy + dh - 22);
+    const hubText = st.hubs.length
+      ? st.hubs.slice(0, 3).map(i => g.names[i]).join(en ? ", " : "、") + (en ? ` (${st.maxDeg} friends)` : `（${st.maxDeg} 位朋友）`)
+      : (en ? "No edges yet" : "尚未建立連線");
+    ctx.textAlign = "left"; ctx.fillStyle = T.jade; ctx.font = `700 13.5px ${sansFont}`;
+    ctx.fillText((en ? "★ Top Hub: " : "★ 本網核心樞紐：") + hubText, rx + 22, dy + dh - 22);
 
     // 5. 底部探索里程碑列
     if (showMs) {
@@ -3089,19 +3575,19 @@ function rrect(ctx, x, y, w, h, r) {
       ctx.fillStyle = T.card; rrect(ctx, 52, fy, W - 104, 70, 14); ctx.fill();
       ctx.strokeStyle = T.line; ctx.lineWidth = 1.2; ctx.stroke();
 
-      ctx.textAlign = "left"; ctx.fillStyle = T.mute; ctx.font = '700 14px "Noto Sans TC",sans-serif';
-      ctx.fillText("全站探索里程碑", 74, fy + 40);
+      ctx.textAlign = "left"; ctx.fillStyle = T.mute; ctx.font = `700 14px ${sansFont}`;
+      ctx.fillText(en ? "Milestones" : "全站探索里程碑", 74, fy + 40);
 
       let px = 210;
-      MS_META.forEach(([key, label]) => {
+      MS_META.forEach(([key, lblZh, lblEn]) => {
         const done = !!window.FP.milestones[key];
         const bw = 152;
         ctx.fillStyle = done ? T.jadeSoft : T.bg;
         rrect(ctx, px, fy + 17, bw, 36, 18); ctx.fill();
         ctx.strokeStyle = done ? T.jade : T.line; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.fillStyle = done ? T.jade : T.mute; ctx.font = `${done ? "700" : "500"} 14.5px "Noto Sans TC",sans-serif`;
+        ctx.fillStyle = done ? T.jade : T.mute; ctx.font = `${done ? "700" : "500"} 14px ${sansFont}`;
         ctx.textAlign = "center";
-        ctx.fillText((done ? "✓ " : "○ ") + label, px + bw / 2, fy + 40);
+        ctx.fillText((done ? "✓ " : "○ ") + (en ? lblEn : lblZh), px + bw / 2, fy + 40);
         px += bw + 14;
       });
     }
@@ -3109,19 +3595,25 @@ function rrect(ctx, x, y, w, h, r) {
     // 同步輸出到 <img> 方便預覽與手機長按存圖
     img.src = cv.toDataURL("image/png");
 
-    // 更新右側里程碑狀態膠囊
-    $("ach-ms-list").innerHTML = MS_META.map(([k, lbl]) => {
+    // 更新右側里程碑狀態膠囊與預設提示
+    $("ach-ms-list").innerHTML = MS_META.map(([k, lblZh, lblEn]) => {
       const done = !!window.FP.milestones[k];
-      return `<span class="ms-pill ${done ? "done" : ""}">${done ? "✓ " : "○ "}${lbl}</span>`;
+      return `<span class="ms-pill ${done ? "done" : ""}">${done ? "✓ " : "○ "}${en ? lblEn : lblZh}</span>`;
     }).join("");
+    $("ach-status").textContent = en
+      ? "High-res 1200 × 900 PNG synced live with your Page 2 network (long-press image on mobile to save)."
+      : "高解析度 1200 × 900 PNG，已自動同步第 2 頁最新關係網（手機亦可長按圖片儲存）。";
   }
 
-  function wrapText(ctx, text, x, y, maxW, lh) {
+  function wrapText(ctx, text, x, y, maxW, lh, byWord) {
     let line = "", cy = y;
-    for (const ch of text) {
-      if (ctx.measureText(line + ch).width > maxW) {
-        ctx.fillText(line, x, cy); line = ch; cy += lh;
-      } else line += ch;
+    const tokens = byWord ? text.split(" ") : [...text];
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      const test = byWord ? (line ? line + " " + tok : tok) : (line + tok);
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, cy); line = tok; cy += lh;
+      } else line = test;
     }
     if (line) ctx.fillText(line, x, cy);
   }
@@ -3129,7 +3621,7 @@ function rrect(ctx, x, y, w, h, r) {
   // 控制項事件
   titleIn.value = window.FP.graph.title || "我的朋友圈實驗";
   titleIn.addEventListener("input", () => {
-    window.FP.graph.title = titleIn.value.trim() || "我的關係網";
+    window.FP.graph.title = titleIn.value.trim() || window.FP.t("我的關係網", "My Network");
     const bt = document.getElementById("build-title");
     if (bt && bt.value !== titleIn.value) bt.value = titleIn.value;
     renderAchievementCard();
@@ -3149,34 +3641,44 @@ function rrect(ctx, x, y, w, h, r) {
 
   $("ach-download").onclick = () => {
     renderAchievementCard();
-    const safeName = (titleIn.value.trim() || "我的關係網").replace(/[\\/:*?"<>|]/g, "_");
+    const en = window.FP.isEn();
+    const safeName = (titleIn.value.trim() || (en ? "my-network" : "我的關係網")).replace(/[\\/:*?"<>|]/g, "_");
     const a = document.createElement("a");
-    a.download = `${safeName}-友誼悖論成就圖.png`;
+    a.download = en ? `${safeName}-friendship-paradox-badge.png` : `${safeName}-友誼悖論成就圖.png`;
     a.href = cv.toDataURL("image/png");
     a.click();
-    $("ach-status").textContent = `已下載「${a.download}」！`;
+    $("ach-status").textContent = en ? `Downloaded "${a.download}"!` : `已下載「${a.download}」！`;
   };
 
   $("ach-share").onclick = async () => {
     renderAchievementCard();
+    const en = window.FP.isEn();
     try {
       const blob = await new Promise(res => cv.toBlob(res, "image/png"));
       if (!blob) throw Error();
       const f = new File([blob], "friendship-paradox-achievement.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        await navigator.share({ files: [f], title: titleIn.value.trim() || "我的關係網成就", text: "來看看我測出的友誼悖論關係網成就圖！" });
-        $("ach-status").textContent = "已開啟系統分享視窗。";
+        await navigator.share({
+          files: [f],
+          title: titleIn.value.trim() || (en ? "My Network Achievement" : "我的關係網成就"),
+          text: en ? "Check out my Friendship Paradox network badge!" : "來看看我測出的友誼悖論關係網成就圖！"
+        });
+        $("ach-status").textContent = en ? "System share dialog opened." : "已開啟系統分享視窗。";
       } else {
-        $("ach-status").textContent = "目前瀏覽器不支援直接分享圖片檔案，請點上方「下載成就圖片（PNG）」。";
+        $("ach-status").textContent = en ? "Direct file sharing isn't supported here—use 'Download Achievement PNG' above." : "目前瀏覽器不支援直接分享圖片檔案，請點上方「下載成就圖片（PNG）」。";
       }
     } catch (e) {
-      if (e && e.name !== "AbortError") $("ach-status").textContent = "分享未完成，你仍可直接下載 PNG 成就圖檔。";
+      if (e && e.name !== "AbortError") $("ach-status").textContent = en ? "Share canceled—you can still download the PNG above." : "分享未完成，你仍可直接下載 PNG 成就圖檔。";
     }
   };
 
   window.__renderAch = renderAchievementCard;
   window.FP.onGraphChange(() => {
-    if (document.activeElement !== titleIn) titleIn.value = window.FP.graph.title || "我的朋友圈實驗";
+    if (document.activeElement !== titleIn) titleIn.value = window.FP.graph.title || window.FP.t("我的朋友圈實驗", "My Friend Circle");
+    renderAchievementCard();
+  });
+  window.FP.onLangChange(() => {
+    if (document.activeElement !== titleIn) titleIn.value = window.FP.graph.title || window.FP.t("我的朋友圈實驗", "My Friend Circle");
     renderAchievementCard();
   });
   renderAchievementCard();
@@ -3189,11 +3691,31 @@ function rrect(ctx, x, y, w, h, r) {
 (function(){
   const PAGES = ["theme", "build", "compare", "epidemic", "achievement"];
   const META = {
-    theme:       { code: "01 / 05", name: "大主題", pct: 20, prev: null, next: "第 2 頁：動手連結自己的關係網 →" },
-    build:       { code: "02 / 05", name: "動手連結關係網", pct: 40, prev: "← 回第 1 頁：大主題", next: "第 3 頁：故事例子 vs 數學原理 →" },
-    compare:     { code: "03 / 05", name: "故事 vs 數學原理", pct: 60, prev: "← 回第 2 頁：動手連結關係網", next: "第 4 頁：生活上的疫情應用 →" },
-    epidemic:    { code: "04 / 05", name: "疫情角度的生活應用", pct: 80, prev: "← 回第 3 頁：故事 vs 數學原理", next: "第 5 頁：生成專屬成就圖片 →" },
-    achievement: { code: "05 / 05", name: "關係網成就圖片檔案", pct: 100, prev: "← 回第 4 頁：疫情應用", next: "回到第 1 頁重新回顧 →" }
+    theme: {
+      code: "01 / 05", pct: 20,
+      zh: { name: "大主題", prev: null, next: "第 2 頁：動手連結自己的關係網 →" },
+      en: { name: "Overview", prev: null, next: "Page 2: Build Your Own Network →" }
+    },
+    build: {
+      code: "02 / 05", pct: 40,
+      zh: { name: "動手連結關係網", prev: "← 回第 1 頁：大主題", next: "第 3 頁：故事例子 vs 數學原理 →" },
+      en: { name: "Build Network", prev: "← Back to Page 1: Overview", next: "Page 3: Stories vs. Math Proof →" }
+    },
+    compare: {
+      code: "03 / 05", pct: 60,
+      zh: { name: "故事 vs 數學原理", prev: "← 回第 2 頁：動手連結關係網", next: "第 4 頁：生活上的疫情應用 →" },
+      en: { name: "Stories vs. Math", prev: "← Back to Page 2: Build Network", next: "Page 4: Epidemic Defense →" }
+    },
+    epidemic: {
+      code: "04 / 05", pct: 80,
+      zh: { name: "疫情角度的生活應用", prev: "← 回第 3 頁：故事 vs 數學原理", next: "第 5 頁：生成專屬成就圖片 →" },
+      en: { name: "Epidemic Defense", prev: "← Back to Page 3: Stories vs. Math", next: "Page 5: Generate Badge PNG →" }
+    },
+    achievement: {
+      code: "05 / 05", pct: 100,
+      zh: { name: "關係網成就圖片檔案", prev: "← 回第 4 頁：疫情應用", next: "回到第 1 頁重新回顧 →" },
+      en: { name: "Achievement Badge", prev: "← Back to Page 4: Epidemics", next: "Back to Page 1: Overview →" }
+    }
   };
 
   const tbProg = document.getElementById("tb-prog"), tbBar = document.getElementById("tb-bar");
@@ -3212,15 +3734,27 @@ function rrect(ctx, x, y, w, h, r) {
   backdrop.onclick = () => setMenu(false);
   document.querySelectorAll("#toc-list a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 
-  // 自動在每頁底部加上上一頁／下一頁導覽條
+  // 自動在每頁底部加上上一頁／下一頁導覽條（支援語言即時切換）
+  const nextBars = {};
   PAGES.forEach((p, idx) => {
-    const sec = document.getElementById("v-" + p), m = META[p];
-    const prevP = PAGES[idx - 1], nextP = PAGES[idx + 1] || PAGES[0];
+    const sec = document.getElementById("v-" + p);
     const bar = document.createElement("div");
     bar.className = "nextbar";
-    bar.innerHTML = (m.prev && prevP ? `<a href="#${prevP}">${m.prev}</a>` : "") + `<a class="nx" href="#${nextP}">${m.next}</a>`;
     sec.appendChild(bar);
+    nextBars[p] = { bar, prevP: PAGES[idx - 1], nextP: PAGES[idx + 1] || PAGES[0] };
   });
+
+  function renderNavLabels() {
+    const lang = window.FP.lang;
+    PAGES.forEach(p => {
+      const { bar, prevP, nextP } = nextBars[p];
+      const loc = META[p][lang] || META[p].zh;
+      bar.innerHTML = (loc.prev && prevP ? `<a href="#${prevP}">${loc.prev}</a>` : "") + `<a class="nx" href="#${nextP}">${loc.next}</a>`;
+    });
+    const m = META[curPage], loc = m[lang] || m.zh;
+    tbProg.innerHTML = `<b>${m.code}</b>${loc.name}`;
+  }
+  window.FP.onLangChange(renderNavLabels);
 
   function route() {
     let h = location.hash.slice(1);
@@ -3233,7 +3767,7 @@ function rrect(ctx, x, y, w, h, r) {
       if (show) { el.classList.remove("view-anim"); void el.offsetWidth; el.classList.add("view-anim"); }
     });
     const m = META[h];
-    tbProg.innerHTML = `<b>${m.code}</b>${m.name}`;
+    renderNavLabels();
     tbBar.style.width = m.pct + "%";
     navLinks.forEach(a => a.hash === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 
@@ -3246,6 +3780,8 @@ function rrect(ctx, x, y, w, h, r) {
   }
 
   addEventListener("keydown", e => {
+    const gate = document.getElementById("lang-gate");
+    if (gate && !gate.hidden) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -3255,6 +3791,17 @@ function rrect(ctx, x, y, w, h, r) {
     const idx = PAGES.indexOf(curPage);
     if (e.key === "ArrowRight" && idx < PAGES.length - 1) { e.preventDefault(); location.hash = "#" + PAGES[idx + 1]; }
     else if (e.key === "ArrowLeft" && idx > 0) { e.preventDefault(); location.hash = "#" + PAGES[idx - 1]; }
+  });
+
+  // 按下滑鼠右鍵換到下一頁（排除輸入框、圖片存檔與開啟中的選單）
+  addEventListener("contextmenu", e => {
+    const gate = document.getElementById("lang-gate");
+    if ((gate && !gate.hidden) || menuOpen) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "IMG") return;
+    e.preventDefault();
+    const idx = PAGES.indexOf(curPage);
+    location.hash = "#" + PAGES[(idx + 1) % PAGES.length];
   });
 
   addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
