@@ -6,7 +6,7 @@
 <title>友誼悖論專題報告</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -37,12 +37,13 @@ html,body{
   background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.5;
   -webkit-font-smoothing:antialiased;user-select:none;
 }
+input,textarea{user-select:text}
 [hidden]{display:none!important}
 
 /* 100vh 純展示滿版框架（零滾動、零互動按鈕） */
 .deck{
   height:100vh;height:100dvh;width:100vw;overflow:hidden;
-  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  display:grid;grid-template-rows:auto minmax(0,1fr);
 }
 .deck-top{background:var(--bg);border-bottom:1px solid var(--line)}
 .deck-top-in{
@@ -153,7 +154,7 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
 .callout p{margin:0;font-size:14.5px;color:var(--ink)}
 .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
 .kpi{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.kpi small{display:block;font-size:12px;color:var(--mute)}
+.kpi small{display:block;font-size:15px;font-weight:600;color:var(--mute)}
 .kpi strong{display:block;font:700 26px var(--fm);line-height:1.18}
 .member-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .mchip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;display:inline-flex;gap:4px}
@@ -186,7 +187,7 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
 .big-hero-stat.jade-h small,.big-hero-stat.jade-h strong{color:var(--jade)}
 .stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .stat3 div{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.stat3 small{display:block;font-size:11.5px;color:var(--mute)}
+.stat3 small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
 .stat3 strong{display:block;font:700 21px var(--fm)}
 .bullet-clean{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .bullet-clean li{padding:11px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--jade);font-size:15.5px;font-weight:500}
@@ -210,7 +211,7 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
 .ptag{display:inline-block;align-self:flex-start;font:700 12px var(--fm);padding:3px 10px;border-radius:999px;background:var(--jade-soft);color:var(--jade)}
 .psych-card h3{font-family:var(--fd);font-size:23px;margin:0;line-height:1.3}
 .psych-card p{margin:0;font-size:16px;color:var(--mute);line-height:1.6}
-.ref-compact{margin:0;padding-left:1.25em;font-size:13.5px;line-height:1.7;color:var(--mute)}
+.ref-compact{margin:0;padding-left:1.25em;font-size:15.5px;line-height:1.7;color:var(--mute)}
 .ref-compact li{margin:5px 0}.ref-compact b{color:var(--ink)}
 
 /* ==================== PAGE 6: 分工 ==================== */
@@ -233,19 +234,245 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
   flex:0 0 auto;margin-top:14px;padding:14px 20px;border-radius:12px;border:1px solid var(--line);
   background:var(--surface);text-align:center;
 }
+
+/* ==================== PAGE GUIDE: 自定義關係圖操作介紹頁（1→2→3→4 逐步顯示・大字精簡版） ==================== */
+.guide-stepper{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.guide-stepper .dstep{padding:9px 14px;border-radius:10px}
+.guide-stepper .dstep span{font-size:12px}
+.guide-stepper .dstep b{font-size:16px}
+:root[data-lang="en"] .guide-stepper .dstep b{font-size:15px}
+:root[data-lang="ja"] .guide-stepper .dstep b{font-size:15px}
+
+.guide-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.guide-pane{
+  flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:20px;align-items:stretch;animation:slideIn .22s cubic-bezier(.2,.8,.2,1);
+}
+.guide-visual{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;overflow:hidden;
+}
+.guide-info{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:24px 26px;
+  display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden;
+}
+.guide-big-callout{
+  padding:16px 20px;border-radius:14px;border:2px solid var(--jade);background:var(--jade-soft);
+}
+.guide-big-callout.seal-c{border-color:var(--seal);background:var(--seal-soft)}
+.guide-big-callout h3{
+  font-family:var(--fd);font-size:clamp(24px,2.4vw,32px);font-weight:900;margin:0;line-height:1.2;color:var(--ink);
+}
+.guide-big-callout.seal-c h3{color:var(--seal)}
+.guide-big-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.guide-big-list li{
+  padding:14px 18px;border-radius:12px;background:var(--bg);border-left:5px solid var(--jade);
+  font-size:clamp(18px,1.7vw,22px);font-weight:600;line-height:1.4;color:var(--ink);
+}
+.guide-big-list.seal-l li{border-left-color:var(--seal)}
+.guide-big-list li b{color:var(--seal)}
+.guide-big-list li .j{color:var(--jade);font-weight:800}
+
+.ui-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ui-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  font-family:var(--fb);font-size:16px;font-weight:700;line-height:1.2;
+}
+.ui-pill.accent{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.ui-pill.seal{background:var(--seal-soft);border-color:var(--seal);color:var(--seal)}
+
+.guide-code{
+  width:100%;max-width:380px;padding:16px 20px;border-radius:12px;background:var(--bg);
+  border:1.5px solid var(--line);font-family:var(--fm);font-size:19px;font-weight:700;
+  line-height:1.75;color:var(--ink);text-align:left;
+}
+.guide-lock{
+  padding:10px 20px;border-radius:999px;background:var(--jade);color:#fff;
+  font-size:17px;font-weight:800;letter-spacing:.02em;
+}
+.guide-mock-bars{
+  width:100%;max-width:420px;padding:18px 22px;border-radius:14px;background:var(--bg);
+  border:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px;
+}
+.guide-mock-row{display:grid;grid-template-columns:7.2em 1fr 2.8em;align-items:center;gap:12px;font-size:18px;font-weight:700}
+.guide-mock-row .trk{height:18px}
+.guide-mock-row b{text-align:right;font-family:var(--fm);font-size:20px}
+
+/* ==================== PAGE BUILD: 自定義關係圖互動頁 ==================== */
+.b-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.b-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:var(--fb);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;
+  cursor:pointer;line-height:1.2;white-space:nowrap;transition:background-color .14s,border-color .14s,color .14s;
+}
+.b-btn:hover:not(:disabled){border-color:var(--jade);color:var(--jade);background:var(--jade-soft)}
+.b-btn:disabled{opacity:.42;cursor:not-allowed}
+.b-btn.jade{background:var(--jade);border-color:var(--jade);color:var(--on)}
+.b-btn.jade:hover:not(:disabled){background:#0f5648;border-color:#0f5648;color:var(--on)}
+.b-btn.danger{color:var(--seal);border-color:color-mix(in srgb,var(--seal) 45%,var(--line));background:var(--surface)}
+.b-btn.danger:hover:not(:disabled){background:var(--seal-soft);border-color:var(--seal);color:var(--seal)}
+.b-btn.soft{background:var(--jade-soft);border-color:color-mix(in srgb,var(--jade) 40%,var(--line));color:var(--jade)}
+.b-btn.soft:hover:not(:disabled){background:var(--jade);color:var(--on)}
+.b-btn[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--on)}
+
+.b-toolbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:7px 10px;border-bottom:1px solid var(--line);background:var(--bg);
+}
+.b-seg{display:inline-flex;gap:3px;padding:2px;border-radius:9px;border:1px solid var(--line);background:var(--surface)}
+.b-seg button{
+  border:none;background:transparent;color:var(--mute);font-family:var(--fb);font-size:12px;font-weight:700;
+  padding:4px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;
+}
+.b-seg button[aria-pressed="true"]{background:var(--jade);color:var(--on)}
+.b-addbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;
+  padding:6px 10px;border-bottom:1px solid var(--line-soft);background:var(--surface);
+}
+.b-addbar input{
+  flex:1;min-width:120px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;
+  font-family:var(--fb);font-size:13px;color:var(--ink);background:var(--bg);outline:none;
+}
+.b-addbar input:focus{border-color:var(--jade);background:var(--surface)}
+#b-canvas{touch-action:none;cursor:pointer}
+
+.b-adv-overlay{
+  position:absolute;inset:8px;z-index:5;background:var(--surface);border:1.5px solid var(--jade);
+  border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 14px 36px rgba(20,35,30,.16);
+}
+.b-adv-overlay textarea{
+  flex:1 1 auto;min-height:90px;width:100%;resize:none;padding:8px 10px;border:1px solid var(--line);
+  border-radius:8px;font-family:var(--fm);font-size:12.5px;line-height:1.45;color:var(--ink);background:var(--bg);
+}
+.b-adv-overlay textarea:focus{outline:none;border-color:var(--jade);background:var(--surface)}
+
+.b-right-card{padding:13px 15px;gap:8px;justify-content:flex-start}
+.b-ratio-banner{
+  padding:10px 13px;border-radius:11px;border:1.5px solid var(--seal);background:var(--seal-soft);flex:0 0 auto;
+}
+.b-ratio-banner.neutral{border-color:var(--jade);background:var(--jade-soft)}
+.b-ratio-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.b-ratio-head span{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--seal)}
+.b-ratio-banner.neutral .b-ratio-head span{color:var(--jade)}
+.b-ratio-head strong{font-family:var(--fm);font-size:24px;line-height:1;color:var(--seal)}
+.b-ratio-banner.neutral .b-ratio-head strong{color:var(--jade)}
+.b-ratio-banner p{margin:3px 0 0;font-size:12.5px;color:var(--ink);line-height:1.38}
+
+.b-kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:0 0 auto}
+.b-kpi4 div{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.b-kpi4 small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-kpi4 strong{display:block;font:700 19px var(--fm);line-height:1.2}
+
+.b-deg-box{
+  padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  flex:0 1 auto;min-height:0;overflow-y:auto;max-height:132px;
+}
+.b-deg-box h4{margin:0 0 5px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.b-deg-row{display:grid;grid-template-columns:5.6em 1fr 4.4em;align-items:center;gap:7px;font-size:12px;margin:3px 0}
+.b-deg-row span:last-child{text-align:right;font-family:var(--fm);color:var(--mute)}
+.b-deg-trk{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden}
+.b-deg-fill{height:100%;background:var(--jade);border-radius:99px;transition:width .25s ease}
+
+.b-inspect-box{
+  padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:5px;overflow:hidden;
+}
+.b-inspect-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.b-inspect-head h4{margin:0;font-family:var(--fd);font-size:16px}
+.b-inspect-box .bar-row{margin:3px 0;font-size:12.5px}
+.b-inspect-box .trk{height:10px}
+.b-inspect-detail{margin:0;font-size:12.5px;color:var(--ink);line-height:1.4}
+.b-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;max-height:52px;overflow-y:auto}
+.b-chip{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:2px 8px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;gap:4px;align-items:center;
+}
+.b-chip em{font-style:normal;font-family:var(--fm);font-size:11px;opacity:.85}
+.b-chip.up{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.b-chip.dn{border-color:var(--amb);background:var(--amb-soft);color:var(--amb)}
+.b-chip:hover{filter:brightness(.95)}
+
+/* ==================== TRILINGUAL SWITCHER & TYPOGRAPHY ==================== */
+.lang-switch{
+  display:inline-flex;align-items:center;gap:3px;padding:3px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);
+}
+.lang-switch button{
+  border:none;background:transparent;color:var(--mute);
+  font-family:var(--fb);font-size:12px;font-weight:700;
+  padding:4px 11px;border-radius:999px;cursor:pointer;line-height:1.2;
+  transition:background-color .15s ease,color .15s ease;
+}
+.lang-switch button:hover{color:var(--ink);background:var(--bg)}
+.lang-switch button[aria-pressed="true"]{background:var(--jade);color:var(--on)}
+
+:root[data-lang="en"]{
+  --fd:"Fraunces",Georgia,"Times New Roman",serif;
+  --fb:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,monospace;
+}
+:root[data-lang="en"] .brand{letter-spacing:-.01em;font-size:16.5px}
+:root[data-lang="en"] h1.hero-h1{font-size:clamp(32px,4.2vw,54px);line-height:1.12;letter-spacing:-.02em}
+:root[data-lang="en"] .p1-sub{font-size:clamp(17px,1.8vw,22px)}
+:root[data-lang="en"] .p1-thesis strong{font-size:clamp(18px,1.9vw,23px);line-height:1.32}
+:root[data-lang="en"] h2.st{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.015em}
+:root[data-lang="en"] .dstep b{font-size:12px;line-height:1.25}
+:root[data-lang="en"] .step-ind b{font-size:14px}
+:root[data-lang="en"] .trow{grid-template-columns:7.6em 1fr auto;font-size:13px}
+:root[data-lang="en"] .bar-row{grid-template-columns:7.6em 1fr 3.4em;font-size:13.5px}
+:root[data-lang="en"] .kpi small{font-size:13.5px}
+:root[data-lang="en"] .stat3 small{font-size:12.5px}
+:root[data-lang="en"] .big-hero-stat strong{font-size:clamp(22px,2.4vw,32px)}
+:root[data-lang="en"] .bullet-clean li{font-size:14.5px;line-height:1.45}
+:root[data-lang="en"] .psych-card h3{font-size:21px}
+:root[data-lang="en"] .psych-card p{font-size:15px}
+:root[data-lang="en"] .ref-compact{font-size:14px;line-height:1.6}
+:root[data-lang="en"] .m-head h3{font-size:20px}
+:root[data-lang="en"] .rtag{font-size:13px;padding:4px 11px}
+
+:root[data-lang="ja"]{
+  --fd:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --fb:"Noto Sans JP","Hiragino Sans","Meiryo",sans-serif;
+  --fm:"IBM Plex Mono","Noto Sans JP",ui-monospace,monospace;
+}
+:root[data-lang="ja"] h1.hero-h1{font-size:clamp(32px,4.3vw,56px);line-height:1.16}
+:root[data-lang="ja"] .p1-sub{font-size:clamp(17px,1.85vw,22px)}
+:root[data-lang="ja"] .p1-thesis strong{font-size:clamp(18px,1.95vw,24px);line-height:1.35}
+:root[data-lang="ja"] h2.st{font-size:clamp(22px,2.5vw,32px)}
+:root[data-lang="ja"] .dstep b{font-size:12.5px;line-height:1.25}
+:root[data-lang="ja"] .step-ind b{font-size:14.5px}
+:root[data-lang="ja"] .trow{grid-template-columns:6.8em 1fr auto;font-size:13px}
+:root[data-lang="ja"] .bar-row{grid-template-columns:7.4em 1fr 3.4em;font-size:13.5px}
+:root[data-lang="ja"] .kpi small{font-size:13.5px}
+:root[data-lang="ja"] .stat3 small{font-size:12.5px}
+:root[data-lang="ja"] .big-hero-stat strong{font-size:clamp(22px,2.5vw,34px)}
+:root[data-lang="ja"] .bullet-clean li{font-size:14.5px;line-height:1.5}
+:root[data-lang="ja"] .psych-card h3{font-size:21px}
+:root[data-lang="ja"] .psych-card p{font-size:15px}
+:root[data-lang="ja"] .ref-compact{font-size:14px;line-height:1.65}
+:root[data-lang="ja"] .m-head h3{font-size:22px}
+:root[data-lang="ja"] .rtag{font-size:13px;padding:4px 11px}
 </style>
 </head>
 <body>
 
 <div class="deck">
-  <!-- 頂部純視覺狀態列（無按鈕） -->
+  <!-- 頂部狀態列＋三語切換 -->
   <header class="deck-top">
     <div class="deck-top-in">
       <div class="brand-box">
-        <span class="brand">友誼悖論專題報告</span>
-        <span class="chap-pill" id="top-chap">01 / 06 · 主題與連結</span>
+        <span class="brand" data-en="Friendship Paradox Report" data-ja="友情のパラドックス研究発表">友誼悖論專題報告</span>
       </div>
-      <span class="step-counter" id="step-counter">01 / 16</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="step-counter" id="step-counter">1 / 21</span>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" data-set-lang="zh" aria-pressed="false">繁中</button>
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </div>
     </div>
     <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
   </header>
@@ -257,24 +484,23 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
     <section class="slide" id="slide-1" hidden>
       <div class="p1-grid">
         <div>
-          <p class="kicker">01 / 06 · FRIENDSHIP PARADOX</p>
-          <h1 class="hero-h1">你的朋友，<br><em>真的比你多嗎？</em></h1>
-          <p class="p1-sub">友誼悖論：平均而言，你朋友的朋友比你還多。</p>
+          <h1 class="hero-h1" data-en-html="Do Your Friends<br><em>Have More Friends?</em>" data-ja-html="あなたの友達は、<br><em>本当に自分より多い？</em>">你的朋友，<br><em>真的比你多嗎？</em></h1>
+          <p class="p1-sub" data-en="The Friendship Paradox: On average, your friends have more friends than you do." data-ja="友情のパラドックス：平均すると、あなたの友達はあなたより多くの友達を持っている。">友誼悖論：平均而言，你朋友的朋友比你還多。</p>
           <div class="p1-thesis">
-            <strong>朋友多的人，<span>天生更容易出現在你的朋友圈。</span></strong>
+            <strong data-en-html="People with many friends are <span>simply more likely to show up in your friend circle.</span>" data-ja-html="友達が多い人ほど、<span>あなたの交友関係に現れやすい。</span>">朋友多的人，<span>天生更容易出現在你的朋友圈。</span></strong>
           </div>
           <div class="p1-tags">
-            <span>① 洪御恩關係網示範</span>
-            <span>② 水滸傳小說實測</span>
-            <span>③ 疫情應用</span>
-            <span>④ 學術探討</span>
+            <span data-en="👥 6-Person Team Demo" data-ja="👥 6人チーム実演">👥 6 人團隊示範</span>
+            <span data-en="🛠️ Build Your Own Network" data-ja="🛠️ 自作ネットワーク実験">🛠️ 自定義關係圖</span>
+            <span data-en="📖 Water Margin Network" data-ja="📖 『水滸伝』関係網">📖 《水滸傳》關係網</span>
+            <span data-en="🦠 Epidemics &amp; Math" data-ja="🦠 感染症対策と数理">🦠 防疫應用與原理</span>
           </div>
         </div>
 
         <div class="qr-card">
-          <span class="qr-badge">SCAN TO JOIN</span>
+          <div class="qr-badge" data-en="🌐 English · 繁體中文 · 日本語" data-ja="🌐 English · 繁體中文 · 日本語">🌐 English · 繁體中文 · 日本語</div>
           <img id="qr-img" alt="掃描進入互動實驗網站的 QR Code">
-          <h3>📱 掃描 QR Code 同步互動</h3>
+          <h3 data-en="📱 Scan QR Code to Follow Along" data-ja="📱 QRコードをスキャンして体験">📱 掃描 QR Code 同步互動</h3>
         </div>
       </div>
     </section>
@@ -283,52 +509,307 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
     <section class="slide" id="slide-2" hidden>
       <div class="slide-head">
         <div>
-          <p class="kicker">02 / 06 · LIVE DEMO</p>
-          <h2 class="st">動手做做看：<b>洪御恩的關係網</b></h2>
+          <h2 class="st" data-en-html="Hands-On Demo: <b>Hung Yu-En's Network</b>" data-ja-html="やってみよう：<b>洪御恩の人間関係ネットワーク</b>">動手做做看：<b>洪御恩的關係網</b></h2>
         </div>
       </div>
 
       <div class="demo-stepper" id="p2-stepper">
-        <div class="dstep"><span>2.1</span><b>空白畫布</b></div>
-        <div class="dstep"><span>2.2</span><b>輸入洪御恩</b></div>
-        <div class="dstep"><span>2.3</span><b>連結 2 位組員</b></div>
-        <div class="dstep"><span>2.4</span><b>完成 6 人網</b></div>
-        <div class="dstep"><span>2.5</span><b>朋友視角揭曉</b></div>
+        <div class="dstep"><b data-en="Empty Network" data-ja="白紙キャンバス">空白畫布</b></div>
+        <div class="dstep"><b data-en="Add Hung Yu-En" data-ja="洪御恩を追加">加入洪御恩</b></div>
+        <div class="dstep"><b data-en="Connect 2 Members" data-ja="2人と接続">連結兩位組員</b></div>
+        <div class="dstep"><b data-en="6-Person Network" data-ja="6人ネット完成">完成 6 人網</b></div>
+        <div class="dstep"><b data-en="Friends' View Reveal" data-ja="友達視点の衝撃">朋友視角揭曉</b></div>
       </div>
 
       <div class="slide-body">
         <div class="grid2">
           <div class="panel-box">
             <div class="sim-input-bar">
-              <span style="font:700 12px var(--fm);color:var(--jade)">輸入</span>
               <div class="sim-input-box" id="p2-input-display"></div>
             </div>
             <div class="cv-wrap"><canvas id="p2-canvas"></canvas></div>
-            <div class="p-footbar">
-              <span id="p2-canvas-tip">空白關係網</span>
-              <span>洪御恩（中心人氣王）× 其餘 5 位分支組員</span>
-            </div>
           </div>
 
           <div class="card">
             <div>
               <div class="callout" id="p2-callout">
                 <h3 id="p2-call-title">空白起步</h3>
-                <p id="p2-call-desc">準備依序輸入 6 位組員與連線。</p>
+                <p id="p2-call-desc">每個圓點代表一個人，每條連線代表一段友誼。</p>
               </div>
               <div class="kpi-grid">
-                <div class="kpi"><small>人數 (N)</small><strong id="p2-n">0</strong></div>
-                <div class="kpi"><small>連線 (E)</small><strong id="p2-e">0</strong></div>
-                <div class="kpi"><small>全體平均 (μ)</small><strong id="p2-avg">—</strong></div>
-                <div class="kpi"><small>朋友視角均值</small><strong id="p2-indiv" style="color:var(--jade)">—</strong></div>
+                <div class="kpi"><small data-en="People (N)" data-ja="人数 (N)">人數 (N)</small><strong id="p2-n">0</strong></div>
+                <div class="kpi"><small data-en="Edges (E)" data-ja="つながり (E)">連線 (E)</small><strong id="p2-e">0</strong></div>
+                <div class="kpi"><small data-en="Global Mean (μ)" data-ja="全体平均 (μ)">全體平均 (μ)</small><strong id="p2-avg">—</strong></div>
+                <div class="kpi"><small data-en="Friends' View Mean" data-ja="友達視点の平均">朋友視角均值</small><strong id="p2-indiv" style="color:var(--jade)">—</strong></div>
               </div>
-              <div class="member-list" id="p2-members"></div>
             </div>
 
             <div class="tally-box" id="p2-tally" hidden>
-              <div class="trow hub"><span>洪御恩</span><span class="tdots"><i></i><i></i><i></i><i></i><i></i></span><b>被算 5 次</b></div>
-              <div class="trow"><span>其餘 5 人</span><span class="tdots"><i></i></span><b>各算 1 次</b></div>
-              <div style="margin-top:6px;font:700 13px var(--fm);color:var(--seal)" id="p2-formula-line"></div>
+              <div class="trow hub"><span data-en="Hung Yu-En" data-ja="洪御恩">洪御恩</span><span class="tdots"><i></i><i></i><i></i><i></i><i></i></span><b data-en="Counted 5×" data-ja="5回カウント">被算 5 次</b></div>
+              <div class="trow"><span data-en="Other 5" data-ja="他の5人">其餘 5 人</span><span class="tdots"><i></i></span><b data-en="1× each" data-ja="各1回カウント">各算 1 次</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE GUIDE: 自定義關係圖操作介紹頁（1→2→3→4 逐步出現） ==================== -->
+    <section class="slide" id="slide-guide" hidden>
+      <div class="slide-head" style="align-items:center;flex-wrap:wrap">
+        <div>
+          <h2 class="st" data-en-html="How to Build <b>Your Own Network</b>" data-ja-html="操作ガイド：<b>自分のネットワークを作る</b>">操作介紹：<b>自己搭建關係網</b></h2>
+        </div>
+        <span class="chap-pill" data-en="📱 Scan QR Code · Try Live" data-ja="📱 QRコードで同時体験">📱 掃描 QR Code 同步操作</span>
+      </div>
+
+      <div class="guide-stepper" id="pg-stepper">
+        <div class="dstep"><span>STEP 1</span><b data-en="Template &amp; Connect" data-ja="テンプレと接続">範本與連線</b></div>
+        <div class="dstep"><span>STEP 2</span><b data-en="Layout &amp; Equal Ring" data-ja="整列と 1.00×">排版與歸零</b></div>
+        <div class="dstep"><span>STEP 3</span><b data-en="Inspect &amp; Random" data-ja="検証と抽選">單人與抽驗</b></div>
+        <div class="dstep"><span>STEP 4</span><b data-en="Import &amp; Sync" data-ja="一括読込と連動">匯入與連動</b></div>
+      </div>
+
+      <div class="guide-stage">
+        <!-- STEP 1 -->
+        <div id="pg-s0" class="guide-pane">
+          <div class="guide-visual">
+            <div class="ui-pills">
+              <span class="ui-pill accent" data-en="🏫 Class Demo" data-ja="🏫 クラス例">🏫 班級範例</span>
+              <span class="ui-pill accent" data-en="＋ Add Person" data-ja="＋ 人物を追加">＋ 加入人物</span>
+              <span class="ui-pill" data-en="🔗 Connect Mode" data-ja="🔗 接続モード">🔗 連線模式</span>
+            </div>
+            <svg style="width:100%;max-width:440px;height:auto" viewBox="0 0 440 230" role="img" aria-label="Template and Connect Mode">
+              <line x1="150" y1="115" x2="72" y2="58" stroke="var(--line-strong)" stroke-width="2.5"/>
+              <line x1="150" y1="115" x2="72" y2="172" stroke="var(--line-strong)" stroke-width="2.5"/>
+              <line x1="150" y1="115" x2="225" y2="55" stroke="var(--line-strong)" stroke-width="2.5"/>
+              <line x1="150" y1="115" x2="225" y2="175" stroke="var(--line-strong)" stroke-width="2.5"/>
+              <line x1="225" y1="55" x2="345" y2="115" stroke="var(--jade)" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <circle cx="150" cy="115" r="32" fill="var(--seal)" stroke="var(--surface)" stroke-width="3"/>
+              <text x="150" y="121" fill="#fff" font-size="16" font-weight="800" text-anchor="middle" data-en="Hub" data-ja="ハブ">樞紐</text>
+              <circle cx="72" cy="58" r="20" fill="var(--node)" stroke="var(--surface)" stroke-width="2.5"/>
+              <circle cx="72" cy="172" r="20" fill="var(--node)" stroke="var(--surface)" stroke-width="2.5"/>
+              <circle cx="225" cy="55" r="22" fill="var(--jade)" stroke="var(--surface)" stroke-width="2.5"/>
+              <text x="225" y="61" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">1</text>
+              <circle cx="225" cy="175" r="20" fill="var(--node)" stroke="var(--surface)" stroke-width="2.5"/>
+              <circle cx="345" cy="115" r="25" fill="var(--jade)" stroke="var(--jade)" stroke-width="3" stroke-dasharray="5 3"/>
+              <text x="345" y="121" fill="#fff" font-size="14" font-weight="800" text-anchor="middle" data-en="New" data-ja="追加">新人</text>
+              <text x="305" y="68" fill="var(--jade)" font-size="16" font-weight="800" text-anchor="middle" data-en="Click 2 → Link" data-ja="2人クリック">點兩人連線</text>
+            </svg>
+          </div>
+          <div class="guide-info">
+            <div class="guide-big-callout">
+              <h3 data-en="1. Pick a Template &amp; Connect" data-ja="1. テンプレ選択と接続">1. 套用範本與建立連線</h3>
+            </div>
+            <ul class="guide-big-list">
+              <li data-en-html="Start with <b>Class Demo</b> — <b>red circles</b> are the hubs" data-ja-html="<b>クラス例</b>から開始 — <b>赤い丸</b>がハブ">點 <b>Class Demo</b>，<b>紅圈</b>代表人氣樞紐</li>
+              <li data-en-html="Press <span class='j'>＋ Add Person</span>, then click <b>2 people</b> to link / unlink" data-ja-html="<span class='j'>＋ 人物を追加</span> → <b>2人をクリック</b>で接続・解除">按 <span class="j">＋ 加入人物</span>，點<b>兩人</b>即可連／斷線</li>
+              <li data-en-html="<b>Averages &amp; chart</b> update immediately" data-ja-html="<b>平均値とグラフ</b>がリアルタイム更新"><b>平均數與分布圖</b>隨手即時更新</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="pg-s1" class="guide-pane" hidden>
+          <div class="guide-visual">
+            <div class="ui-pills">
+              <span class="ui-pill" data-en="🖐️ Drag Nodes" data-ja="🖐️ ドラッグ">🖐️ 拖曳節點</span>
+              <span class="ui-pill" data-en="✨ Auto Layout" data-ja="✨ 自動整列">✨ 自動排版</span>
+              <span class="ui-pill seal" data-en="⭐ Star Hub" data-ja="⭐ スター型">⭐ 星狀樞紐</span>
+              <span class="ui-pill accent" data-en="⭕ Equal Ring" data-ja="⭕ 均等リング">⭕ 均等環狀</span>
+            </div>
+            <svg style="width:100%;max-width:460px;height:auto" viewBox="0 0 460 220" role="img" aria-label="Star Hub vs Equal Ring">
+              <!-- Star Hub -->
+              <rect x="8" y="10" width="194" height="200" rx="16" fill="var(--seal-soft)" stroke="var(--seal)" stroke-width="1.8"/>
+              <g stroke="var(--seal)" stroke-width="2" opacity=".65">
+                <line x1="105" y1="95" x2="105" y2="38"/><line x1="105" y1="95" x2="155" y2="66"/>
+                <line x1="105" y1="95" x2="155" y2="124"/><line x1="105" y1="95" x2="105" y2="152"/>
+                <line x1="105" y1="95" x2="55" y2="124"/><line x1="105" y1="95" x2="55" y2="66"/>
+              </g>
+              <circle cx="105" cy="95" r="21" fill="var(--seal)"/>
+              <circle cx="105" cy="38" r="10" fill="var(--node)"/><circle cx="155" cy="66" r="10" fill="var(--node)"/>
+              <circle cx="155" cy="124" r="10" fill="var(--node)"/><circle cx="105" cy="152" r="10" fill="var(--node)"/>
+              <circle cx="55" cy="124" r="10" fill="var(--node)"/><circle cx="55" cy="66" r="10" fill="var(--node)"/>
+              <text x="105" y="192" fill="var(--seal)" font-size="18" font-weight="900" text-anchor="middle" data-en="Star · Strong Paradox" data-ja="スター型・強い悖論">星狀・強悖論</text>
+
+              <text x="230" y="116" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">→</text>
+
+              <!-- Equal Ring -->
+              <rect x="258" y="10" width="194" height="200" rx="16" fill="var(--jade-soft)" stroke="var(--jade)" stroke-width="1.8"/>
+              <polygon points="355,40 403,68 403,122 355,150 307,122 307,68" fill="none" stroke="var(--jade)" stroke-width="2.5"/>
+              <circle cx="355" cy="40" r="12" fill="var(--jade)"/><circle cx="403" cy="68" r="12" fill="var(--jade)"/>
+              <circle cx="403" cy="122" r="12" fill="var(--jade)"/><circle cx="355" cy="150" r="12" fill="var(--jade)"/>
+              <circle cx="307" cy="122" r="12" fill="var(--jade)"/><circle cx="307" cy="68" r="12" fill="var(--jade)"/>
+              <text x="355" y="192" fill="var(--jade)" font-size="19" font-weight="900" text-anchor="middle" data-en="Ring · Ratio = 1.00×" data-ja="リング・倍率 = 1.00×">環狀・歸零 1.00×</text>
+            </svg>
+          </div>
+          <div class="guide-info">
+            <div class="guide-big-callout seal-c">
+              <h3 data-en="2. Make the Paradox Disappear" data-ja="2. パラドックスを消してみよう">2. 排版與讓悖論「消失」</h3>
+            </div>
+            <ul class="guide-big-list seal-l">
+              <li data-en-html="<b>Drag nodes</b> or press <span class='j'>✨ Auto Layout</span> to tidy up" data-ja-html="<b>ドラッグ移動</b>または <span class='j'>✨ 自動整列</span> で整理">自由<b>拖曳節點</b>，或按 <span class="j">✨ 自動排版</span> 整理</li>
+              <li data-en-html="<b>⭐ Star Hub</b> → very strong paradox" data-ja-html="<b>⭐ スター型</b> → 強いパラドックス"><b>⭐ 星狀樞紐</b> → 悖論倍率極高</li>
+              <li data-en-html="<span class='j'>⭕ Equal Ring</span> → drops to <span class='j'>1.00×</span> (no difference!)" data-ja-html="<span class='j'>⭕ 均等リング</span> → ちょうど <span class='j'>1.00×</span> に！"><span class="j">⭕ 均等環狀</span> → 倍率降為 <span class="j">1.00×</span>（無差異即消失）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="pg-s2" class="guide-pane" hidden>
+          <div class="guide-visual">
+            <div class="ui-pills">
+              <span class="ui-pill accent" data-en="🔍 Inspect Mode" data-ja="🔍 観察モード">🔍 觀察模式</span>
+              <span class="ui-pill accent" data-en="🎲 Pick Random Person" data-ja="🎲 ランダムに1人検証">🎲 隨機抽一人</span>
+            </div>
+            <div class="guide-mock-bars">
+              <div class="guide-mock-row">
+                <span data-en="Own Friends" data-ja="本人の友達">本人朋友數</span>
+                <div class="trk"><div class="fill" style="width:36%;background:var(--seal)"></div></div>
+                <b style="color:var(--seal)">2</b>
+              </div>
+              <div class="guide-mock-row">
+                <span data-en="Friends' Avg" data-ja="友達の平均">朋友平均數</span>
+                <div class="trk"><div class="fill" style="width:92%;background:var(--jade)"></div></div>
+                <b style="color:var(--jade)">5.5</b>
+              </div>
+            </div>
+            <div class="guide-lock" style="background:var(--seal)" data-en="Friends are more popular! → Paradox Holds" data-ja="友達の方が多い！→ パラドックス成立">朋友平均更高 → 符合友誼悖論！</div>
+          </div>
+          <div class="guide-info">
+            <div class="guide-big-callout">
+              <h3 data-en="3. Inspect or Pick at Random" data-ja="3. 1人を検証・ランダム抽選">3. 單人檢視與隨機抽驗</h3>
+            </div>
+            <ul class="guide-big-list">
+              <li data-en-html="Switch to <span class='j'>🔍 Inspect Mode</span> and click any person" data-ja-html="<span class='j'>🔍 観察モード</span> で任意の人物をクリック">切換 <span class="j">🔍 觀察模式</span>，點選任一人物</li>
+              <li data-en-html="Or press <span class='j'>🎲 Pick Random Person</span> to test live" data-ja-html="または <span class='j'>🎲 ランダムに1人検証</span> で抽選">或按 <span class="j">🎲 隨機抽一人</span> 現場實測</li>
+              <li data-en-html="Compare <b>own friends</b> vs. <span class='j'>friends&rsquo; average</span>" data-ja-html="<b>本人の友達数</b>と<span class='j'>友達の平均</span>を比較">立刻對照<b>本人朋友數</b>與<span class="j">朋友平均數</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div id="pg-s3" class="guide-pane" hidden>
+          <div class="guide-visual">
+            <div class="ui-pills">
+              <span class="ui-pill accent" data-en="📄 Advanced" data-ja="📄 詳細編集">📄 進階文字</span>
+              <span class="ui-pill">CSV</span>
+              <span class="ui-pill">TXT</span>
+              <span class="ui-pill">JSON</span>
+            </div>
+            <div class="guide-code">
+              Alice, Bob<br>
+              Alice, Carol<br>
+              Bob, Dave
+            </div>
+            <div class="guide-lock" data-en="🔒 100% Local · Never Uploaded" data-ja="🔒 ブラウザ完結・外部送信なし">🔒 100% 本地運算・絕不上傳</div>
+          </div>
+          <div class="guide-info">
+            <div class="guide-big-callout">
+              <h3 data-en="4. Batch Import &amp; Full Sync" data-ja="4. 一括読込と全ページ連動">4. 批次匯入與全站連動</h3>
+            </div>
+            <ul class="guide-big-list">
+              <li data-en-html="Open <span class='j'>📄 Advanced</span>: 1 pair per line or <b>CSV / TXT / JSON</b>" data-ja-html="<span class='j'>📄 詳細編集</span>：1行1ペアまたは <b>CSV / TXT / JSON</b>">點 <span class="j">📄 進階</span>：每行一對或匯入 <b>CSV / TXT / JSON</b></li>
+              <li data-en-html="Runs <span class='j'>100% in your browser</span> — never uploaded" data-ja-html="<span class='j'>ブラウザ内で完結</span> — 外部アップロードなし">全程<span class="j">本地運算</span>，朋友名單絕不上傳</li>
+              <li data-en-html="Syncs to <b>Formula</b>, <b>Epidemics</b> &amp; <b>Share Badge</b>" data-ja-html="<b>数式</b>・<b>感染症実験</b>・<b>実績バッジ</b>へ連動">同步帶入<b>公式</b>、<b>疫情模擬</b>與<b>成就圖片</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE BUILD: 自定義關係圖（互動實驗） ==================== -->
+    <section class="slide" id="slide-build" hidden>
+      <div class="slide-head" style="align-items:center;flex-wrap:wrap">
+        <div>
+          <h2 class="st" data-en-html="Build <b>Your Own Social Network</b>" data-ja-html="自分の<b>人間関係ネットワーク</b>を作る">動手做：<b>自定義關係圖</b></h2>
+        </div>
+        <div class="b-presets" role="group" aria-label="Network templates">
+          <button type="button" class="b-btn" data-bpreset="class" data-en="🏫 Class Demo" data-ja="🏫 クラス例">🏫 班級範例</button>
+          <button type="button" class="b-btn" data-bpreset="star" data-en="⭐ Star Hub" data-ja="⭐ スター型">⭐ 星狀樞紐</button>
+          <button type="button" class="b-btn" data-bpreset="ring" data-en="⭕ Equal Ring" data-ja="⭕ 均等リング">⭕ 均等環狀</button>
+          <button type="button" class="b-btn" data-bpreset="clubs" data-en="🎭 Two Clubs" data-ja="🎭 二部活">🎭 雙社團</button>
+          <button type="button" class="b-btn" id="b-random-gen" data-en="🎲 Random" data-ja="🎲 ランダム">🎲 隨機</button>
+          <button type="button" class="b-btn danger" id="b-clear-all" data-en="Clear" data-ja="クリア">清空</button>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid2" style="grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)">
+          <div class="panel-box">
+            <div class="b-toolbar">
+              <div class="b-seg" role="group" aria-label="Canvas interaction mode">
+                <button type="button" id="b-mode-connect" aria-pressed="true" data-en="🔗 Connect Mode" data-ja="🔗 接続モード">🔗 連線模式</button>
+                <button type="button" id="b-mode-inspect" aria-pressed="false" data-en="🔍 Inspect Mode" data-ja="🔍 観察モード">🔍 觀察模式</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <button type="button" class="b-btn" id="b-auto-layout" data-en="✨ Auto Layout" data-ja="✨ 自動レイアウト">✨ 自動排版</button>
+                <button type="button" class="b-btn" id="b-adv-toggle" aria-expanded="false" data-en="📄 Advanced" data-ja="📄 詳細編集">📄 進階文字／匯入</button>
+              </div>
+            </div>
+
+            <div class="b-addbar">
+              <input id="b-new-name" type="text" maxlength="18" placeholder="輸入人物名稱後按 Enter（留空按加入則自動新增新同學）" data-en-ph="Type a name + Enter (or click Add Person directly)" data-ja-ph="名前を入力して Enter（空のまま追加も可）">
+              <button type="button" class="b-btn jade" id="b-add-btn" data-en="＋ Add Person" data-ja="＋ 人物を追加">＋ 加入人物</button>
+              <button type="button" class="b-btn danger" id="b-del-btn" disabled data-en="× Remove" data-ja="× 削除">× 刪除</button>
+            </div>
+
+            <div class="cv-wrap">
+              <canvas id="b-canvas"></canvas>
+              <div class="b-adv-overlay" id="b-adv-panel" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <strong style="font-size:13.5px" data-en="Advanced: Batch Text Editor / Import CSV, TXT, JSON" data-ja="詳細：テキスト一括編集・CSV / TXT / JSON 読込">進階：文字批次編輯 ／ 匯入 CSV、TXT、JSON</strong>
+                  <button type="button" class="b-btn" id="b-adv-close" data-en="✕ Close" data-ja="✕ 閉じる">✕ 關閉</button>
+                </div>
+                <div style="font-size:12px;color:var(--mute);line-height:1.4" data-en-html="Type one pair per line (<code>PersonA,PersonB</code> or <code>A:B,C</code>) or import a file. <b>Everything runs 100% in your browser</b>—your friend list is never uploaded. On the website, your network also carries over to the formula, epidemic simulation &amp; downloadable badge!" data-ja-html="1行に1ペア（<code>A,B</code> または <code>A:B,C</code>）を入力するかファイルを読み込みます。<b>すべてブラウザ内で処理され外部送信されません</b>。サイト版では数式・感染症シミュレーション・実績バッジ画像にも連動します！">每行輸入一組關係（<code>人物A,人物B</code> 或 <code>A:B,C</code>）或匯入檔案。<b>全程於瀏覽器本地運算，絕不上傳</b>；在互動網站版還可同步帶入公式驗證、疫情模擬與專屬成就圖片！</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <input id="b-file" type="file" accept=".csv,.txt,.json,text/plain,text/csv,application/json" style="font-size:12px">
+                </div>
+                <textarea id="b-raw" spellcheck="false" aria-label="Batch text editor"></textarea>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="b-btn jade" id="b-apply-raw" data-en="Apply Text to Graph" data-ja="テキストを反映">套用到關係圖</button>
+                  <span id="b-raw-msg" style="font-size:12px;color:var(--jade);font-weight:600"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-footbar">
+              <span id="b-status">連線模式：點擊兩人建立／取消連線；拖曳可排版。</span>
+              <span data-en="Red = Top Hub · Drag to arrange" data-ja="赤丸＝最大ハブ・ドラッグ移動可">紅圈＝最大樞紐・可拖曳排版</span>
+            </div>
+          </div>
+
+          <div class="card b-right-card">
+            <div class="b-ratio-banner" id="b-ratio-banner">
+              <div class="b-ratio-head">
+                <span id="b-verdict-tag">友誼悖論成立！</span>
+                <strong id="b-ratio">—</strong>
+              </div>
+              <p id="b-verdict-txt">—</p>
+            </div>
+
+            <div class="b-kpi4">
+              <div><small data-en="People (N)" data-ja="人数 (N)">人數 (N)</small><strong id="b-n">0</strong></div>
+              <div><small data-en="Links (E)" data-ja="接続 (E)">連線 (E)</small><strong id="b-e">0</strong></div>
+              <div><small data-en="Average (μ)" data-ja="平均 (μ)">平均 (μ)</small><strong id="b-avg">—</strong></div>
+              <div><small data-en-html="Friends' (μ<sub>f</sub>)" data-ja-html="友達平均 (μ<sub>f</sub>)">朋友平均 (μ<sub>f</sub>)</small><strong id="b-favg" style="color:var(--jade)">—</strong></div>
+            </div>
+
+            <div class="b-deg-box">
+              <h4 data-en="Live Chart · Friend Count Distribution" data-ja="リアルタイム分布・友達数ヒストグラム">即時分布圖・朋友數統計</h4>
+              <div id="b-deg-list" style="font-size:12px;color:var(--mute)">—</div>
+            </div>
+
+            <div class="b-inspect-box">
+              <div class="b-inspect-head">
+                <h4 id="b-sel-name">點選人物或隨機驗證</h4>
+                <button type="button" class="b-btn soft" id="b-pick-random" data-en="🎲 Pick Random Person" data-ja="🎲 ランダムに1人検証">🎲 隨機抽一人</button>
+              </div>
+              <div id="b-sel-bars" hidden>
+                <div class="bar-row"><span data-en="Own Friends" data-ja="本人の友達">本人朋友數</span><div class="trk"><div class="fill" id="b-f1" style="background:var(--seal)"></div></div><b id="b-v1"></b></div>
+                <div class="bar-row"><span data-en="Friends' Avg" data-ja="友達の平均">朋友平均數</span><div class="trk"><div class="fill" id="b-f2" style="background:var(--jade)"></div></div><b id="b-v2"></b></div>
+              </div>
+              <p class="b-inspect-detail" id="b-sel-detail"></p>
+              <div class="b-chips" id="b-sel-chips" hidden></div>
             </div>
           </div>
         </div>
@@ -339,28 +820,23 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
     <section class="slide" id="slide-3" hidden>
       <div class="slide-head">
         <div>
-          <p class="kicker">03 / 06 · NOVEL EXAMPLE</p>
-          <h2 class="st">看看他人的例子：<b>《水滸傳》人物關係網</b></h2>
+          <h2 class="st" data-en-html="Literary Case: <b><i>Water Margin</i> Network</b>" data-ja-html="物語の事例：<b>『水滸伝』人間関係ネットワーク</b>">看看他人的例子：<b>《水滸傳》人物關係網</b></h2>
         </div>
       </div>
 
       <div class="tab3" id="p3-stepper">
-        <div class="step-ind seal-ind on"><span>3.1 · 全景</span><b>📖 梁山核心圈</b></div>
-        <div class="step-ind seal-ind"><span>3.2 · 一般角色</span><b>👤 李師師（符合悖論）</b></div>
-        <div class="step-ind seal-ind"><span>3.3 · 核心樞紐</span><b>👑 宋江（樞紐反例）</b></div>
+        <div class="step-ind seal-ind on"><b data-en="📖 Liangshan Core" data-ja="📖 梁山泊コア圏">📖 梁山核心圈</b></div>
+        <div class="step-ind seal-ind"><b data-en="👤 Li Shishi (Paradox)" data-ja="👤 李師師（パラドックス該当）">👤 李師師（符合悖論）</b></div>
+        <div class="step-ind seal-ind"><b data-en="👑 Song Jiang (Hub Exception)" data-ja="👑 宋江（ハブ反例）">👑 宋江（樞紐反例）</b></div>
       </div>
 
       <div class="slide-body">
         <div class="grid2">
           <div class="panel-box">
-            <div style="padding:7px 12px;border-bottom:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;font-size:13px">
-              <b>📖 水滸世界（25 人核心圈演示）</b>
-              <span id="p3-stage-bench" style="font-family:var(--fm);color:var(--seal);font-weight:700"></span>
-            </div>
             <div class="cv-wrap"><canvas id="p3-canvas"></canvas></div>
             <div class="p-footbar">
-              <span>圓點大小代表連結多寡</span>
-              <span><b style="color:var(--seal)">●</b> 聚焦人物　<b style="color:var(--jade)">●</b> 朋友比他多　<b style="color:var(--amb)">●</b> 較少</span>
+              <span data-en="Core Circle View: 25 of 169 characters" data-ja="コア圏表示：全 169 人中 25 人">核心圈視圖：顯示 25 / 169 位人物</span>
+              <span data-en="Right KPIs = Full 169-character network" data-ja="右の指標＝全 169 人ネットワーク">右側數據＝全圖 169 人統計</span>
             </div>
           </div>
 
@@ -371,18 +847,17 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
                 <p id="p3-sel-desc">少數核心好漢連結大量江湖人物，大幅拉高朋友平均。</p>
               </div>
               <div id="p3-compare-bars" style="margin-top:12px" hidden>
-                <div class="bar-row"><span>本人朋友數</span><div class="trk"><div class="fill" id="p3-f1" style="background:var(--seal)"></div></div><b id="p3-v1"></b></div>
-                <div class="bar-row"><span>朋友平均數</span><div class="trk"><div class="fill" id="p3-f2" style="background:var(--jade)"></div></div><b id="p3-v2"></b></div>
+                <div class="bar-row"><span data-en="Own Friends" data-ja="本人の友達数">本人朋友數</span><div class="trk"><div class="fill" id="p3-f1" style="background:var(--seal)"></div></div><b id="p3-v1"></b></div>
+                <div class="bar-row"><span data-en="Friends' Avg" data-ja="友達の平均数">朋友平均數</span><div class="trk"><div class="fill" id="p3-f2" style="background:var(--jade)"></div></div><b id="p3-v2"></b></div>
               </div>
             </div>
 
             <div>
-              <div style="font:700 12px var(--fm);color:var(--jade);margin-bottom:6px">水滸完整人物網實測數據</div>
               <div class="kpi-grid" style="margin:0">
-                <div class="kpi"><small>全圖人物數</small><strong id="p3-fn">—</strong></div>
-                <div class="kpi"><small>友誼悖論倍率</small><strong id="p3-frat" style="color:var(--seal)">—</strong></div>
-                <div class="kpi"><small>全體平均朋友</small><strong id="p3-favg">—</strong></div>
-                <div class="kpi"><small>朋友平均朋友</small><strong id="p3-ffavg" style="color:var(--jade)">—</strong></div>
+                <div class="kpi"><small data-en="Total Characters" data-ja="全登場人物数">全圖人物數</small><strong id="p3-fn">—</strong></div>
+                <div class="kpi"><small data-en="Paradox Ratio" data-ja="パラドックス倍率">友誼悖論倍率</small><strong id="p3-frat" style="color:var(--seal)">—</strong></div>
+                <div class="kpi"><small data-en="Global Mean" data-ja="全体平均の友達">全體平均朋友</small><strong id="p3-favg">—</strong></div>
+                <div class="kpi"><small data-en="Friends' Mean" data-ja="友達の平均友達">朋友平均朋友</small><strong id="p3-ffavg" style="color:var(--jade)">—</strong></div>
               </div>
             </div>
           </div>
@@ -394,24 +869,22 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
     <section class="slide" id="slide-4" hidden>
       <div class="slide-head">
         <div>
-          <p class="kicker">04 / 06 · REAL-WORLD APPLICATION</p>
-          <h2 class="st">實際生活應用：<b>疫情防線</b></h2>
+          <h2 class="st" data-en-html="Real-World Application: <b>Epidemic Defense</b>" data-ja-html="実生活への応用：<b>感染症対策</b>">實際生活應用：<b>疫情防線</b></h2>
         </div>
       </div>
 
       <div class="tab3" id="p4-stepper">
-        <div class="step-ind on"><span>01 · 早期預警</span><b>📡 朋友感測器</b></div>
-        <div class="step-ind"><span>02 · 疫苗策略</span><b>💉 熟人免疫法</b></div>
-        <div class="step-ind"><span>03 · COVID-19</span><b>🔎 逆向疫調</b></div>
+        <div class="step-ind on"><b data-en="📡 Friend Sensors" data-ja="📡 友達センサー">📡 朋友感測器</b></div>
+        <div class="step-ind"><b data-en="💉 Acquaintance Immunization" data-ja="💉 知人免疫法">💉 熟人免疫法</b></div>
+        <div class="step-ind"><b data-en="🔎 Backward Tracing" data-ja="🔎 後ろ向き追跡調査">🔎 逆向疫調</b></div>
       </div>
 
       <div class="slide-body">
         <!-- 4.1 早期預警 -->
         <div id="p4-s0" class="grid2">
           <div class="panel-box">
-            <div style="padding:6px 12px;border-bottom:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:12.5px">
-              <b>橘框＝朋友感測組｜藍框＝隨機監測組</b>
-              <span id="p4-wday" style="font:700 12.5px var(--fm);color:var(--seal)">DAY 00</span>
+            <div style="padding:6px 12px;border-bottom:1px solid var(--line);background:var(--bg);display:flex;justify-content:flex-end;align-items:center">
+              <span id="p4-wday" style="font:700 15px var(--fm);color:var(--seal)">DAY 00</span>
             </div>
             <div class="cv-wrap" style="flex:1.45"><canvas id="p4-wcv"></canvas></div>
             <div class="cv-wrap" style="flex:0.85;border-top:1px solid var(--line-soft)"><canvas id="p4-wchart"></canvas></div>
@@ -420,18 +893,17 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
           <div class="card">
             <div>
               <div class="big-hero-stat jade-h">
-                <small>哈佛大學 2009 H1N1 實證（744 名學生）</small>
-                <strong>提早 13.9 天預警高峰</strong>
+                <small data-en="HARVARD FLU STUDY · CHRISTAKIS &amp; FOWLER (2010)" data-ja="ハーバード大インフルエンザ研究 (2010)">哈佛流感研究 · CHRISTAKIS &amp; FOWLER (2010)</small>
+                <strong data-en="~14 Days Earlier Peak (13.9d)" data-ja="ピークを約 14 日（13.9日）早く警告">提早約 14 天（13.9 天）預警高峰</strong>
               </div>
               <div class="stat3">
-                <div><small>朋友組接觸</small><strong id="p4-fdeg" style="color:var(--amb)">—</strong></div>
-                <div><small>隨機組接觸</small><strong id="p4-rdeg" style="color:var(--sky)">—</strong></div>
-                <div><small>本次提早</small><strong id="p4-lead" style="color:var(--jade)">—</strong></div>
+                <div><small data-en="Friend Grp Deg" data-ja="友達組の接触">朋友組接觸</small><strong id="p4-fdeg" style="color:var(--amb)">—</strong></div>
+                <div><small data-en="Random Grp Deg" data-ja="ランダム組接触">隨機組接觸</small><strong id="p4-rdeg" style="color:var(--sky)">—</strong></div>
+                <div><small data-en="Lead Time" data-ja="今回の先行">本次提早</small><strong id="p4-lead" style="color:var(--jade)">—</strong></div>
               </div>
               <ul class="bullet-clean">
-                <li><b>研究來源：</b>Christakis &amp; Fowler (2010, <i>PLoS ONE</i>)</li>
-                <li><b>核心機制：</b>高接觸朋友先遇到病毒，天然成為早期雷達</li>
-                <li><b>最大價值：</b>不需取得全國人脈圖，零隱私成本搶下兩週</li>
+                <li data-en-html="<b>Friend Sensors:</b> Pick random people, ask each to name a friend, and watch those high-contact friends." data-ja-html="<b>友達センサー：</b>ランダムに選んだ人に友達を1人挙げてもらい、接触の多い友達を観察。"><b>核心機制：</b>隨機挑人請他們提名一位朋友，觀察高接觸朋友何時先遇見病毒</li>
+                <li data-en-html="<b>2 Extra Weeks:</b> Reached peak ~14 days earlier—without mapping everyone&rsquo;s relationships." data-ja-html="<b>約2週間の猶予：</b>全員の人間関係図を作らずに、約14日早くピークを察知。"><b>最大價值：</b>不需繪製全國人脈圖，零隱私成本搶下約兩週準備時間</li>
               </ul>
             </div>
           </div>
@@ -440,37 +912,35 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
         <!-- 4.2 熟人免疫 -->
         <div id="p4-s1" class="grid2" hidden>
           <div class="panel-box" style="padding:10px;gap:8px">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
-              <b>相同社區・相同 25% 疫苗劑量對照</b>
-              <span id="p4-vday" style="font:700 12.5px var(--fm);color:var(--seal)">DAY 00</span>
+            <div style="display:flex;justify-content:flex-end;align-items:center">
+              <span id="p4-vday" style="font:700 15px var(--fm);color:var(--seal)">DAY 00</span>
             </div>
             <div class="epi-dual-wrap">
               <div class="dual-pane">
-                <div class="dual-head" style="background:var(--seal-soft);color:var(--seal)"><span>隨機接種</span><span id="p4-vr-txt">—</span></div>
+                <div class="dual-head" style="background:var(--seal-soft);color:var(--seal);font-size:15px"><span data-en="Random People" data-ja="ランダム接種">隨機接種</span><span id="p4-vr-txt">—</span></div>
                 <div class="cv-wrap"><canvas id="p4-vcv-r"></canvas></div>
               </div>
               <div class="dual-pane">
-                <div class="dual-head" style="background:var(--jade-soft);color:var(--jade)"><span>熟人免疫</span><span id="p4-va-txt">—</span></div>
+                <div class="dual-head" style="background:var(--jade-soft);color:var(--jade);font-size:15px"><span data-en="Their Friends" data-ja="友達に接種">熟人免疫</span><span id="p4-va-txt">—</span></div>
                 <div class="cv-wrap"><canvas id="p4-vcv-a"></canvas></div>
               </div>
             </div>
             <div class="stat3" style="margin:0">
-              <div><small>隨機接種感染</small><strong id="p4-vr-num" style="color:var(--seal)">—</strong></div>
-              <div><small>熟人免疫感染</small><strong id="p4-va-num" style="color:var(--jade)">—</strong></div>
-              <div><small>策略成效</small><strong id="p4-vdiff" style="color:var(--jade)">—</strong></div>
+              <div><small data-en="Random Cases" data-ja="ランダム感染">隨機接種感染</small><strong id="p4-vr-num" style="color:var(--seal)">—</strong></div>
+              <div><small data-en="Friend-Vac Cases" data-ja="知人免疫感染">熟人免疫感染</small><strong id="p4-va-num" style="color:var(--jade)">—</strong></div>
+              <div><small data-en="Strategy Impact" data-ja="戦略の効果">策略成效</small><strong id="p4-vdiff" style="color:var(--jade)">—</strong></div>
             </div>
           </div>
 
           <div class="card">
             <div>
               <div class="big-hero-stat jade-h">
-                <small>ACQUAINTANCE IMMUNIZATION</small>
-                <strong>幫隨機路人的「朋友」打疫苗</strong>
+                <small data-en="ACQUAINTANCE IMMUNIZATION · COHEN ET AL. (2003)" data-ja="知人免疫法 · COHEN ET AL. (2003)">熟人免疫法 · COHEN ET AL. (2003)</small>
+                <strong data-en="Vaccinate Their &ldquo;Friends&rdquo; Instead" data-ja="ランダムな人の「友達」に接種">幫隨機路人的「朋友」打疫苗</strong>
               </div>
               <ul class="bullet-clean">
-                <li><b>研究來源：</b>Cohen, Havlin &amp; ben-Avraham (2003, <i>PRL</i>)</li>
-                <li><b>破解痛點：</b>不知道誰是超級傳播者，也能靠提名命中樞紐</li>
-                <li><b>實戰效果：</b>有限劑量集中打在關鍵節點，大幅壓低疫情規模</li>
+                <li data-en-html="<b>Target Hubs Naturally:</b> Even without knowing who the hubs are, vaccinating friends is far more likely to protect them." data-ja-html="<b>ハブを自然に保護：</b>スーパー拡散者が不明でも、友達への接種で自然にハブへ命中する。"><b>破解痛點：</b>不知道誰是超級傳播者，也能靠提名命中樞紐</li>
+                <li data-en-html="<b>Same Limited Doses:</b> Concentrating vaccines on key hubs sharply reduces total infections." data-ja-html="<b>同じ限定的な投与量で：</b>重要ハブへ集中接種し、感染規模を大幅に抑制。"><b>實戰效果：</b>同樣有限劑量集中保護關鍵樞紐，大幅壓低感染規模</li>
               </ul>
             </div>
           </div>
@@ -481,42 +951,39 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
           <div class="card" style="justify-content:center">
             <svg style="width:100%;height:auto;max-height:100%" viewBox="0 0 540 310" role="img" aria-label="順向與逆向疫調對照">
               <rect x="6" y="6" width="528" height="136" rx="14" fill="var(--bg)" stroke="var(--line)"/>
-              <text x="22" y="32" fill="var(--mute)" font-size="14" font-weight="700">傳統順向疫調：往後找確診者傳給誰</text>
-              <circle cx="96" cy="88" r="22" fill="var(--sky)"/><text x="96" y="93" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">確診者</text>
+              <text x="22" y="34" fill="var(--mute)" font-size="15.5" font-weight="700" data-en='Forward Tracing: "Who did you infect?"' data-ja="前向き追跡：「誰にうつした？」">傳統順向疫調：「你傳染給誰？」</text>
+              <circle cx="96" cy="88" r="24" fill="var(--sky)"/><text x="96" y="93" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" data-en="Case" data-ja="感染者">確診者</text>
               <line x1="122" y1="88" x2="195" y2="68" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="5 3"/>
               <line x1="122" y1="88" x2="195" y2="108" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="5 3"/>
               <circle cx="212" cy="66" r="13" fill="var(--dim-node)"/>
               <circle cx="212" cy="110" r="13" fill="var(--dim-node)"/>
-              <text x="252" y="85" fill="var(--ink)" font-size="15" font-weight="700">多數患者幾乎沒傳染給別人</text>
-              <text x="252" y="109" fill="var(--mute)" font-size="13.5">→ 效率偏低，常只追到零星個案</text>
+              <text x="252" y="94" fill="var(--ink)" font-size="16" font-weight="700" data-en="Most infect almost no one" data-ja="多くはほぼ誰にも広げない">多數患者幾乎沒傳染給別人</text>
 
               <rect x="6" y="160" width="528" height="142" rx="14" fill="var(--jade-soft)" stroke="var(--jade)" stroke-width="1.8"/>
-              <text x="22" y="186" fill="var(--jade)" font-size="14" font-weight="700">逆向疫調：往回追是「誰」傳染給他！</text>
-              <circle cx="92" cy="244" r="20" fill="var(--sky)"/><text x="92" y="249" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">確診者</text>
+              <text x="22" y="188" fill="var(--jade)" font-size="15.5" font-weight="700" data-en='Backward Tracing: "Who infected you?"' data-ja="後ろ向き追跡：「誰からうつった？」">逆向疫調：「是誰傳染給你？」</text>
+              <circle cx="92" cy="244" r="22" fill="var(--sky)"/><text x="92" y="249" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" data-en="Case" data-ja="感染者">確診者</text>
               <line x1="116" y1="244" x2="178" y2="244" stroke="var(--seal)" stroke-width="3.2"/>
               <polygon points="186,244 174,237 174,251" fill="var(--seal)"/>
-              <circle cx="218" cy="244" r="27" fill="var(--seal)"/><text x="218" y="240" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">超級</text><text x="218" y="255" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">傳播源</text>
-              <line x1="246" y1="232" x2="296" y2="210" stroke="var(--jade)" stroke-width="2"/>
-              <line x1="248" y1="244" x2="296" y2="244" stroke="var(--jade)" stroke-width="2"/>
-              <line x1="246" y1="256" x2="296" y2="278" stroke="var(--jade)" stroke-width="2"/>
+              <circle cx="218" cy="244" r="29" fill="var(--seal)"/><text x="218" y="240" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle" data-en="Super-" data-ja="スーパー">超級</text><text x="218" y="256" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle" data-en="spreader" data-ja="拡散源">傳播源</text>
+              <line x1="248" y1="232" x2="296" y2="210" stroke="var(--jade)" stroke-width="2"/>
+              <line x1="250" y1="244" x2="296" y2="244" stroke="var(--jade)" stroke-width="2"/>
+              <line x1="248" y1="256" x2="296" y2="278" stroke="var(--jade)" stroke-width="2"/>
               <circle cx="310" cy="208" r="10" fill="var(--jade)"/>
               <circle cx="310" cy="244" r="10" fill="var(--jade)"/>
               <circle cx="310" cy="280" r="10" fill="var(--jade)"/>
-              <text x="338" y="238" fill="var(--ink)" font-size="15" font-weight="700">源頭高度可能是超級樞紐</text>
-              <text x="338" y="262" fill="var(--jade)" font-size="14" font-weight="700">→ 一次截斷整串隱形群聚！</text>
+              <text x="338" y="250" fill="var(--ink)" font-size="16" font-weight="700" data-en="Likely a super-hub!" data-ja="高確率で超大ハブ！">源頭高度可能是超級樞紐</text>
             </svg>
           </div>
 
           <div class="card">
             <div>
               <div class="big-hero-stat">
-                <small>COVID-19 過度離散特性</small>
-                <strong>80 / 20 超級傳播法則</strong>
+                <small data-en="BACKWARD CONTACT TRACING · KOJAKU ET AL. (2021)" data-ja="後ろ向き接触追跡 · KOJAKU ET AL. (2021)">逆向疫調 · KOJAKU ET AL. (2021)</small>
+                <strong data-en="2–3× More Efficient Tracing" data-ja="遮断効率が 2〜3 倍向上">阻斷效率高出 2–3 倍</strong>
               </div>
               <ul class="bullet-clean">
-                <li><b>研究來源：</b>Endo et al. (2020) · Kojaku et al. (2021, <i>Nature Physics</i>)</li>
-                <li><b>悖論延伸：</b>「傳染給你的人，平均傳染了遠比你更多的人」</li>
-                <li><b>防疫優勢：</b>往回追群聚源頭，阻斷效率達順向疫調的 <b>2–3 倍</b></li>
+                <li data-en-html="<b>Likely a Superspreader:</b> The person who infected you usually infected far more people than you will." data-ja-html="<b>スーパー拡散源の確率高：</b>あなたにうつした人は、平均してあなたより遥かに多くへ拡散している。"><b>悖論延伸：</b>「傳染給你的人，平均傳染了遠比你更多的人」</li>
+                <li data-en-html="<b>80 / 20 Superspreading Rule:</b> Tracing backward to cluster sources breaks chains <b>2–3×</b> more efficiently." data-ja-html="<b>80 / 20 スーパー拡散の法則：</b>クラスター源を遡ることで、遮断効率が <b>2〜3倍</b> に向上。"><b>防疫優勢：</b>往回追群聚源頭，阻斷效率達順向疫調的 <b>2–3 倍</b></li>
               </ul>
             </div>
           </div>
@@ -528,23 +995,24 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
     <section class="slide" id="slide-5" hidden>
       <div class="slide-head">
         <div>
-          <p class="kicker">05 / 06 · ACADEMIC DISCUSSION</p>
-          <h2 class="st">學術探討：<b>原理、心理與文獻</b></h2>
+          <h2 class="st" data-en-html="Academic Insights: <b>Math, Psychology &amp; Literature</b>" data-ja-html="学術的考察：<b>数理・心理・参考文献</b>">學術探討：<b>原理、心理與文獻</b></h2>
         </div>
       </div>
 
       <div class="tab3" id="p5-stepper">
-        <div class="step-ind seal-ind on"><span>05.1 · 數學推演</span><b>📐 核心公式證明</b></div>
-        <div class="step-ind seal-ind"><span>05.2 · 心理與社會</span><b>🧠 三大心理效應</b></div>
-        <div class="step-ind seal-ind"><span>05.3 · 邊界與文獻</span><b>📚 成立條件與參考資料</b></div>
+        <div class="step-ind seal-ind on"><b data-en="📐 Core Formula Proof" data-ja="📐 核心数式の証明">📐 核心公式證明</b></div>
+        <div class="step-ind seal-ind"><b data-en="🧠 3 Psychological Effects" data-ja="🧠 3つの心理効果">🧠 三大心理效應</b></div>
+        <div class="step-ind seal-ind"><b data-en="📚 Conditions &amp; References" data-ja="📚 成立条件と参考文献">📚 成立條件與參考資料</b></div>
       </div>
 
       <div class="slide-body">
         <!-- 5.1 數學公式 -->
         <div id="p5-s0" class="grid2">
-          <div class="card" style="justify-content:center;gap:14px">
+          <div class="card" style="justify-content:center;gap:12px">
+            <div class="callout">
+              <h3 style="font-size:18px;margin:0" data-en="In One Sentence: Popular people are counted more often." data-ja="一言でいうと：友達が多い人ほど何度もカウントされる。">一句話看懂：朋友多的人，在平均裡會被計算到更多次。</h3>
+            </div>
             <div>
-              <span class="kicker">STEP 01 · 按大小比例抽樣（Feld, 1991）</span>
               <div class="eq-box">
                 <span><span class="j">μ</span> = <span class="frac"><span>Σ d<sub>i</sub></span><span>N</span></span></span>
                 <span>｜</span>
@@ -554,65 +1022,63 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
               </div>
             </div>
             <div>
-              <span class="kicker" style="color:var(--seal)">STEP 02 · 變異數分解與柯西—施瓦茨不等式</span>
               <div class="eq-box main">
                 <span class="s">μ<sub>f</sub></span> = <span class="j">μ</span> + <span class="frac"><span>σ²</span><span>μ</span></span> = <span class="j">μ (1 + CV²)</span> ≥ <span class="j">μ</span>
               </div>
-              <p style="margin:6px 0 0;font-size:14.5px;color:var(--mute)">因變異數 <b>σ² ≥ 0</b>，故 <b>μ<sub>f</sub> 恆 ≥ μ</b>；落差（CV）越大，倍率越高。</p>
             </div>
           </div>
 
-          <div class="card" style="justify-content:center">
-            <span class="chap-pill" style="align-self:flex-start;margin-bottom:10px">代入第 2 頁「洪御恩 6 人網」驗算</span>
-            <div style="padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:var(--fm);font-size:15.5px;line-height:2.05">
-              <div>度數：[ <b>5</b>, 1, 1, 1, 1, 1 ]</div>
-              <div>全體平均 <b style="color:var(--jade)">μ = 10 ÷ 6 = 1.67</b></div>
-              <div>變異數 σ² = 2.22</div>
-              <div>公式驗算 <b style="color:var(--seal)">μ + σ²/μ = 3.00（1.80×）</b></div>
-              <div>每人視角均值：<b style="color:var(--seal)">4.33（2.60×）</b></div>
+          <div class="card" style="justify-content:center;gap:10px">
+            <div style="padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:var(--fm);font-size:16.5px;line-height:2.05">
+              <div data-en-html="Degrees: [ <b>5</b>, 1, 1, 1, 1, 1 ]" data-ja-html="次数：[ <b>5</b>, 1, 1, 1, 1, 1 ]">度數：[ <b>5</b>, 1, 1, 1, 1, 1 ]</div>
+              <div data-en-html='Global mean: <b style="color:var(--jade)">μ = 10 ÷ 6 = 1.67</b>' data-ja-html='全体平均：<b style="color:var(--jade)">μ = 10 ÷ 6 = 1.67</b>'>全體平均：<b style="color:var(--jade)">μ = 10 ÷ 6 = 1.67</b></div>
+              <div data-en="Variance: σ² = 2.22" data-ja="分散：σ² = 2.22">變異數：σ² = 2.22</div>
+              <div data-en-html='Over every link (μ + σ²/μ): <b style="color:var(--seal)">3.00 (1.80×)</b>' data-ja-html='全リンク平均 (μ + σ²/μ)：<b style="color:var(--seal)">3.00（1.80×）</b>'>依所有連線平均 (μ + σ²/μ)：<b style="color:var(--seal)">3.00（1.80×）</b></div>
+              <div data-en-html='Over each person&rsquo;s view: <b style="color:var(--seal)">4.33 (2.60×)</b>' data-ja-html='各個人の視点平均：<b style="color:var(--seal)">4.33（2.60×）</b>'>依每人視角平均：<b style="color:var(--seal)">4.33（2.60×）</b></div>
             </div>
+            <div style="font-size:13.5px;color:var(--mute);padding:0 4px" data-en-html="<b>Both &gt; 1.67</b> — two ways of averaging (across all friendship links vs. across each person&rsquo;s own view)." data-ja-html="<b>どちらも 1.67 より大</b> — 2通りの平均法（全友情リンク基準 vs 各個人の視点基準）。"><b>兩者皆高於 1.67</b> — 兩種平均算法（對所有友誼連線平均 vs. 先算每人視角再平均）。</div>
           </div>
         </div>
 
         <!-- 5.2 心理社會效應 -->
         <div id="p5-s1" class="psych-grid" hidden>
           <article class="psych-card">
-            <span class="ptag">Festinger, 1954</span>
-            <h3>社會比較理論</h3>
-            <p>以身邊朋友為參照基準，使<b>向上比較</b>悄悄成為預設值。</p>
+            <span class="ptag" data-en="01 · COMPARISON" data-ja="01 · 比較">01 · 社會比較</span>
+            <h3 data-en="Social Comparison Theory" data-ja="社会的比較理論">社會比較理論</h3>
+            <p data-en-html="We compare ourselves with friends who seem more popular, quietly turning <b>upward comparison</b> into the default." data-ja-html="身近な友達を基準とすることで、<b>上方比較</b>がいつの間にか標準になってしまう。">我們以身邊看似更受歡迎的朋友為參照，使<b>向上比較</b>悄悄成為預設值。</p>
           </article>
           <article class="psych-card">
-            <span class="ptag">Lerman et al., 2016</span>
-            <h3>多數錯覺</h3>
-            <p>少數高連結樞紐的行為高度曝光，讓人誤以為「大家都這樣」。</p>
+            <span class="ptag" data-en="02 · PERCEPTION" data-ja="02 · 錯覚">02 · 認知偏差</span>
+            <h3 data-en="Majority Illusion" data-ja="多数派の錯覚">多數錯覺</h3>
+            <p data-en="A few very visible hubs are vastly overexposed, making us think &ldquo;everyone is doing it.&rdquo;" data-ja="少数の目立つハブの行動が過剰に露出し、「みんなこうしている」と誤認させる。">少數高度曝光的核心樞紐，讓人誤以為「大家都這樣做」。</p>
           </article>
           <article class="psych-card">
-            <span class="ptag">Hodas et al., 2013</span>
-            <h3>廣義友誼悖論</h3>
-            <p>社群上朋友平均更活躍、追蹤更多——提醒我們<b>品質重於數量</b>。</p>
+            <span class="ptag" data-en="03 · SOCIAL MEDIA" data-ja="03 · SNS">03 · 社群時代</span>
+            <h3 data-en="Generalized Paradox" data-ja="一般化友情パラドックス">廣義友誼悖論</h3>
+            <p data-en-html="Online friends average more posts and followers—a reminder that <b>quality matters more than quantity</b>." data-ja-html="SNS上の友達は平均してより活発でフォロワーも多い——<b>量より質</b>を思い出させてくれる。">社群上朋友平均更活躍、追蹤更多——提醒我們<b>品質重於數量</b>。</p>
           </article>
         </div>
 
         <!-- 5.3 邊界與文獻 -->
         <div id="p5-s2" class="grid2" hidden>
           <div class="card" style="justify-content:center;gap:12px">
-            <h3 style="font-family:var(--fd);font-size:21px;margin:0">悖論何時失效？</h3>
+            <h3 style="font-family:var(--fd);font-size:21px;margin:0" data-en="When Does the Paradox Fail?" data-ja="パラドックスが成り立たない時">悖論何時失效？</h3>
             <ul class="bullet-clean">
-              <li><b>個人層面：</b>人氣樞紐本人（洪御恩、宋江）是反例</li>
-              <li><b>完全均等網：</b>每人朋友數相同（<b>σ² = 0</b>），倍率歸零為 <b>1.00×</b></li>
-              <li><b>模型提醒：</b>實際友誼含單向性與親疏權重，此處為結構簡化模型</li>
+              <li data-en-html="<b>About Averages (Hubs Are Exceptions):</b> Not every person follows it—hubs like Hung Yu-En &amp; Song Jiang are exceptions." data-ja-html="<b>平均の法則（ハブは例外）：</b>全員に当てはまるわけではなく、人気ハブ（洪御恩・宋江）は反例となる。"><b>個人層面（樞紐為反例）：</b>悖論談的是平均，人氣樞紐（洪御恩、宋江）本人是例外</li>
+              <li data-en-html="<b>Equal Friends (σ² = 0):</b> If everyone has equal friends, the paradox disappears (ratio = <b>1.00×</b>)." data-ja-html="<b>全員が同数（σ² = 0）：</b>全員の友達数が同じならパラドックスは消え、倍率は <b>1.00×</b> になる。"><b>完全均等網（σ² = 0）：</b>若每人朋友數相同，悖論即消失，倍率為 <b>1.00×</b></li>
+              <li data-en-html="<b>Model Simplification:</b> Real friendships are more complex (direction &amp; closeness) than our graph model." data-ja-html="<b>モデルの単純化：</b>現実の友情には片思いや親密度があり、単純モデルより複雑である。"><b>模型提醒：</b>真實友誼含方向性與親疏權重，比簡化關係圖更複雜</li>
             </ul>
           </div>
 
           <div class="card" style="justify-content:center">
-            <h3 style="font-family:var(--fd);font-size:20px;margin:0 0 8px">核心參考文獻</h3>
+            <h3 style="font-family:var(--fd);font-size:20px;margin:0 0 8px" data-en="Key References" data-ja="主要参考文献">核心參考文獻</h3>
             <ol class="ref-compact">
-              <li><b>Feld (1991)</b> — <i>American Journal of Sociology</i>（友誼悖論原典）</li>
-              <li><b>Cohen et al. (2003)</b> — <i>Physical Review Letters</i>（熟人免疫策略）</li>
-              <li><b>Christakis &amp; Fowler (2010)</b> — <i>PLoS ONE</i>（哈佛流感感測器）</li>
-              <li><b>Kojaku et al. (2021)</b> — <i>Nature Physics</i>（COVID-19 逆向疫調）</li>
-              <li><b>Festinger (1954)</b> — <i>Human Relations</i>（社會比較理論）</li>
-              <li><b>Lerman et al. (2016)</b> / <b>Jackson (2019)</b>（多數錯覺與規範偏差）</li>
+              <li data-en-html="<b>Feld (1991)</b> — <i>American Journal of Sociology</i> (Original Friendship Paradox)" data-ja-html="<b>Feld (1991)</b> — <i>American Journal of Sociology</i>（友情のパラドックス原典）"><b>Feld (1991)</b> — <i>American Journal of Sociology</i>（友誼悖論原典）</li>
+              <li data-en-html="<b>Cohen et al. (2003)</b> — <i>Physical Review Letters</i> (Acquaintance Immunization)" data-ja-html="<b>Cohen et al. (2003)</b> — <i>Physical Review Letters</i>（知人免疫戦略）"><b>Cohen et al. (2003)</b> — <i>Physical Review Letters</i>（熟人免疫策略）</li>
+              <li data-en-html="<b>Christakis &amp; Fowler (2010)</b> — <i>PLoS ONE</i> (Harvard Flu Sensors)" data-ja-html="<b>Christakis &amp; Fowler (2010)</b> — <i>PLoS ONE</i>（ハーバード大インフルエンザ・センサー）"><b>Christakis &amp; Fowler (2010)</b> — <i>PLoS ONE</i>（哈佛流感感測器）</li>
+              <li data-en-html="<b>Kojaku et al. (2021)</b> — <i>Nature Physics</i> (COVID-19 Backward Tracing)" data-ja-html="<b>Kojaku et al. (2021)</b> — <i>Nature Physics</i>（COVID-19 後ろ向き接触追跡）"><b>Kojaku et al. (2021)</b> — <i>Nature Physics</i>（COVID-19 逆向疫調）</li>
+              <li data-en-html="<b>Festinger (1954)</b> — <i>Human Relations</i> (Social Comparison Theory)" data-ja-html="<b>Festinger (1954)</b> — <i>Human Relations</i>（社会的比較理論）"><b>Festinger (1954)</b> — <i>Human Relations</i>（社會比較理論）</li>
+              <li data-en-html="<b>Lerman et al. (2016)</b> / <b>Jackson (2019)</b> (Majority Illusion &amp; Norm Bias)" data-ja-html="<b>Lerman et al. (2016)</b> / <b>Jackson (2019)</b>（多数派の錯覚と規範バイアス）"><b>Lerman et al. (2016)</b> / <b>Jackson (2019)</b>（多數錯覺與規範偏差）</li>
             </ol>
           </div>
         </div>
@@ -623,51 +1089,43 @@ h1.hero-h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;hei
     <section class="slide" id="slide-6" hidden>
       <div class="slide-head">
         <div>
-          <p class="kicker">06 / 06 · TEAM CREDITS</p>
-          <h2 class="st">組員<b>分工表</b></h2>
+          <h2 class="st" data-en-html="Team <b>Roles &amp; Credits</b>" data-ja-html="メンバー<b>役割分担</b>">組員<b>分工表</b></h2>
         </div>
       </div>
 
       <div class="team-grid">
         <article class="member-card lead-hub">
-          <div class="m-head"><div class="m-avatar">洪</div><h3>洪御恩</h3></div>
-          <div class="role-tags"><span class="rtag">💻 網站製作</span><span class="rtag talk">🧭 指派工作</span></div>
+          <div class="m-head"><div class="m-avatar">洪</div><h3 data-en="Hung Yu-En" data-ja="洪 御恩">洪御恩</h3></div>
+          <div class="role-tags"><span class="rtag" data-en="💻 Web Dev" data-ja="💻 サイト制作">💻 網站製作</span><span class="rtag talk" data-en="🧭 Coordination" data-ja="🧭 進行・役割分担">🧭 指派工作</span></div>
         </article>
         <article class="member-card">
-          <div class="m-head"><div class="m-avatar">林</div><h3>林秉叡</h3></div>
-          <div class="role-tags"><span class="rtag talk">🎤 上台演講</span><span class="rtag doc">📝 發表稿製作</span></div>
+          <div class="m-head"><div class="m-avatar">林</div><h3 data-en="Lin Bing-Rui" data-ja="林 秉叡">林秉叡</h3></div>
+          <div class="role-tags"><span class="rtag talk" data-en="🎤 Presenter" data-ja="🎤 プレゼン発表">🎤 上台演講</span><span class="rtag doc" data-en="📝 Scriptwriting" data-ja="📝 発表原稿作成">📝 發表稿製作</span></div>
         </article>
         <article class="member-card">
-          <div class="m-head"><div class="m-avatar">蔡</div><h3>蔡政恩</h3></div>
-          <div class="role-tags"><span class="rtag talk">🎤 上台演講</span><span class="rtag">💻 網站製作</span></div>
+          <div class="m-head"><div class="m-avatar">蔡</div><h3 data-en="Tsai Cheng-En" data-ja="蔡 政恩">蔡政恩</h3></div>
+          <div class="role-tags"><span class="rtag talk" data-en="🎤 Presenter" data-ja="🎤 プレゼン発表">🎤 上台演講</span><span class="rtag" data-en="💻 Web Dev" data-ja="💻 サイト制作">💻 網站製作</span></div>
         </article>
         <article class="member-card">
-          <div class="m-head"><div class="m-avatar">廖</div><h3>廖宥翔</h3></div>
-          <div class="role-tags"><span class="rtag">💻 網站製作</span><span class="rtag idea">💡 提供想法</span></div>
+          <div class="m-head"><div class="m-avatar">廖</div><h3 data-en="Liao You-Xiang" data-ja="廖 宥翔">廖宥翔</h3></div>
+          <div class="role-tags"><span class="rtag" data-en="💻 Web Dev" data-ja="💻 サイト制作">💻 網站製作</span><span class="rtag idea" data-en="💡 Ideation" data-ja="💡 アイデア提案">💡 提供想法</span></div>
         </article>
         <article class="member-card">
-          <div class="m-head"><div class="m-avatar">林</div><h3>林岳鴻</h3></div>
-          <div class="role-tags"><span class="rtag idea">💡 提供想法</span><span class="rtag doc">📚 資料蒐集</span></div>
+          <div class="m-head"><div class="m-avatar">林</div><h3 data-en="Lin Yue-Hong" data-ja="林 岳鴻">林岳鴻</h3></div>
+          <div class="role-tags"><span class="rtag idea" data-en="💡 Ideation" data-ja="💡 アイデア提案">💡 提供想法</span><span class="rtag doc" data-en="📚 Research" data-ja="📚 資料収集">📚 資料蒐集</span></div>
         </article>
         <article class="member-card">
-          <div class="m-head"><div class="m-avatar">周</div><h3>周聖翔</h3></div>
-          <div class="role-tags"><span class="rtag doc">📝 發表稿製作</span><span class="rtag idea">💡 提供想法</span></div>
+          <div class="m-head"><div class="m-avatar">周</div><h3 data-en="Chou Sheng-Xiang" data-ja="周 聖翔">周聖翔</h3></div>
+          <div class="role-tags"><span class="rtag doc" data-en="📝 Scriptwriting" data-ja="📝 発表原稿作成">📝 發表稿製作</span><span class="rtag idea" data-en="💡 Ideation" data-ja="💡 アイデア提案">💡 提供想法</span></div>
         </article>
       </div>
 
       <div class="finale-bar">
-        <b style="font-family:var(--fd);font-size:22px">感謝聆聽！歡迎提問與交流</b>
+        <b style="font-family:var(--fd);font-size:22px" data-en="Relax — It&rsquo;s Just Math! &nbsp;·&nbsp; Thank You for Listening! Q&amp;A Welcome" data-ja="気にしないで、ただの数学です！　·　ご清聴ありがとうございました！ご質問をお待ちしています">別焦慮，這只是數學！　·　感謝聆聽！歡迎提問與交流</b>
       </div>
     </section>
 
   </main>
-
-  <!-- 底部純視覺進度指示（零互動元件） -->
-  <footer class="deck-foot">
-    <div class="deck-foot-in">
-      <div class="chap-strip" id="chap-strip"></div>
-    </div>
-  </footer>
 </div>
 
 <script>
@@ -676,21 +1134,31 @@ document.getElementById("qr-img").src = "data:image/png;base64,iVBORw0KGgoAAAANS
 const CHAPTERS = [
   { id: 1, label: "1. 主題+連結" },
   { id: 2, label: "2. 洪御恩關係網" },
+  { id: "guide", label: "2.5 操作介紹" },
+  { id: "build", label: "2.6 自定義關係圖" },
   { id: 3, label: "3. 水滸傳例子" },
   { id: 4, label: "4. 疫情應用" },
   { id: 5, label: "5. 學術探討" },
   { id: 6, label: "6. 分工" }
 ];
 
+const SLIDE_IDS = [1, 2, "guide", "build", 3, 4, 5, 6];
+
 const STEPS = [
   { chap: 1, sub: 0 },
   { chap: 2, sub: 0 }, { chap: 2, sub: 1 }, { chap: 2, sub: 2 }, { chap: 2, sub: 3 }, { chap: 2, sub: 4 },
+  { chap: "guide", sub: 0 }, { chap: "guide", sub: 1 }, { chap: "guide", sub: 2 }, { chap: "guide", sub: 3 },
+  { chap: "build", sub: 0 },
   { chap: 3, sub: 0 }, { chap: 3, sub: 1 }, { chap: 3, sub: 2 },
   { chap: 4, sub: 0 }, { chap: 4, sub: 1 }, { chap: 4, sub: 2 },
   { chap: 5, sub: 0 }, { chap: 5, sub: 1 }, { chap: 5, sub: 2 },
   { chap: 6, sub: 0 }
 ];
 let curIdx = 0;
+let curLang = "zh";
+const L = (zh, en, ja) => curLang === "en" ? en : curLang === "ja" ? ja : zh;
+const LANG_FONT_SANS = () => curLang === "en" ? '"Plus Jakarta Sans",sans-serif' : curLang === "ja" ? '"Noto Sans JP",sans-serif' : '"Noto Sans TC",sans-serif';
+const LANG_FONT_SERIF = () => curLang === "en" ? '"Fraunces",Georgia,serif' : curLang === "ja" ? '"Noto Serif JP",serif' : '"Noto Serif TC",serif';
 
 /* =========================================================================
    PAGE 2: 洪御恩的 6 人關係網（空白 → 方向鍵逐步示範，無點擊互動）
@@ -698,18 +1166,26 @@ let curIdx = 0;
 const P2 = (function(){
   const cv = document.getElementById("p2-canvas"), ctx = cv.getContext("2d");
   const inputDisp = document.getElementById("p2-input-display");
-  const ALL_NAMES = ["洪御恩", "林秉叡", "蔡政恩", "廖宥翔", "林岳鴻", "周聖翔"];
+  const NAMES_BY_LANG = {
+    zh: ["洪御恩", "林秉叡", "蔡政恩", "廖宥翔", "林岳鴻", "周聖翔"],
+    en: ["Hung Yu-En", "Lin Bing-Rui", "Tsai Cheng-En", "Liao You-Xiang", "Lin Yue-Hong", "Chou Sheng-Xiang"],
+    ja: ["洪御恩", "林秉叡", "蔡政恩", "廖宥翔", "林岳鴻", "周聖翔"]
+  };
   const BASE_POS = [
     { x: .50, y: .50 }, { x: .50, y: .16 }, { x: .81, y: .37 },
     { x: .71, y: .80 }, { x: .29, y: .80 }, { x: .19, y: .37 }
   ];
-  let nodes = [], edges = [], showArrows = false, typeTimer = null;
+  let nodes = [], edges = [], showArrows = false, typeTimer = null, curSub = 0;
   let W = 0, H = 0, animProg = 1, raf = 0;
 
-  function typeEffect(text) {
+  function typeEffect(text, instant) {
     clearInterval(typeTimer);
     if (!text) {
-      inputDisp.innerHTML = '<span style="color:var(--mute);font-weight:400">等待輸入…</span><span class="sim-cursor"></span>';
+      inputDisp.innerHTML = `<span style="color:var(--mute);font-weight:400">${L("等待輸入…", "Waiting for input…", "入力待機中…")}</span><span class="sim-cursor"></span>`;
+      return;
+    }
+    if (instant) {
+      inputDisp.innerHTML = `<span>${text}</span><span class="sim-cursor"></span>`;
       return;
     }
     let k = 0;
@@ -718,7 +1194,7 @@ const P2 = (function(){
       k++;
       inputDisp.innerHTML = `<span>${text.slice(0, k)}</span><span class="sim-cursor"></span>`;
       if (k >= text.length) clearInterval(typeTimer);
-    }, 34);
+    }, 30);
   }
 
   function setCallout(title, desc, isSeal) {
@@ -727,37 +1203,57 @@ const P2 = (function(){
     document.getElementById("p2-call-desc").textContent = desc;
   }
 
-  function applyDemoStep(sub) {
+  function stepCopy(sub) {
+    if (sub === 0) return {
+      input: "",
+      title: L("從空白關係網起步", "Starting from an Empty Network", "白紙のネットワークから開始"),
+      desc: L("每個圓點代表一個人，每條連線代表一段友誼。", "Each dot is a person, and each line is a friendship.", "各点が1人の人物、各線が1つの友情を表します。"),
+      seal: false
+    };
+    if (sub === 1) return {
+      input: L("＋ 洪御恩（中心人氣王）", "+ Hung Yu-En (Our Popular Guy)", "＋ 洪御恩（中心ハブ）"),
+      title: L("加入中心人物：洪御恩", "Meet Hung Yu-En (Central Hub)", "中心人物を追加：洪御恩"),
+      desc: L("我們組裡的人氣王，即將與所有組員相連。", "Our central hub — about to connect with the whole team.", "チームの中心ハブ。これから全員とつながります。"),
+      seal: false
+    };
+    if (sub === 2) return {
+      input: L("＋ 林秉叡、蔡政恩（連結洪御恩）", "+ Lin Bing-Rui & Tsai Cheng-En", "＋ 林秉叡・蔡政恩（洪御恩と接続）"),
+      title: L("連結林秉叡、蔡政恩", "Connect Lin Bing-Rui & Tsai Cheng-En", "林秉叡・蔡政恩を接続"),
+      desc: L("加入 2 段友誼連線，洪御恩目前有 2 位朋友。", "Two friendships added — Hung Yu-En now has 2 connections.", "2本の友情ラインを追加し、洪御恩と接続。"),
+      seal: false
+    };
+    if (sub === 3) return {
+      input: L("＋ 廖宥翔、林岳鴻、周聖翔（完成 6 人網）", "+ Liao, Lin & Chou (6-Person Network)", "＋ 廖宥翔・林岳鴻・周聖翔（6人網完成）"),
+      title: L("6 人團隊星狀網完成", "6-Person Team Network Complete", "6人チームネットワーク完成"),
+      desc: L("洪御恩認識 5 人、其餘 5 人各認識 1 人 → 總計 10 ÷ 6 = 平均 1.67 位。", "Hung Yu-En knows all 5; others know 1 → 10 friend counts ÷ 6 = 1.67 avg.", "洪御恩は5人、他5人は各1人 → 計10 ÷ 6 = 平均 1.67 人。"),
+      seal: false
+    };
+    return {
+      input: L("✓ 朋友視角：5 / 6 人（83%）覺得朋友較多", "✓ Friends' view: 5 / 6 (83%) feel friends are more popular", "✓ 友達視点：6人中5人（83%）が友達の方が多い"),
+      title: L("朋友視角暴增至 4.33 位（2.60×）！", "Friends' View Jumps to 4.33 (2.60×)!", "友達視点が 4.33 人（2.60×）へ急増！"),
+      desc: L("5 人看洪御恩看到 5、洪御恩看大家看到 1 → 6 人中有 5 人覺得朋友較多！", "5 people see 5; Hung Yu-En sees 1 → 5 out of 6 feel their friends are more popular!", "5人は5人、洪御恩は1人を見る → 6人中5人が「友達の方が多い」！"),
+      seal: true
+    };
+  }
+
+  function applyDemoStep(sub, isLangRefresh) {
+    curSub = sub;
     showArrows = sub === 4;
-    if (sub === 0) {
-      nodes = []; edges = []; typeEffect("");
-      setCallout("空白關係網起步", "準備依序輸入 6 位組員與連線。", false);
-      document.getElementById("p2-canvas-tip").textContent = "步驟 2.1：空白畫布";
-    } else if (sub === 1) {
-      nodes = [0]; edges = []; typeEffect("＋ 洪御恩（中心人氣王）");
-      setCallout("加入中心人物：洪御恩", "將人氣王洪御恩置於中心。", false);
-      document.getElementById("p2-canvas-tip").textContent = "步驟 2.2：已加入洪御恩";
-    } else if (sub === 2) {
-      nodes = [0, 1, 2]; edges = [[0, 1], [0, 2]]; typeEffect("＋ 林秉叡、蔡政恩（連結洪御恩）");
-      setCallout("連結林秉叡、蔡政恩", "3 人、2 連線，朋友平均已高於全體平均。", false);
-      document.getElementById("p2-canvas-tip").textContent = "步驟 2.3：已連結 3 人";
-    } else if (sub === 3) {
-      nodes = [0, 1, 2, 3, 4, 5]; edges = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]];
-      typeEffect("＋ 廖宥翔、林岳鴻、周聖翔（完成 6 人網）");
-      setCallout("6 人星狀關係網完成", "全體平均：(5+1+1+1+1+1) ÷ 6 = 1.67 位。", false);
-      document.getElementById("p2-canvas-tip").textContent = "步驟 2.4：6 人關係網完成";
-    } else if (sub === 4) {
-      nodes = [0, 1, 2, 3, 4, 5]; edges = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]];
-      typeEffect("✓ 朋友視角：5 / 6 人（83%）覺得朋友較多");
-      setCallout("朋友視角暴增至 4.33 位（2.60×）！", "其他 5 人看到的都是 5 友的洪御恩——他被重複算了 5 次！", true);
-      document.getElementById("p2-canvas-tip").textContent = "步驟 2.5：朋友視角揭曉";
-    }
+    if (sub === 0) { nodes = []; edges = []; }
+    else if (sub === 1) { nodes = [0]; edges = []; }
+    else if (sub === 2) { nodes = [0, 1, 2]; edges = [[0, 1], [0, 2]]; }
+    else { nodes = [0, 1, 2, 3, 4, 5]; edges = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]; }
+    const cp = stepCopy(sub);
+    typeEffect(cp.input, !!isLangRefresh);
+    setCallout(cp.title, cp.desc, cp.seal);
     document.querySelectorAll("#p2-stepper .dstep").forEach((el, idx) => {
       el.classList.toggle("cur", idx === sub);
       el.classList.toggle("done", idx < sub);
     });
     document.getElementById("p2-tally").hidden = sub < 4;
-    animProg = 0; updateMetrics(); startAnim();
+    if (!isLangRefresh) animProg = 0;
+    updateMetrics();
+    if (isLangRefresh) draw(); else startAnim();
   }
 
   function updateMetrics() {
@@ -765,19 +1261,21 @@ const P2 = (function(){
     const deg = Array(6).fill(0), adj = Array.from({ length: 6 }, () => []);
     edges.forEach(([a, b]) => { deg[a]++; deg[b]++; adj[a].push(b); adj[b].push(a); });
     const sumD = nodes.reduce((s, i) => s + deg[i], 0), avg = N ? sumD / N : 0;
-    const sumD2 = nodes.reduce((s, i) => s + deg[i] * deg[i], 0), fw = sumD ? sumD2 / sumD : 0;
     const indiv = nodes.map(i => adj[i].length ? adj[i].reduce((s, j) => s + deg[j], 0) / adj[i].length : null).filter(v => v !== null);
     const iAvg = indiv.length ? indiv.reduce((s, v) => s + v, 0) / indiv.length : null;
     document.getElementById("p2-n").textContent = N;
     document.getElementById("p2-e").textContent = E;
     document.getElementById("p2-avg").textContent = N ? avg.toFixed(2) : "—";
-    document.getElementById("p2-indiv").textContent = iAvg !== null ? `${iAvg.toFixed(2)} (${(iAvg / avg).toFixed(2)}×)` : "—";
-    if (sumD > 0) document.getElementById("p2-formula-line").textContent = `μ = ${avg.toFixed(2)} ｜ 公式 μf = ${fw.toFixed(2)} (${(fw / avg).toFixed(2)}×)`;
-    const ml = document.getElementById("p2-members");
-    if (!N) ml.innerHTML = "";
-    else {
-      const mx = Math.max(...nodes.map(i => deg[i]));
-      ml.innerHTML = nodes.map(i => `<span class="mchip ${mx > 0 && deg[i] === mx && deg[i] > avg + .01 ? "hub" : "peer"}">${ALL_NAMES[i]}<em>${deg[i]}</em></span>`).join("");
+    const indivEl = document.getElementById("p2-indiv");
+    if (showArrows && iAvg !== null) {
+      indivEl.textContent = `${iAvg.toFixed(2)} (${(iAvg / avg).toFixed(2)}×)`;
+      indivEl.style.color = "var(--seal)";
+    } else if (E > 0) {
+      indivEl.textContent = "?";
+      indivEl.style.color = "var(--mute)";
+    } else {
+      indivEl.textContent = "—";
+      indivEl.style.color = "var(--jade)";
     }
   }
 
@@ -794,12 +1292,15 @@ const P2 = (function(){
   function draw() {
     if (!W || !H) return;
     const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
+    const names = NAMES_BY_LANG[curLang] || NAMES_BY_LANG.zh;
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = c("--surface"); ctx.fillRect(0, 0, W, H);
     if (!nodes.length) {
       ctx.strokeStyle = c("--line"); ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) * .28, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = c("--mute"); ctx.font = '700 18px "Noto Serif TC",serif'; ctx.textAlign = "center";
-      ctx.fillText("空白關係網", W / 2, H / 2);
+      ctx.fillStyle = c("--mute"); ctx.font = `700 18px ${LANG_FONT_SERIF()}`; ctx.textAlign = "center";
+      ctx.fillText(L("空白關係網", "Empty Network", "白紙ネットワーク"), W / 2, H / 2 - 8);
+      ctx.font = `600 13.5px ${LANG_FONT_SANS()}`;
+      ctx.fillText(L("● 圓點＝人物　｜　━ 連線＝友誼", "● Dot = Person  ｜  ━ Line = Friendship", "● 点＝人物　｜　━ 線＝友情"), W / 2, H / 2 + 18);
       return;
     }
     const pts = BASE_POS.map(p => ({ x: p.x * W, y: p.y * H }));
@@ -810,7 +1311,7 @@ const P2 = (function(){
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p1.x + (p2.x - p1.x) * animProg, p1.y + (p2.y - p1.y) * animProg); ctx.stroke();
       if (showArrows && (a === 0 || b === 0) && animProg > .7) {
         const from = a === 0 ? p2 : p1, to = p1 === from ? p2 : p1;
-        const dx = to.x - from.x, dy = to.y - from.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+        const dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
         const tx = to.x - ux * 36, ty = to.y - uy * 36, bx = tx - ux * 11, by = ty - uy * 11, px = -uy * 5.5, py = ux * 5.5;
         ctx.fillStyle = c("--jade"); ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx + px, by + py); ctx.lineTo(bx - px, by - py); ctx.closePath(); ctx.fill();
       }
@@ -827,19 +1328,16 @@ const P2 = (function(){
       ctx.lineWidth = 2.2; ctx.strokeStyle = c("--surface"); ctx.stroke();
       ctx.fillStyle = "#fff"; ctx.font = `700 ${isHub ? 16 : 14}px "IBM Plex Mono",monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(showArrows ? (isHub ? "×5" : "×1") : String(d), p.x, p.y + 1);
-      ctx.textBaseline = "alphabetic"; ctx.font = `700 ${isHub ? 15.5 : 14}px "Noto Sans TC",sans-serif`;
+      ctx.textBaseline = "alphabetic";
+      const lblSize = curLang === "en" ? (isHub ? 14 : 12.5) : (isHub ? 15.5 : 14);
+      ctx.font = `700 ${lblSize}px ${LANG_FONT_SANS()}`;
       ctx.lineWidth = 4; ctx.strokeStyle = c("--surface"); ctx.lineJoin = "round";
       const ly = isHub ? p.y + r + 19 : (p.y < H * .3 ? p.y - r - 9 : p.y + r + 19);
-      ctx.strokeText(ALL_NAMES[i], p.x, ly); ctx.fillStyle = isHub ? c("--seal") : c("--ink"); ctx.fillText(ALL_NAMES[i], p.x, ly);
-      if (showArrows) {
-        ctx.font = '700 12px "IBM Plex Mono","Noto Sans TC",sans-serif';
-        const sub = isHub ? "看：1" : "看：5";
-        ctx.strokeText(sub, p.x, ly + 15); ctx.fillStyle = isHub ? c("--seal") : c("--jade"); ctx.fillText(sub, p.x, ly + 15);
-      }
+      ctx.strokeText(names[i], p.x, ly); ctx.fillStyle = isHub ? c("--seal") : c("--ink"); ctx.fillText(names[i], p.x, ly);
     });
   }
   addEventListener("resize", size);
-  return { applyDemoStep, size };
+  return { applyDemoStep, refreshLang: () => applyDemoStep(curSub, true), size };
 })();
 
 /* =========================================================================
@@ -909,24 +1407,40 @@ const P3 = (function(){
   let hi = 0; fAdj.forEach((s, i) => { let t = 0; s.forEach(j => t += fDeg[j]); if (t / s.size > fDeg[i]) hi++; });
   const share = Math.round(hi / fN * 100);
 
-  document.getElementById("p3-stage-bench").textContent = `全圖 ${fN} 人｜${ratio.toFixed(2)}×｜符合率 ${share}%`;
-  document.getElementById("p3-fn").textContent = fN + " 位";
-  document.getElementById("p3-frat").textContent = ratio.toFixed(2) + "×";
-  document.getElementById("p3-favg").textContent = avg.toFixed(1) + " 位";
-  document.getElementById("p3-ffavg").textContent = fAvg.toFixed(1) + " 位";
+  const SH_EN = {
+    "宋江":"Song Jiang","吳用":"Wu Yong","花榮":"Hua Rong","柴進":"Chai Jin","武松":"Wu Song","李逵":"Li Kui","戴宗":"Dai Zong","晁蓋":"Chao Gai","盧俊義":"Lu Junyi","秦明":"Qin Ming","朱仝":"Zhu Tong","雷橫":"Lei Heng","李俊":"Li Jun","燕青":"Yan Qing","劉唐":"Liu Tang","石秀":"Shi Xiu","楊雄":"Yang Xiong","張順":"Zhang Shun","呼延灼":"Huyan Zhuo","史進":"Shi Jin","公孫勝":"Gongsun Sheng","李應":"Li Ying","穆弘":"Mu Hong","關勝":"Guan Sheng","林沖":"Lin Chong","董平":"Dong Ping","張清":"Zhang Qing","扈三娘":"Hu Sanniang","王英":"Wang Ying","阮小二":"Ruan Xiao'er","阮小五":"Ruan Xiaowu","阮小七":"Ruan Xiaoqi","魯智深":"Lu Zhishen","楊志":"Yang Zhi","張青":"Zhang Qing","施恩":"Shi En","孫二娘":"Sun Erniang","徐寧":"Xu Ning","時遷":"Shi Qian","索超":"Suo Chao","張橫":"Zhang Heng","李師師":"Li Shishi","宋徽宗":"Huizong","宿元景":"Su Yuanjing","西門慶":"Ximen Qing","潘金蓮":"Pan Jinlian","高俅":"Gao Qiu","蔡京":"Cai Jing","童貫":"Tong Guan","楊戩":"Yang Jian","應伯爵":"Ying Bojue","謝希大":"Xie Xida","花子虛":"Hua Zixu","祝日念":"Zhu Rinian","孫天化":"Sun Tianhua","常時節":"Chang Shijie","吳典恩":"Wu Dian'en","雲理守":"Yun Lishou","白賚光":"Bai Laiguang","吳月娘":"Wu Yueniang","李瓶兒":"Li Ping'er","龐春梅":"Pang Chunmei","孟玉樓":"Meng Yulou","李嬌兒":"Li Jiao'er","孫雪娥":"Sun Xue'e","陳經濟":"Chen Jingji","夏提刑":"Judge Xia","韓道國":"Han Daoguo","王婆":"Dame Wang","孫立":"Sun Li","孫新":"Sun Xin","顧大嫂":"Gu Dasao","解珍":"Xie Zhen","解寶":"Xie Bao","樂和":"Yue He","朱武":"Zhu Wu","陳達":"Chen Da","楊春":"Yang Chun","樊瑞":"Fan Rui","項充":"Xiang Chong","李袞":"Li Gun","鮑旭":"Bao Xu","焦挺":"Jiao Ting","朱貴":"Zhu Gui","朱富":"Zhu Fu","孔明":"Kong Ming","孔亮":"Kong Liang","宋清":"Song Qing","燕順":"Yan Shun","鄭天壽":"Zheng Tianshou","薛永":"Xue Yong","侯健":"Hou Jian","裴宣":"Pei Xuan","楊林":"Yang Lin","李立":"Li Li","張叔夜":"Zhang Shuye","閻婆惜":"Yan Poxi","閻婆":"Dame Yan","王定六":"Wang Dingliu","郁保四":"Yu Baosi","段景住":"Duan Jingzhu","皇甫端":"Huangfu Duan","安道全":"An Daoquan","凌振":"Ling Zhen","蔣敬":"Jiang Jing","蕭讓":"Xiao Rang","金大堅":"Jin Dajian","費保":"Fei Bao","倪雲":"Ni Yun","狄成":"Di Cheng","卜青":"Bu Qing","薛燦":"Xue Can","柴桂":"Chai Gui","花逢春":"Hua Fengchun","許貫忠":"Xu Guanzhong","蕭嘉穗":"Xiao Jiasui","徐晟":"Xu Sheng","童威":"Tong Wei","童猛":"Tong Meng","孟康":"Meng Kang","陳希真":"Chen Xizhen","陳麗卿":"Chen Liqing","祝永清":"Zhu Yongqing","雲天彪":"Yun Tianbiao","劉廣":"Liu Guang","劉慧娘":"Liu Huiniang","雲龍":"Yun Long","雲麟":"Yun Lin","王進":"Wang Jin","李忠":"Li Zhong","周通":"Zhou Tong","王倫":"Wang Lun","杜遷":"Du Qian","宋萬":"Song Wan","白勝":"Bai Sheng","鄒淵":"Zou Yuan","鄒潤":"Zou Run","黃信":"Huang Xin","李雲":"Li Yun","蔡福":"Cai Fu","蔡慶":"Cai Qing","湯隆":"Tang Long","馬麟":"Ma Lin","陶宗旺":"Tao Zongwang","郝思文":"Hao Siwen","宣贊":"Xuan Zan","單廷珪":"Shan Tinggui","魏定國":"Wei Dingguo","彭玘":"Peng Qi","韓滔":"Han Tao","杜興":"Du Xing","曹正":"Cao Zheng","龔旺":"Gong Wang","丁得孫":"Ding Desun","瓊英":"Qiong Ying","武大郎":"Wu Dalang","鄆哥":"Yun Ge","蔣竹山":"Jiang Zhushan","高衙內":"Gao Yanei","陸謙":"Lu Qian","富安":"Fu An","李小二":"Li Xiao'er","洪教頭":"Instructor Hong","張文遠":"Zhang Wenyuan","潘巧雲":"Pan Qiaoyun","裴如海":"Pei Ruhai","迎兒":"Ying'er","李固":"Li Gu","賈氏":"Lady Jia","張都監":"Gen. Zhang","張團練":"Cmdr. Zhang","蔣門神":"Jiang Menshen","方臘":"Fang La","石寶":"Shi Bao","鄧元覺":"Deng Yuanjue","方天定":"Fang Tianding","田虎":"Tian Hu","喬道清":"Qiao Daoqing","孫安":"Sun An","田豹":"Tian Bao","王慶":"Wang Qing","段三娘":"Duan Sanniang","李助":"Li Zhu","龐元":"Pang Yuan"
+  };
+  const SH_JA = {
+    "吳用":"呉用","花榮":"花栄","柴進":"柴進","盧俊義":"盧俊義","雷橫":"雷横","劉唐":"劉唐","楊雄":"楊雄","張順":"張順","史進":"史進","公孫勝":"公孫勝","李應":"李応","關勝":"関勝","林沖":"林冲","張清":"張清","魯智深":"魯智深","張青":"張青","孫二娘":"孫二娘","徐寧":"徐寧","時遷":"時遷","張橫":"張横","西門慶":"西門慶","應伯爵":"応伯爵","謝希大":"謝希大","花子虛":"花子虚","孫天化":"孫天化","常時節":"常時節","吳典恩":"呉典恩","雲理守":"雲理守","白賚光":"白賚光","吳月娘":"呉月娘","李瓶兒":"李瓶児","龐春梅":"龐春梅","孟玉樓":"孟玉楼","李嬌兒":"李嬌児","孫雪娥":"孫雪娥","陳經濟":"陳経済","韓道國":"韓道国","童貫":"童貫","楊戩":"楊戩","閻婆惜":"閻婆惜","閻婆":"閻婆","張叔夜":"張叔夜","鄭天壽":"鄭天寿","楊林":"楊林","蔣敬":"蔣敬","蕭讓":"蕭譲","金大堅":"金大堅","樊瑞":"樊瑞","項充":"項充","李袞":"李袞","鮑旭":"鮑旭","顧大嫂":"顧大嫂","解珍":"解珍","解寶":"解宝","孫立":"孫立","孫新":"孫新","樂和":"楽和","陳達":"陳達","費保":"費保","倪雲":"倪雲","薛燦":"薛燦","許貫忠":"許貫忠","蕭嘉穗":"蕭嘉穂","陳希真":"陳希真","陳麗卿":"陳麗卿","劉廣":"劉広","劉慧娘":"劉慧娘","雲天彪":"雲天彪","雲龍":"雲龍","雲麟":"雲麟"
+  };
+  const trSh = n => curLang === "en" ? (SH_EN[n] || n) : curLang === "ja" ? (SH_JA[n] || n) : n;
+
+  function renderKpis() {
+    document.getElementById("p3-fn").textContent = L(`${fN} 位`, String(fN), `${fN} 人`);
+    document.getElementById("p3-frat").textContent = ratio.toFixed(2) + "×";
+    document.getElementById("p3-favg").textContent = L(`${avg.toFixed(1)} 位`, avg.toFixed(1), `${avg.toFixed(1)} 人`);
+    document.getElementById("p3-ffavg").textContent = L(`${fAvg.toFixed(1)} 位`, fAvg.toFixed(1), `${fAvg.toFixed(1)} 人`);
+  }
+  renderKpis();
 
   const cv = document.getElementById("p3-canvas"), ctx = cv.getContext("2d");
-  let sel = -1, W = 0, H = 0;
+  let sel = -1, curSub = 0, W = 0, H = 0;
 
   function inspect(targetName) {
     const i = cNames.indexOf(targetName);
     if (i < 0) return;
     sel = i;
+    const disp = trSh(targetName);
     const deg = cDeg[i], nbs = [...cAdj[i]], fm = nbs.reduce((s, j) => s + cDeg[j], 0) / nbs.length;
     const mx = Math.max(deg, fm, 1) * 1.1, isP = fm > deg + 1e-9;
     document.getElementById("p3-step-box").className = "callout" + (isP ? "" : " seal-c");
-    document.getElementById("p3-sel-title").textContent = `${targetName}：${isP ? "符合友誼悖論" : "超級樞紐（反例）"}`;
-    document.getElementById("p3-sel-desc").textContent = isP ? `本人 ${deg} 位 < 朋友平均 ${fm.toFixed(2)} 位` : `本人 ${deg} 位 > 朋友平均 ${fm.toFixed(2)} 位`;
+    document.getElementById("p3-sel-title").textContent = isP
+      ? L(`${disp}：符合友誼悖論`, `${disp}: Paradox Holds`, `${disp}：パラドックス該当`)
+      : L(`${disp}：超級樞紐（反例）`, `${disp}: Super-Hub (Exception)`, `${disp}：スーパーハブ（反例）`);
+    const fullDeg = fDeg[fNames.indexOf(targetName)];
+    document.getElementById("p3-sel-desc").textContent = isP
+      ? L(`核心圈：本人 ${deg} 位 < 朋友平均 ${fm.toFixed(2)} 位`, `In this core circle: Own ${deg} < Friends' avg ${fm.toFixed(2)}`, `コア圏：本人 ${deg} 人 ＜ 友達平均 ${fm.toFixed(2)} 人`)
+      : L(`核心圈：本人 ${deg} 位 > 朋友平均 ${fm.toFixed(2)} 位（全圖共 ${fullDeg} 位）`, `In this core circle: Own ${deg} > Friends' avg ${fm.toFixed(2)} (${fullDeg} in full network)`, `コア圏：本人 ${deg} 人 ＞ 友達平均 ${fm.toFixed(2)} 人（全図 ${fullDeg} 人）`);
     document.getElementById("p3-compare-bars").hidden = false;
     document.getElementById("p3-v1").textContent = deg; document.getElementById("p3-v2").textContent = fm.toFixed(2);
     document.getElementById("p3-f1").style.width = (deg / mx * 100) + "%"; document.getElementById("p3-f2").style.width = (fm / mx * 100) + "%";
@@ -934,12 +1448,18 @@ const P3 = (function(){
   }
 
   function applyStep(sub) {
+    curSub = sub;
+    renderKpis();
     document.querySelectorAll("#p3-stepper .step-ind").forEach((el, i) => el.classList.toggle("on", i === sub));
     if (sub === 0) {
       sel = -1; document.getElementById("p3-compare-bars").hidden = true;
       document.getElementById("p3-step-box").className = "callout";
-      document.getElementById("p3-sel-title").textContent = "水滸世界全景（共 " + fN + " 位人物）";
-      document.getElementById("p3-sel-desc").textContent = `全圖 ${share}% 的人物覺得朋友比自己多，整體倍率高達 ${ratio.toFixed(2)}×。`;
+      document.getElementById("p3-sel-title").textContent = L(`水滸世界全景（共 ${fN} 位人物）`, `Water Margin Full World (${fN} Characters)`, `水滸伝ワールド全体（全 ${fN} 人）`);
+      document.getElementById("p3-sel-desc").textContent = L(
+        `全圖 ${share}% 的人物覺得朋友比自己多，整體倍率高達 ${ratio.toFixed(2)}×。`,
+        `${share}% of characters have more popular friends; overall ratio reaches ${ratio.toFixed(2)}×.`,
+        `全登場人物の ${share}% が「友達の方が多い」状態。全体倍率は ${ratio.toFixed(2)}×。`
+      );
       draw();
     } else if (sub === 1) inspect("李師師");
     else inspect("宋江");
@@ -955,7 +1475,7 @@ const P3 = (function(){
     const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
     const maxD = Math.max(1, ...cDeg);
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = c("--surface"); ctx.fillRect(0, 0, W, H);
-    const padX = 46, padY = 34, pts = pos.map(p => ({ x: padX + p.x * (W - 2 * padX), y: padY + p.y * (H - 2 * padY) }));
+    const padX = curLang === "en" ? 56 : 46, padY = 34, pts = pos.map(p => ({ x: padX + p.x * (W - 2 * padX), y: padY + p.y * (H - 2 * padY) }));
     const nbs = sel >= 0 ? cAdj[sel] : null;
     cEdges.forEach(([a, b]) => {
       const hi = sel >= 0 && (a === sel || b === sel);
@@ -971,13 +1491,16 @@ const P3 = (function(){
       ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = c("--surface"); ctx.stroke();
       ctx.fillStyle = (sel >= 0 && !isSel && !isNb) ? c("--mute") : "#fff"; ctx.font = `700 ${Math.min(12.5, Math.max(9, r * .72))}px "IBM Plex Mono",monospace`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(d), p.x, p.y + .5);
-      ctx.textBaseline = "alphabetic"; ctx.font = `${(isSel || isNb || d === maxD) ? "700 12.5px" : "500 11px"} "Noto Sans TC",sans-serif`;
-      ctx.lineWidth = 3; ctx.strokeStyle = c("--surface"); ctx.lineJoin = "round"; ctx.strokeText(name, p.x, p.y + r + 13);
-      ctx.fillStyle = (sel >= 0 && !isSel && !isNb) ? c("--mute") : c("--ink"); ctx.fillText(name, p.x, p.y + r + 13);
+      ctx.textBaseline = "alphabetic";
+      const lbl = trSh(name);
+      const sz = curLang === "en" ? ((isSel || isNb || d === maxD) ? "700 11px" : "500 9.8px") : ((isSel || isNb || d === maxD) ? "700 12.5px" : "500 11px");
+      ctx.font = `${sz} ${LANG_FONT_SANS()}`;
+      ctx.lineWidth = 3; ctx.strokeStyle = c("--surface"); ctx.lineJoin = "round"; ctx.strokeText(lbl, p.x, p.y + r + 13);
+      ctx.fillStyle = (sel >= 0 && !isSel && !isNb) ? c("--mute") : c("--ink"); ctx.fillText(lbl, p.x, p.y + r + 13);
     });
   }
   addEventListener("resize", size);
-  return { applyStep, size };
+  return { applyStep, refreshLang: () => applyStep(curSub), size };
 })();
 
 /* =========================================================================
@@ -1097,16 +1620,19 @@ const P4 = (function(){
       const W = r.width, H = r.height, ml = 34, mr = 10, mt = 12, mb = 18, pw = W - ml - mr, ph = H - mt - mb;
       const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
       ctx.fillStyle = c("--bg"); ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = c("--line-soft"); ctx.font = '10px "IBM Plex Mono",monospace'; ctx.fillStyle = c("--mute"); ctx.textAlign = "right";
-      [0, .5, 1].forEach(v => { const y = mt + ph * (1 - v); ctx.beginPath(); ctx.moveTo(ml, y); ctx.lineTo(ml + pw, y); ctx.stroke(); ctx.fillText(Math.round(v * 100) + "%", ml - 4, y + 3); });
+      ctx.strokeStyle = c("--line-soft"); ctx.font = '700 13px "IBM Plex Mono",monospace'; ctx.fillStyle = c("--mute"); ctx.textAlign = "right";
+      [0, .5, 1].forEach(v => { const y = mt + ph * (1 - v); ctx.beginPath(); ctx.moveTo(ml, y); ctx.lineTo(ml + pw, y); ctx.stroke(); ctx.fillText(Math.round(v * 100) + "%", ml - 4, y + 4); });
       const mx = Math.max(12, wHist.length - 1);
       const plot = (k, col) => { ctx.strokeStyle = col; ctx.lineWidth = 2.8; ctx.beginPath(); wHist.forEach((h, i) => { const x = ml + h.day / mx * pw, y = mt + ph * (1 - h[k]); if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y); }); ctx.stroke(); };
       plot("r", c("--sky")); plot("f", c("--amb"));
-      ctx.fillStyle = c("--amb"); ctx.textAlign = "left"; ctx.fillText("━ 朋友組", ml + 6, mt + 11);
-      ctx.fillStyle = c("--sky"); ctx.fillText("━ 隨機組", ml + 70, mt + 11);
+      ctx.font = `700 12.5px ${LANG_FONT_SANS()}`;
+      ctx.fillStyle = c("--amb"); ctx.textAlign = "left"; ctx.fillText(L("━ 朋友組", "━ Friend Grp", "━ 友達組"), ml + 8, mt + 13);
+      ctx.fillStyle = c("--sky"); ctx.fillText(L("━ 隨機組", "━ Random Grp", "━ ランダム組"), ml + (curLang === "en" ? 114 : curLang === "ja" ? 96 : 90), mt + 13);
     }
     const fc = wHist.find(h => h.f >= .3), rc = wHist.find(h => h.r >= .3);
-    document.getElementById("p4-lead").textContent = fc && rc ? (rc.day - fc.day > 0 ? `+${rc.day - fc.day} 天` : "同步") : fc ? `+${wDay - fc.day} 天` : "…";
+    document.getElementById("p4-lead").textContent = fc && rc
+      ? (rc.day - fc.day > 0 ? L(`+${rc.day - fc.day} 天`, `+${rc.day - fc.day}d`, `+${rc.day - fc.day}日`) : L("同步", "Same", "同時"))
+      : fc ? L(`+${wDay - fc.day} 天`, `+${wDay - fc.day}d`, `+${wDay - fc.day}日`) : "…";
   }
 
   function drawVac() {
@@ -1114,9 +1640,13 @@ const P4 = (function(){
     drawNet(document.getElementById("p4-vcv-r"), vR, false);
     drawNet(document.getElementById("p4-vcv-a"), vA, false);
     const ri = vR.filter(s => s === 1 || s === 2).length, ai = vA.filter(s => s === 1 || s === 2).length;
-    document.getElementById("p4-vr-txt").textContent = `${ri} 人`; document.getElementById("p4-va-txt").textContent = `${ai} 人`;
-    document.getElementById("p4-vr-num").textContent = `${ri} 人`; document.getElementById("p4-va-num").textContent = `${ai} 人`;
-    document.getElementById("p4-vdiff").textContent = ri > ai ? `少 ${ri - ai} 人` : ri === ai ? "持平" : `差 ${ai - ri}`;
+    const fmt = n => L(`${n} 人`, String(n), `${n} 人`);
+    document.getElementById("p4-vr-txt").textContent = fmt(ri); document.getElementById("p4-va-txt").textContent = fmt(ai);
+    document.getElementById("p4-vr-num").textContent = fmt(ri); document.getElementById("p4-va-num").textContent = fmt(ai);
+    document.getElementById("p4-vdiff").textContent = ri > ai
+      ? L(`少 ${ri - ai} 人`, `-${ri - ai} cases`, `${ri - ai} 人減`)
+      : ri === ai ? L("持平", "Tied", "同数")
+      : L(`差 ${ai - ri}`, `+${ai - ri}`, `+${ai - ri}`);
   }
 
   function applyStep(sub) {
@@ -1126,8 +1656,12 @@ const P4 = (function(){
     stopAll();
     setTimeout(() => { if (sub === 0) startWarning(); else if (sub === 1) startVaccine(); }, 30);
   }
+  function refreshLang() {
+    if (curSub === 0 && net) drawWarn();
+    if (curSub === 1 && net) drawVac();
+  }
   addEventListener("resize", () => { if (curSub === 0 && net) drawWarn(); if (curSub === 1 && net) drawVac(); });
-  return { applyStep, stopAll };
+  return { applyStep, refreshLang, stopAll };
 })();
 
 /* =========================================================================
@@ -1142,50 +1676,615 @@ const P5 = (function(){
 })();
 
 /* =========================================================================
-   主簡報控制器：僅保留方向鍵翻頁（最後一頁按 → 循環回到第 1 頁）
+   PAGE BUILD: 自定義關係圖（互動建網＋即時分析＋批次文字／檔案匯入）
    ========================================================================= */
-const chapStrip = document.getElementById("chap-strip");
-CHAPTERS.forEach(ch => {
-  const chSteps = STEPS.filter(s => s.chap === ch.id);
-  const tag = document.createElement("span");
-  tag.className = "chap-tag";
-  tag.dataset.chap = ch.id;
-  tag.innerHTML = ch.label + (chSteps.length > 1 ? `<span class="dots">${chSteps.map(() => "<i></i>").join("")}</span>` : "");
-  chapStrip.appendChild(tag);
-});
+const PB = (function(){
+  const $ = id => document.getElementById(id);
+  const cv = $("b-canvas"), ctx = cv.getContext("2d");
+  const newNameIn = $("b-new-name"), rawIn = $("b-raw"), delBtn = $("b-del-btn"), statusEl = $("b-status");
+  const advPanel = $("b-adv-panel"), advToggle = $("b-adv-toggle");
 
+  let mode = "connect";
+  let selected = -1;
+  let dragging = -1, dragStart = null, moved = false;
+  let W = 0, H = 0, autoSeq = 1;
+  let graph = { names: [], edges: [], pos: [], presetKey: "class" };
+
+  const PRESETS = {
+    class: {
+      zh: ["我", "小安", "小美", "阿哲", "小豪", "小凱", "小芸", "班長"],
+      en: ["Me", "Alex", "Mia", "Leo", "Ryan", "Kai", "Chloe", "Class Rep"],
+      ja: ["自分", "ハル", "ミオ", "レン", "ソラ", "カイ", "ユイ", "委員長"],
+      edges: [[0,1],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[1,2],[2,3],[4,5]]
+    },
+    star: {
+      zh: ["人氣王", "小安", "小美", "阿哲", "小豪", "小凱", "小芸"],
+      en: ["Top Hub", "Alex", "Mia", "Leo", "Ryan", "Kai", "Chloe"],
+      ja: ["人気者", "ハル", "ミオ", "レン", "ソラ", "カイ", "ユイ"],
+      edges: [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]]
+    },
+    ring: {
+      zh: ["成員A", "成員B", "成員C", "成員D", "成員E", "成員F", "成員G"],
+      en: ["Node A", "Node B", "Node C", "Node D", "Node E", "Node F", "Node G"],
+      ja: ["Aさん", "Bさん", "Cさん", "Dさん", "Eさん", "Fさん", "Gさん"],
+      edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]
+    },
+    clubs: {
+      zh: ["吉他社長", "主唱", "鼓手", "貝斯", "跨社橋梁", "熱舞社長", "編舞", "燈控", "美宣", "攝影"],
+      en: ["Guitar Pres", "Vocal", "Drums", "Bass", "Bridge", "Dance Pres", "Choreo", "Lights", "Design", "Photo"],
+      ja: ["軽音部長", "ボーカル", "ドラム", "ベース", "架け橋", "ダンス部長", "振付", "照明", "広報", "撮影"],
+      edges: [[0,1],[0,2],[0,3],[1,2],[0,4],[4,5],[5,6],[5,7],[5,8],[5,9],[6,7],[8,9]]
+    }
+  };
+
+  function computeMetrics(names, edges) {
+    const N = names.length, E = edges.length;
+    const adj = Array.from({ length: N }, () => new Set());
+    edges.forEach(([a, b]) => { if (a >= 0 && b >= 0 && a < N && b < N && a !== b) { adj[a].add(b); adj[b].add(a); } });
+    const deg = adj.map(s => s.size);
+    const sumD = deg.reduce((s, d) => s + d, 0);
+    const avg = N ? sumD / N : 0;
+    const sumD2 = deg.reduce((s, d) => s + d * d, 0);
+    const friendAvg = sumD ? sumD2 / sumD : 0;
+    const ratio = avg > 0 ? friendAvg / avg : 0;
+    let higher = 0, active = 0;
+    const indivMean = deg.map((d, i) => {
+      if (!d) return null;
+      active++;
+      let t = 0; adj[i].forEach(j => t += deg[j]);
+      const m = t / d;
+      if (m > d + 1e-9) higher++;
+      return m;
+    });
+    const maxDeg = N ? Math.max(...deg) : 0;
+    const hubs = [];
+    if (maxDeg > 0) deg.forEach((d, i) => { if (d === maxDeg) hubs.push(i); });
+    return { N, E, adj, deg, avg, friendAvg, ratio, indivMean, sharePct: active ? Math.round(higher / active * 100) : 0, maxDeg, hubs };
+  }
+
+  function runForceLayout(names, edges) {
+    const n = names.length;
+    if (!n) return [];
+    const pos = Array.from({ length: n }, (_, i) => ({
+      x: 0.5 + 0.36 * Math.cos(i * 2 * Math.PI / n - Math.PI / 2),
+      y: 0.5 + 0.36 * Math.sin(i * 2 * Math.PI / n - Math.PI / 2)
+    }));
+    if (n <= 2) return pos;
+    const iters = n > 50 ? 90 : 150;
+    for (let it = 0; it < iters; it++) {
+      const f = pos.map(() => ({ x: 0, y: 0 }));
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y;
+          const d = Math.hypot(dx, dy) || 0.002;
+          const rep = 0.0028 / (d * d + 0.015);
+          f[i].x += dx / d * rep; f[i].y += dy / d * rep;
+          f[j].x -= dx / d * rep; f[j].y -= dy / d * rep;
+        }
+      }
+      edges.forEach(([a, b]) => {
+        const dx = pos[b].x - pos[a].x, dy = pos[b].y - pos[a].y;
+        const d = Math.hypot(dx, dy) || 0.002;
+        const att = (d - 0.22) * 0.035;
+        f[a].x += dx / d * att; f[a].y += dy / d * att;
+        f[b].x -= dx / d * att; f[b].y -= dy / d * att;
+      });
+      pos.forEach((p, i) => {
+        p.x = Math.max(0.08, Math.min(0.92, p.x + f[i].x * 0.4 + (0.5 - p.x) * 0.012));
+        p.y = Math.max(0.11, Math.min(0.88, p.y + f[i].y * 0.4 + (0.5 - p.y) * 0.012));
+      });
+    }
+    return pos;
+  }
+
+  function syncRawText() {
+    const connected = new Set();
+    const lines = graph.edges.map(([a, b]) => { connected.add(a); connected.add(b); return `${graph.names[a]},${graph.names[b]}`; });
+    graph.names.forEach((n, i) => { if (!connected.has(i)) lines.push(n); });
+    rawIn.value = lines.join("\n");
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("b-mode-connect").setAttribute("aria-pressed", String(m === "connect"));
+    $("b-mode-inspect").setAttribute("aria-pressed", String(m === "inspect"));
+    selected = -1;
+    updateUI();
+  }
+  $("b-mode-connect").onclick = () => setMode("connect");
+  $("b-mode-inspect").onclick = () => setMode("inspect");
+
+  function setAdvOpen(open) {
+    advPanel.hidden = !open;
+    advToggle.setAttribute("aria-expanded", String(open));
+    if (open) { syncRawText(); $("b-raw-msg").textContent = ""; }
+  }
+  advToggle.onclick = () => setAdvOpen(advPanel.hidden);
+  $("b-adv-close").onclick = () => setAdvOpen(false);
+
+  function padXY(p) {
+    const padX = 46, padY = 38;
+    return { x: padX + p.x * (W - 2 * padX), y: padY + p.y * (H - 2 * padY) };
+  }
+  function invXY(cx, cy) {
+    const padX = 46, padY = 38;
+    return {
+      x: Math.max(0.05, Math.min(0.95, (cx - padX) / Math.max(1, W - 2 * padX))),
+      y: Math.max(0.07, Math.min(0.92, (cy - padY) / Math.max(1, H - 2 * padY)))
+    };
+  }
+  function nodeRadius(deg, maxDeg) { return 12 + (maxDeg ? Math.sqrt(deg / maxDeg) * 11.5 : 0); }
+
+  function hitNode(mx, my) {
+    const st = computeMetrics(graph.names, graph.edges);
+    let best = -1, bestD = 1e9;
+    graph.pos.forEach((p, i) => {
+      const pt = padXY(p), r = nodeRadius(st.deg[i], st.maxDeg) + 10;
+      const d = Math.hypot(pt.x - mx, pt.y - my);
+      if (d <= r && d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+
+  function size() {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width || !r.height) return;
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    const cs = getComputedStyle(document.documentElement), c = n => cs.getPropertyValue(n).trim();
+    const st = computeMetrics(graph.names, graph.edges);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = c("--surface"); ctx.fillRect(0, 0, W, H);
+    if (!graph.names.length) {
+      ctx.fillStyle = c("--mute");
+      ctx.font = `600 15px ${LANG_FONT_SANS()}`; ctx.textAlign = "center";
+      ctx.fillText(L("點擊上方範本開始，或按「＋ 加入人物」建立自己的關係網！", "Pick a template above, or click '+ Add Person' to draw your own network!", "上のテンプレートを選ぶか、「＋ 人物を追加」でネットワークを作成！"), W / 2, H / 2);
+      return;
+    }
+    const pts = graph.pos.map(padXY);
+    const hubSet = new Set(st.hubs);
+    const selFriends = selected >= 0 ? st.adj[selected] : null;
+
+    graph.edges.forEach(([a, b]) => {
+      const hi = selected >= 0 && (a === selected || b === selected);
+      ctx.strokeStyle = hi ? c("--seal") : (selected >= 0 && mode === "inspect" ? c("--line-soft") : c("--line"));
+      ctx.lineWidth = hi ? 2.8 : 1.7;
+      ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+    });
+
+    graph.names.forEach((name, i) => {
+      const p = pts[i], d = st.deg[i], r = nodeRadius(d, st.maxDeg);
+      const isSel = i === selected, isFriend = selFriends && selFriends.has(i);
+      const isHub = hubSet.has(i) && st.ratio > 1.001;
+      let fill = c("--node");
+      if (isSel) fill = c("--seal");
+      else if (mode === "inspect" && isFriend) fill = d > st.deg[selected] ? c("--jade") : (d < st.deg[selected] ? c("--amb") : c("--ink"));
+      else if (mode === "inspect" && selected >= 0) fill = c("--dim-node");
+      else if (isHub) fill = c("--seal");
+
+      if (isSel) {
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = c("--seal"); ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r + 6, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle = fill;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = c("--surface"); ctx.stroke();
+
+      ctx.fillStyle = (mode === "inspect" && selected >= 0 && !isSel && !isFriend) ? c("--mute") : "#fff";
+      ctx.font = `700 ${Math.min(14, Math.max(10, r * 0.72))}px "IBM Plex Mono",monospace`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(d), p.x, p.y + 0.5);
+
+      ctx.textBaseline = "alphabetic";
+      ctx.font = `${(isSel || isHub || isFriend) ? "700" : "500"} ${curLang === "en" ? "12.5px" : "13px"} ${LANG_FONT_SANS()}`;
+      ctx.lineJoin = "round"; ctx.lineWidth = 3.5; ctx.strokeStyle = c("--surface");
+      ctx.strokeText(name, p.x, p.y + r + 15);
+      ctx.fillStyle = (mode === "inspect" && selected >= 0 && !isSel && !isFriend) ? c("--mute") : c("--ink");
+      ctx.fillText(name, p.x, p.y + r + 15);
+    });
+  }
+
+  function inspectPerson(i, st) {
+    if (i < 0 || i >= graph.names.length) {
+      $("b-sel-name").textContent = L("點選人物或隨機驗證", "Select a Person or Pick Randomly", "人物を選択またはランダム検証");
+      $("b-sel-bars").hidden = true; $("b-sel-chips").hidden = true;
+      $("b-sel-detail").textContent = L(
+        "切到「觀察模式」點任一圓點，或按「🎲 隨機抽一人」，比較他的朋友數與朋友平均數。",
+        "Switch to Inspect Mode and click any node—or click '🎲 Pick Random Person'—to check if they are less popular than their friends.",
+        "「観察モード」でノードをクリックするか、「🎲 ランダムに1人検証」を押して比較しましょう。"
+      );
+      return;
+    }
+    const name = graph.names[i], d = st.deg[i], m = st.indivMean[i];
+    const friends = [...st.adj[i]].sort((a, b) => st.deg[b] - st.deg[a]);
+    $("b-sel-name").textContent = name;
+    if (m === null) {
+      $("b-sel-bars").hidden = true; $("b-sel-chips").hidden = true;
+      $("b-sel-detail").textContent = L(`${name} 目前沒有連線，切回連線模式點兩人即可建立友誼！`, `${name} has no links yet—use Connect Mode to connect them with friends!`, `${name} にはまだ接続がありません。接続モードでつなげましょう！`);
+      return;
+    }
+    const mx = Math.max(d, m, 1) * 1.1;
+    $("b-sel-bars").hidden = false;
+    $("b-v1").textContent = d; $("b-v2").textContent = m.toFixed(2);
+    $("b-f1").style.width = (d / mx * 100) + "%";
+    $("b-f2").style.width = (m / mx * 100) + "%";
+    const diff = m - d;
+    $("b-sel-detail").textContent = diff > 1e-9
+      ? L(`${name} 有 ${d} 位朋友 < 朋友平均 ${m.toFixed(2)} 位 → 符合友誼悖論！`, `${name} has ${d} friend${d === 1 ? "" : "s"} < friends' avg ${m.toFixed(2)} → Paradox holds!`, `${name} は ${d} 人 ＜ 友達平均 ${m.toFixed(2)} 人 → パラドックス該当！`)
+      : diff < -1e-9
+      ? L(`${name} 有 ${d} 位朋友 > 朋友平均 ${m.toFixed(2)} 位 → 人脈樞紐（反例）！`, `${name} has ${d} friends > friends' avg ${m.toFixed(2)} → Social hub (exception)!`, `${name} は ${d} 人 ＞ 友達平均 ${m.toFixed(2)} 人 → 社交ハブ（反例）！`)
+      : L(`${name} 的朋友數（${d}）與朋友平均（${m.toFixed(2)}）完全相等。`, `${name}'s friend count (${d}) exactly equals their friends' avg (${m.toFixed(2)}).`, `${name} の友達数（${d}）と友達平均（${m.toFixed(2)}）が同数。`);
+    $("b-sel-chips").hidden = false;
+    $("b-sel-chips").innerHTML = friends.map(j =>
+      `<button type="button" class="b-chip ${st.deg[j] > d ? "up" : st.deg[j] < d ? "dn" : ""}" data-bi="${j}">${graph.names[j]}<em>${st.deg[j]}</em></button>`
+    ).join("");
+  }
+
+  $("b-sel-chips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-bi]");
+    if (!b) return;
+    selected = +b.dataset.bi;
+    updateUI();
+  });
+
+  function updateUI() {
+    const st = computeMetrics(graph.names, graph.edges);
+    $("b-n").textContent = st.N;
+    $("b-e").textContent = st.E;
+    $("b-avg").textContent = st.N ? st.avg.toFixed(2) : "—";
+    $("b-favg").textContent = st.E ? st.friendAvg.toFixed(2) : "—";
+    $("b-ratio").textContent = st.E ? st.ratio.toFixed(2) + "×" : "—";
+    delBtn.disabled = selected < 0;
+
+    const banner = $("b-ratio-banner");
+    if (!st.E) {
+      banner.className = "b-ratio-banner neutral";
+      $("b-verdict-tag").textContent = L("等待建立連線", "Waiting for Connections", "接続を待機中");
+      $("b-verdict-txt").textContent = L("點選任意兩位人物建立友誼，即可即時觀察友誼悖論倍率。", "Click any two people to connect them and watch the paradox ratio update live.", "任意の2人をクリックして接続するとリアルタイムで計算されます。");
+    } else if (st.ratio > 1.001) {
+      banner.className = "b-ratio-banner";
+      $("b-verdict-tag").textContent = L(`友誼悖論成立！（${st.sharePct}% 覺得朋友較多）`, `Paradox Holds! (${st.sharePct}% see more popular friends)`, `パラドックス成立！（${st.sharePct}% が友達の方が多い）`);
+      const hubNames = st.hubs.map(i => graph.names[i]).join(curLang === "en" ? ", " : "、");
+      $("b-verdict-txt").textContent = L(
+        `朋友平均 ${st.friendAvg.toFixed(2)} 位 > 全體平均 ${st.avg.toFixed(2)} 位 · 紅圈樞紐：${hubNames}（${st.maxDeg} 位）`,
+        `Friends avg ${st.friendAvg.toFixed(2)} > global avg ${st.avg.toFixed(2)} · Red hub: ${hubNames} (${st.maxDeg} links)`,
+        `友達平均 ${st.friendAvg.toFixed(2)} ＞ 全体平均 ${st.avg.toFixed(2)} ・赤丸ハブ：${hubNames}（${st.maxDeg}人）`
+      );
+    } else {
+      banner.className = "b-ratio-banner neutral";
+      $("b-verdict-tag").textContent = L("完全均等：悖論消失（1.00×）", "Equal Friends: Paradox Disappears (1.00×)", "完全均等：パラドックス消滅（1.00×）");
+      $("b-verdict-txt").textContent = L("每人朋友數完全相同（σ² = 0），倍率剛好等於 1.00× — 悖論來自人與人的差異！", "Everyone has the exact same number of friends (σ² = 0) → ratio drops to exactly 1.00×!", "全員の友達数が完全に同じ（σ² = 0）→ 倍率はちょうど 1.00× に！");
+    }
+
+    if (!st.N) {
+      $("b-deg-list").textContent = L("尚無資料", "No data yet", "データなし");
+    } else {
+      const counts = {};
+      st.deg.forEach(d => counts[d] = (counts[d] || 0) + 1);
+      const mx = Math.max(1, ...Object.values(counts));
+      $("b-deg-list").innerHTML = Object.keys(counts).sort((a, b) => +a - +b).map(d =>
+        `<div class="b-deg-row"><span>${L(d + " 位朋友", d + (+d === 1 ? " friend" : " friends"), "友達 " + d + " 人")}</span><div class="b-deg-trk"><div class="b-deg-fill" style="width:${counts[d] / mx * 100}%"></div></div><span>${L(counts[d] + " 人", counts[d] + (counts[d] === 1 ? " person" : " people"), counts[d] + " 人")}</span></div>`
+      ).join("");
+    }
+
+    if (mode === "connect") {
+      statusEl.innerHTML = selected >= 0
+        ? L(`已選取 <b>${graph.names[selected]}</b> — 再點另一人建立／取消連線。`, `Selected <b>${graph.names[selected]}</b> — click another person to connect or disconnect.`, `<b>${graph.names[selected]}</b> を選択中 — もう1人をクリックで接続／解除。`)
+        : L("連線模式：依序點擊兩人連／斷線；按住節點拖曳排版。", "Connect Mode: click two people to link/unlink; drag nodes to arrange.", "接続モード：2人をクリックして接続・解除、ドラッグで配置。");
+    } else {
+      statusEl.innerHTML = selected >= 0
+        ? L(`觀察模式：正在檢視 <b>${graph.names[selected]}</b>。`, `Inspect Mode: viewing <b>${graph.names[selected]}</b>.`, `観察モード：<b>${graph.names[selected]}</b> を表示中。`)
+        : L("觀察模式：點擊任一人比較本人與朋友平均數。", "Inspect Mode: click any node to compare own friends vs. friends' avg.", "観察モード：ノードをクリックして本人と友達平均を比較。");
+    }
+
+    inspectPerson(selected, st);
+    if (!advPanel.hidden) syncRawText();
+    draw();
+  }
+
+  function toggleEdge(a, b) {
+    if (a === b || a < 0 || b < 0) return;
+    const idx = graph.edges.findIndex(([u, v]) => (u === a && v === b) || (u === b && v === a));
+    if (idx >= 0) graph.edges.splice(idx, 1);
+    else graph.edges.push([a, b]);
+    graph.presetKey = null;
+    updateUI();
+  }
+
+  cv.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const hit = hitNode(mx, my);
+    if (hit >= 0) {
+      cv.setPointerCapture(e.pointerId);
+      dragging = hit; dragStart = { x: mx, y: my }; moved = false;
+      cv.style.cursor = "grabbing";
+    } else {
+      selected = -1; updateUI();
+    }
+  });
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (dragging >= 0) {
+      if (Math.hypot(mx - dragStart.x, my - dragStart.y) > 5) moved = true;
+      if (moved) { graph.pos[dragging] = invXY(mx, my); draw(); }
+    } else {
+      cv.style.cursor = hitNode(mx, my) >= 0 ? "pointer" : "default";
+    }
+  });
+  function pointerEnd() {
+    if (dragging < 0) return;
+    const target = dragging; dragging = -1; cv.style.cursor = "pointer";
+    if (moved) return;
+    if (mode === "connect") {
+      if (selected < 0) { selected = target; updateUI(); }
+      else if (selected === target) { selected = -1; updateUI(); }
+      else { const from = selected; selected = -1; toggleEdge(from, target); }
+    } else {
+      selected = target; updateUI();
+    }
+  }
+  cv.addEventListener("pointerup", pointerEnd);
+  cv.addEventListener("pointercancel", () => { dragging = -1; });
+
+  function addPerson() {
+    let name = newNameIn.value.trim();
+    if (!name) {
+      do { name = L("新同學 " + autoSeq, "Student " + autoSeq, "新メンバー" + autoSeq); autoSeq++; }
+      while (graph.names.includes(name));
+    } else if (graph.names.includes(name)) {
+      statusEl.innerHTML = L(`「<b>${name}</b>」已存在，請換一個名稱。`, `"<b>${name}</b>" is already in the network.`, `「<b>${name}</b>」はすでに存在します。`);
+      return;
+    }
+    if (graph.names.length >= 60) return;
+    const angle = graph.names.length * 2.399;
+    const rad = Math.min(0.36, 0.16 + graph.names.length * 0.024);
+    graph.names.push(name);
+    graph.pos.push({ x: 0.5 + rad * Math.cos(angle), y: 0.5 + rad * Math.sin(angle) });
+    graph.presetKey = null;
+    newNameIn.value = "";
+    selected = graph.names.length - 1;
+    setMode("connect");
+    selected = graph.names.length - 1;
+    updateUI();
+  }
+  $("b-add-btn").onclick = addPerson;
+  newNameIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addPerson(); } });
+
+  delBtn.onclick = () => {
+    if (selected < 0) return;
+    const idx = selected;
+    graph.names.splice(idx, 1); graph.pos.splice(idx, 1);
+    graph.edges = graph.edges.filter(([a, b]) => a !== idx && b !== idx).map(([a, b]) => [a > idx ? a - 1 : a, b > idx ? b - 1 : b]);
+    graph.presetKey = null; selected = -1;
+    updateUI();
+  };
+
+  $("b-auto-layout").onclick = () => {
+    graph.pos = runForceLayout(graph.names, graph.edges);
+    updateUI();
+  };
+
+  $("b-pick-random").onclick = () => {
+    if (!graph.names.length) return;
+    const pick = Math.floor(Math.random() * graph.names.length);
+    mode = "inspect";
+    $("b-mode-connect").setAttribute("aria-pressed", "false");
+    $("b-mode-inspect").setAttribute("aria-pressed", "true");
+    selected = pick;
+    updateUI();
+  };
+
+  function loadPreset(key) {
+    const p = PRESETS[key]; if (!p) return;
+    const names = [...(p[curLang] || p.en)];
+    const edges = p.edges.map(e => [...e]);
+    graph = { names, edges, pos: runForceLayout(names, edges), presetKey: key };
+    selected = -1; autoSeq = 1;
+    setAdvOpen(false);
+    updateUI();
+  }
+  document.querySelectorAll("[data-bpreset]").forEach(btn => {
+    btn.onclick = () => loadPreset(btn.dataset.bpreset);
+  });
+
+  $("b-random-gen").onclick = () => {
+    const n = 8 + Math.floor(Math.random() * 4);
+    const names = Array.from({ length: n }, (_, i) => i === 0 ? L("我", "Me", "自分") : L("朋友" + i, "Friend " + i, "友達" + i));
+    const edges = [], seen = new Set(), hub = 1 + Math.floor(Math.random() * (n - 1));
+    for (let i = 0; i < n; i++) if (i !== hub && Math.random() < 0.78) { const k = [hub, i].sort().join("-"); seen.add(k); edges.push([hub, i]); }
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const k = i + "-" + j; if (!seen.has(k) && Math.random() < 0.17) { seen.add(k); edges.push([i, j]); } }
+    if (!edges.length) edges.push([0, 1]);
+    graph = { names, edges, pos: runForceLayout(names, edges), presetKey: null };
+    selected = -1; setAdvOpen(false); updateUI();
+  };
+
+  $("b-clear-all").onclick = () => {
+    graph = { names: [], edges: [], pos: [], presetKey: null };
+    selected = -1; autoSeq = 1; setAdvOpen(false); updateUI();
+  };
+
+  function parseRawText(raw) {
+    const t = raw.trim();
+    if (!t) throw Error(L("內容為空，請輸入至少兩位人物。", "Input is empty—please enter at least two people.", "入力が空です。少なくとも2人入力してください。"));
+    let names = [], pairs = [];
+    if (t.startsWith("{") || t.startsWith("[")) {
+      const obj = JSON.parse(t);
+      if (Array.isArray(obj)) pairs = obj;
+      else { names = Array.isArray(obj.people) ? obj.people.map(String) : []; pairs = Array.isArray(obj.edges) ? obj.edges : []; }
+    } else {
+      t.split(/\r?\n/).forEach((line, idx) => {
+        const l = line.trim(); if (!l || l.startsWith("#")) return;
+        if (l.includes(":")) {
+          const at = l.indexOf(":"), a = l.slice(0, at).trim();
+          if (a) names.push(a);
+          l.slice(at + 1).split(/[,，、\t]/).map(x => x.trim()).filter(Boolean).forEach(b => pairs.push([a, b]));
+        } else {
+          const cols = l.split(/[,，\t]/).map(x => x.trim()).filter(Boolean);
+          if (cols.length >= 2) {
+            if (idx === 0 && /^(person|人物|姓名|from)$/i.test(cols[0])) return;
+            pairs.push([cols[0], cols[1]]);
+          } else if (cols.length === 1) names.push(cols[0]);
+        }
+      });
+    }
+    const set = new Set(), edgePairs = [], seen = new Set();
+    names.forEach(n => { n = String(n).trim(); if (n) set.add(n); });
+    pairs.forEach(p => {
+      if (!Array.isArray(p) || p.length < 2) return;
+      const a = String(p[0]).trim(), b = String(p[1]).trim();
+      if (!a || !b || a === b) return;
+      set.add(a); set.add(b);
+      const k = [a, b].sort().join("\0");
+      if (!seen.has(k)) { seen.add(k); edgePairs.push([a, b]); }
+    });
+    const finalNames = [...set];
+    if (finalNames.length > 100) throw Error(L("最多支援 100 位人物。", "Maximum 100 people supported.", "最大100人まで対応しています。"));
+    const map = new Map(finalNames.map((n, i) => [n, i]));
+    return { names: finalNames, edges: edgePairs.map(([a, b]) => [map.get(a), map.get(b)]) };
+  }
+
+  $("b-apply-raw").onclick = () => {
+    try {
+      const parsed = parseRawText(rawIn.value);
+      graph = { names: parsed.names, edges: parsed.edges, pos: runForceLayout(parsed.names, parsed.edges), presetKey: null };
+      selected = -1;
+      $("b-raw-msg").textContent = L(`已套用 ${parsed.names.length} 人、${parsed.edges.length} 段關係！`, `Applied ${parsed.names.length} people & ${parsed.edges.length} links!`, `${parsed.names.length}人・${parsed.edges.length}件を反映！`);
+      updateUI();
+      setAdvOpen(false);
+    } catch (err) {
+      $("b-raw-msg").textContent = L("格式錯誤：", "Error: ", "エラー：") + err.message;
+    }
+  };
+  $("b-file").addEventListener("change", () => {
+    const f = $("b-file").files && $("b-file").files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { rawIn.value = String(reader.result || ""); $("b-apply-raw").click(); };
+    reader.readAsText(f, "UTF-8");
+    $("b-file").value = "";
+  });
+
+  function refreshLang() {
+    if (graph.presetKey && PRESETS[graph.presetKey]) {
+      graph.names = [...(PRESETS[graph.presetKey][curLang] || PRESETS[graph.presetKey].en)];
+    }
+    updateUI();
+  }
+
+  loadPreset("class");
+  addEventListener("resize", size);
+  return { size, refreshLang, closeAdv: () => setAdvOpen(false), isAdvOpen: () => !advPanel.hidden };
+})();
+
+/* =========================================================================
+   PAGE GUIDE: 自定義關係圖操作介紹（1→2→3→4 逐步切換，比照第 2 頁步進控制）
+   ========================================================================= */
+const PG = (function(){
+  function applyStep(sub) {
+    document.querySelectorAll("#pg-stepper .dstep").forEach((el, idx) => {
+      el.classList.toggle("cur", idx === sub);
+      el.classList.toggle("done", idx < sub);
+    });
+    [0, 1, 2, 3].forEach(i => { document.getElementById("pg-s" + i).hidden = i !== sub; });
+  }
+  return { applyStep };
+})();
+
+/* =========================================================================
+   主簡報控制器：支援方向鍵與滑鼠右鍵翻頁（最後一頁按 → 循環回到第 1 頁）
+   ========================================================================= */
 let lastChap = -1;
 function goToIndex(idx) {
   curIdx = ((idx % STEPS.length) + STEPS.length) % STEPS.length;
   const st = STEPS[curIdx], chapChanged = st.chap !== lastChap;
   if (lastChap === 4 && st.chap !== 4) P4.stopAll();
+  if (lastChap === "build" && st.chap !== "build") PB.closeAdv();
   lastChap = st.chap;
 
-  for (let c = 1; c <= 6; c++) {
+  SLIDE_IDS.forEach(c => {
     const el = document.getElementById("slide-" + c), show = c === st.chap;
     el.hidden = !show;
     if (show && chapChanged) { el.classList.remove("anim"); void el.offsetWidth; el.classList.add("anim"); }
-  }
-  const chMeta = CHAPTERS[st.chap - 1];
-  document.getElementById("top-chap").textContent = `0${st.chap} / 06 · ${chMeta.label.replace(/^\d+\.\s*/, "")}`;
-  document.getElementById("prog-fill").style.width = ((curIdx + 1) / STEPS.length * 100).toFixed(1) + "%";
-  document.getElementById("step-counter").textContent = `${String(curIdx + 1).padStart(2, "0")} / ${STEPS.length}`;
-
-  chapStrip.querySelectorAll(".chap-tag").forEach(tag => {
-    const c = +tag.dataset.chap;
-    tag.classList.toggle("active", c === st.chap);
-    tag.querySelectorAll(".dots i").forEach((d, di) => d.classList.toggle("on", c === st.chap && di <= st.sub));
   });
+  document.getElementById("prog-fill").style.width = ((curIdx + 1) / STEPS.length * 100).toFixed(1) + "%";
+  const scEl = document.getElementById("step-counter");
+  if (scEl) scEl.textContent = `${curIdx + 1} / ${STEPS.length}`;
 
   setTimeout(() => {
     if (st.chap === 2) { P2.size(); P2.applyDemoStep(st.sub); }
+    else if (st.chap === "guide") { PG.applyStep(st.sub); }
+    else if (st.chap === "build") { PB.size(); }
     else if (st.chap === 3) { P3.size(); P3.applyStep(st.sub); }
     else if (st.chap === 4) { P4.applyStep(st.sub); }
     else if (st.chap === 5) { P5.applyStep(st.sub); }
   }, 0);
 }
 
+/* =========================================================================
+   三語切換引擎（繁體中文 / English / 日本語，快捷鍵 L 循環切換）
+   ========================================================================= */
+const LANG_ORDER = ["zh", "en", "ja"];
+let langSnapDone = false;
+function snapshotLangText() {
+  if (langSnapDone) return;
+  langSnapDone = true;
+  document.querySelectorAll("[data-en],[data-ja]").forEach(el => { el.dataset.zh = el.textContent; });
+  document.querySelectorAll("[data-en-html],[data-ja-html]").forEach(el => { el.dataset.zhHtml = el.innerHTML; });
+  document.querySelectorAll("[data-en-ph],[data-ja-ph]").forEach(el => { el.dataset.zhPh = el.placeholder; });
+}
+function setLang(lang) {
+  snapshotLangText();
+  curLang = LANG_ORDER.includes(lang) ? lang : "zh";
+  document.documentElement.lang = curLang === "en" ? "en" : curLang === "ja" ? "ja" : "zh-Hant";
+  document.documentElement.setAttribute("data-lang", curLang);
+  document.title = L("友誼悖論專題報告", "Friendship Paradox Report", "友情のパラドックス研究発表");
+
+  document.querySelectorAll("[data-en],[data-ja]").forEach(el => {
+    const val = curLang === "en" ? el.dataset.en : curLang === "ja" ? el.dataset.ja : el.dataset.zh;
+    if (val !== undefined) el.textContent = val;
+  });
+  document.querySelectorAll("[data-en-html],[data-ja-html]").forEach(el => {
+    const val = curLang === "en" ? el.dataset.enHtml : curLang === "ja" ? el.dataset.jaHtml : el.dataset.zhHtml;
+    if (val !== undefined) el.innerHTML = val;
+  });
+  document.querySelectorAll("[data-en-ph],[data-ja-ph]").forEach(el => {
+    const val = curLang === "en" ? el.dataset.enPh : curLang === "ja" ? el.dataset.jaPh : el.dataset.zhPh;
+    if (val !== undefined) el.placeholder = val;
+  });
+  document.querySelectorAll("[data-set-lang]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === curLang));
+  });
+
+  PB.refreshLang();
+  const st = STEPS[curIdx];
+  if (st.chap === 2) { P2.size(); P2.refreshLang(); }
+  else if (st.chap === "build") { PB.size(); }
+  else if (st.chap === 3) { P3.size(); P3.refreshLang(); }
+  else if (st.chap === 4) { P4.refreshLang(); }
+}
+
+document.querySelectorAll("[data-set-lang]").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    setLang(btn.dataset.setLang);
+  });
+});
+
+function isEditableTarget(el) {
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+}
+
 window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && PB.isAdvOpen()) { PB.closeAdv(); return; }
+  if (isEditableTarget(e.target)) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
     e.preventDefault();
@@ -1193,6 +2292,9 @@ window.addEventListener("keydown", e => {
   } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Backspace") {
     e.preventDefault();
     if (curIdx > 0) goToIndex(curIdx - 1);
+  } else if (e.key === "l" || e.key === "L") {
+    e.preventDefault();
+    setLang(LANG_ORDER[(LANG_ORDER.indexOf(curLang) + 1) % LANG_ORDER.length]);
   } else if (e.key === "f" || e.key === "F") {
     e.preventDefault();
     if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -1200,7 +2302,67 @@ window.addEventListener("keydown", e => {
   }
 });
 
+// 按下滑鼠右鍵換到下一頁（以捕獲階段同時支援 pointerdown / mousedown / auxclick / contextmenu，避免被手勢或元件攔截）
+(function setupRightClickNext() {
+  let rightPressed = false;
+  let lastDownAt = 0;
+  let lastUpAt = 0;
+  let lastCtxAt = 0;
+
+  function nextSlide() {
+    goToIndex((curIdx + 1) % STEPS.length);
+  }
+
+  function handleRightDown(e) {
+    if (e.button !== 2 || isEditableTarget(e.target)) return;
+    e.preventDefault();
+    const now = performance.now();
+    // pointerdown 與 mousedown 會成對觸發，避免同一次按下重複翻頁
+    if (rightPressed && now - lastDownAt < 120) return;
+    rightPressed = true;
+    lastDownAt = now;
+    nextSlide();
+  }
+
+  function handleRightUp(e) {
+    if (e.button !== 2) return;
+    rightPressed = false;
+    lastUpAt = performance.now();
+  }
+
+  window.addEventListener("pointerdown", handleRightDown, true);
+  window.addEventListener("mousedown", handleRightDown, true);
+  window.addEventListener("pointerup", handleRightUp, true);
+  window.addEventListener("mouseup", handleRightUp, true);
+  window.addEventListener("pointercancel", () => { rightPressed = false; }, true);
+  window.addEventListener("blur", () => { rightPressed = false; });
+
+  window.addEventListener("auxclick", e => {
+    if (e.button !== 2 || isEditableTarget(e.target)) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (!rightPressed && now - lastDownAt > 250 && now - lastUpAt > 250 && now - lastCtxAt > 250) {
+      lastUpAt = now;
+      nextSlide();
+    }
+  }, true);
+
+  window.addEventListener("contextmenu", e => {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const now = performance.now();
+    lastCtxAt = now;
+    // 若非由 pointerdown / mousedown 觸發（例如觸控板雙指輕點或鍵盤選單鍵），則於此補翻下一頁
+    if (!rightPressed && now - lastDownAt > 250 && now - lastUpAt > 250) {
+      nextSlide();
+    }
+    if ((e.buttons & 2) === 0) rightPressed = false;
+  }, true);
+})();
+
 goToIndex(0);
+setLang("en");
 </script>
 </body>
 </html>
