@@ -63,15 +63,39 @@ input,textarea{user-select:text}
 /* 中央零滾動展示舞台 */
 .stage-main{
   min-height:0;height:100%;width:100%;max-width:1360px;margin:0 auto;
-  padding:14px 24px;overflow:hidden;
+  padding:14px 24px;overflow:hidden;position:relative;
   display:flex;align-items:center;justify-content:center;
+  touch-action:none;
 }
 .slide{
   width:100%;height:100%;min-height:0;
   display:flex;flex-direction:column;justify-content:center;
+  will-change:transform,opacity;
 }
+.slide img{-webkit-user-drag:none;user-drag:none}
+.slide.slide-leaving{
+  position:absolute;inset:14px 24px;
+  width:calc(100% - 48px);height:calc(100% - 28px);
+  pointer-events:none;z-index:1;
+}
+.slide.slide-entering{position:relative;z-index:2}
+.slide.slide-dragging{transition:none!important}
+.slide.slide-snapback{transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .26s ease}
 @keyframes slideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pptEnterNext{from{opacity:.9;transform:translate3d(var(--enter-from,100%),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pptEnterPrev{from{opacity:.9;transform:translate3d(var(--enter-from,-100%),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pptLeaveNext{from{opacity:1;transform:translate3d(var(--leave-from,0px),0,0)}to{opacity:.4;transform:translate3d(-100%,0,0)}}
+@keyframes pptLeavePrev{from{opacity:1;transform:translate3d(var(--leave-from,0px),0,0)}to{opacity:.4;transform:translate3d(100%,0,0)}}
+@keyframes subSlideNext{from{opacity:0;transform:translate3d(32px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes subSlidePrev{from{opacity:0;transform:translate3d(-32px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 .slide.anim{animation:slideIn .22s cubic-bezier(.2,.8,.2,1)}
+.slide.enter-next{animation:pptEnterNext .38s cubic-bezier(.22,1,.36,1) both}
+.slide.enter-prev{animation:pptEnterPrev .38s cubic-bezier(.22,1,.36,1) both}
+.slide.leave-next{animation:pptLeaveNext .38s cubic-bezier(.22,1,.36,1) both}
+.slide.leave-prev{animation:pptLeavePrev .38s cubic-bezier(.22,1,.36,1) both}
+.sub-slide-next{animation:subSlideNext .28s cubic-bezier(.22,1,.36,1) both!important}
+.sub-slide-prev{animation:subSlidePrev .28s cubic-bezier(.22,1,.36,1) both!important}
+.b-deg-box,.b-chips,.b-adv-overlay,.b-adv-overlay textarea{touch-action:auto}
 
 .slide-head{flex:0 0 auto;margin-bottom:10px;display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 .kicker{margin:0;font:700 12px var(--fm);letter-spacing:.12em;color:var(--jade);text-transform:uppercase}
@@ -2197,33 +2221,103 @@ const PG = (function(){
 })();
 
 /* =========================================================================
-   主簡報控制器：支援方向鍵與滑鼠右鍵翻頁（最後一頁按 → 循環回到第 1 頁）
+   主簡報控制器：支援滑動／滾輪／方向鍵／滑鼠右鍵 PPT 推入換頁（最後一頁循環回到第 1 頁）
    ========================================================================= */
 let lastChap = -1;
-function goToIndex(idx) {
+let slideAnimTimer = null;
+
+function cleanSlideAnim(el) {
+  if (!el) return;
+  el.classList.remove("anim", "slide-leaving", "slide-entering", "enter-next", "enter-prev", "leave-next", "leave-prev", "slide-dragging", "slide-snapback");
+  el.style.removeProperty("--enter-from");
+  el.style.removeProperty("--leave-from");
+  el.style.transform = "";
+  el.style.opacity = "";
+}
+
+function animateSubPane(id, dir) {
+  const el = document.getElementById(id);
+  if (!el || !dir) return;
+  el.classList.remove("sub-slide-next", "sub-slide-prev");
+  void el.offsetWidth;
+  el.classList.add(dir > 0 ? "sub-slide-next" : "sub-slide-prev");
+}
+
+function goToIndex(idx, dir, dragPx) {
+  const prevIdx = curIdx;
+  const prevChap = lastChap;
   curIdx = ((idx % STEPS.length) + STEPS.length) % STEPS.length;
-  const st = STEPS[curIdx], chapChanged = st.chap !== lastChap;
-  if (lastChap === 4 && st.chap !== 4) P4.stopAll();
-  if (lastChap === "build" && st.chap !== "build") PB.closeAdv();
+  const st = STEPS[curIdx], chapChanged = st.chap !== prevChap;
+  const moveDir = typeof dir === "number" && dir !== 0
+    ? (dir > 0 ? 1 : -1)
+    : (prevChap === -1 ? 0 : (curIdx >= prevIdx ? 1 : -1));
+
+  if (prevChap === 4 && st.chap !== 4) P4.stopAll();
+  if (prevChap === "build" && st.chap !== "build") PB.closeAdv();
   lastChap = st.chap;
 
+  if (slideAnimTimer) {
+    clearTimeout(slideAnimTimer);
+    slideAnimTimer = null;
+  }
+
+  const prevEl = prevChap !== -1 ? document.getElementById("slide-" + prevChap) : null;
+  const nextEl = document.getElementById("slide-" + st.chap);
+
   SLIDE_IDS.forEach(c => {
-    const el = document.getElementById("slide-" + c), show = c === st.chap;
-    el.hidden = !show;
-    if (show && chapChanged) { el.classList.remove("anim"); void el.offsetWidth; el.classList.add("anim"); }
+    const el = document.getElementById("slide-" + c);
+    cleanSlideAnim(el);
+    if (c !== st.chap) el.hidden = true;
   });
+
+  if (chapChanged && prevEl && prevEl !== nextEl && moveDir !== 0) {
+    const offset = typeof dragPx === "number" ? dragPx : 0;
+    prevEl.hidden = false;
+    prevEl.style.setProperty("--leave-from", offset + "px");
+    prevEl.classList.add("slide-leaving");
+
+    nextEl.hidden = false;
+    nextEl.style.setProperty(
+      "--enter-from",
+      moveDir > 0
+        ? (offset ? `calc(100% + ${offset}px)` : "100%")
+        : (offset ? `calc(-100% + ${offset}px)` : "-100%")
+    );
+    nextEl.classList.add("slide-entering");
+    void nextEl.offsetWidth;
+    prevEl.classList.add(moveDir > 0 ? "leave-next" : "leave-prev");
+    nextEl.classList.add(moveDir > 0 ? "enter-next" : "enter-prev");
+
+    slideAnimTimer = setTimeout(() => {
+      prevEl.hidden = true;
+      cleanSlideAnim(prevEl);
+      cleanSlideAnim(nextEl);
+      slideAnimTimer = null;
+    }, 390);
+  } else if (nextEl) {
+    nextEl.hidden = false;
+  }
+
   document.getElementById("prog-fill").style.width = ((curIdx + 1) / STEPS.length * 100).toFixed(1) + "%";
   const scEl = document.getElementById("step-counter");
   if (scEl) scEl.textContent = `${curIdx + 1} / ${STEPS.length}`;
 
   setTimeout(() => {
     if (st.chap === 2) { P2.size(); P2.applyDemoStep(st.sub); }
-    else if (st.chap === "guide") { PG.applyStep(st.sub); }
+    else if (st.chap === "guide") { PG.applyStep(st.sub); if (!chapChanged && moveDir) animateSubPane("pg-s" + st.sub, moveDir); }
     else if (st.chap === "build") { PB.size(); }
     else if (st.chap === 3) { P3.size(); P3.applyStep(st.sub); }
-    else if (st.chap === 4) { P4.applyStep(st.sub); }
-    else if (st.chap === 5) { P5.applyStep(st.sub); }
+    else if (st.chap === 4) { P4.applyStep(st.sub); if (!chapChanged && moveDir) animateSubPane("p4-s" + st.sub, moveDir); }
+    else if (st.chap === 5) { P5.applyStep(st.sub); if (!chapChanged && moveDir) animateSubPane("p5-s" + st.sub, moveDir); }
   }, 0);
+}
+
+function goNext(dragPx) {
+  goToIndex((curIdx + 1) % STEPS.length, 1, dragPx || 0);
+}
+
+function goPrev(dragPx) {
+  if (curIdx > 0) goToIndex(curIdx - 1, -1, dragPx || 0);
 }
 
 /* =========================================================================
@@ -2288,10 +2382,10 @@ window.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
     e.preventDefault();
-    goToIndex((curIdx + 1) % STEPS.length); // 最後一頁按 → 直接回到第 1 頁
+    goNext(); // 最後一頁按 → 直接回到第 1 頁
   } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Backspace") {
     e.preventDefault();
-    if (curIdx > 0) goToIndex(curIdx - 1);
+    goPrev();
   } else if (e.key === "l" || e.key === "L") {
     e.preventDefault();
     setLang(LANG_ORDER[(LANG_ORDER.indexOf(curLang) + 1) % LANG_ORDER.length]);
@@ -2310,7 +2404,7 @@ window.addEventListener("keydown", e => {
   let lastCtxAt = 0;
 
   function nextSlide() {
-    goToIndex((curIdx + 1) % STEPS.length);
+    goNext();
   }
 
   function handleRightDown(e) {
@@ -2359,6 +2453,249 @@ window.addEventListener("keydown", e => {
     }
     if ((e.buttons & 2) === 0) rightPressed = false;
   }, true);
+})();
+
+// 滑鼠滾輪／觸控板滑動切換頁面（具慣性防連跳機制，且不干擾可捲動區塊）
+(function setupWheelNav() {
+  let accum = 0;
+  let lastEvAt = 0;
+  let lastTrigAt = 0;
+  let prevAbs = 0;
+  let lockedUntil = 0;
+
+  function canScrollInside(el, dx, dy) {
+    let cur = el;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      const st = getComputedStyle(cur);
+      if (Math.abs(dy) >= Math.abs(dx) && (st.overflowY === "auto" || st.overflowY === "scroll")) {
+        if (cur.scrollHeight > cur.clientHeight + 1) {
+          if ((dy > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1) || (dy < 0 && cur.scrollTop > 1)) return true;
+        }
+      } else if (Math.abs(dx) > Math.abs(dy) && (st.overflowX === "auto" || st.overflowX === "scroll")) {
+        if (cur.scrollWidth > cur.clientWidth + 1) {
+          if ((dx > 0 && cur.scrollLeft + cur.clientWidth < cur.scrollWidth - 1) || (dx < 0 && cur.scrollLeft > 1)) return true;
+        }
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  window.addEventListener("wheel", e => {
+    if (e.ctrlKey || isEditableTarget(e.target)) return;
+    if (e.target && e.target.closest && e.target.closest(".b-adv-overlay")) return;
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1;
+    const dx = e.deltaX * unit, dy = e.deltaY * unit;
+    if (canScrollInside(e.target, dx, dy)) return;
+    const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    if (Math.abs(delta) < 1) return;
+    e.preventDefault();
+
+    const now = performance.now();
+    const absD = Math.abs(delta);
+    const gap = now - lastEvAt;
+    lastEvAt = now;
+
+    if (gap > 160) accum = 0;
+    if (now < lockedUntil) {
+      prevAbs = absD;
+      return;
+    }
+    if (now - lastTrigAt < 750 && gap < 90 && absD <= prevAbs + 2 && absD < 45) {
+      prevAbs = absD;
+      return;
+    }
+    prevAbs = absD;
+
+    accum += delta;
+    if (Math.abs(accum) >= 36) {
+      const dir = accum > 0 ? 1 : -1;
+      accum = 0;
+      lastTrigAt = now;
+      lockedUntil = now + 380;
+      if (dir > 0) goNext();
+      else goPrev();
+    }
+  }, { passive: false });
+})();
+
+// 觸控點擊下一頁／觸控滑動／滑鼠拖曳滑動切換頁面（具即時跟手拖曳與 PPT 推入轉場效果）
+(function setupSwipeNav() {
+  const stage = document.querySelector(".stage-main");
+  if (!stage) return;
+
+  let activeId = null;
+  let startX = 0, startY = 0, startAt = 0;
+  let lastX = 0, lastY = 0, currentOffset = 0;
+  let axis = null;
+  let slideEl = null;
+  let isTouch = false;
+  let multiTouch = false;
+  const activeTouches = new Set();
+
+  function isBlocked(el) {
+    if (!el || !el.closest) return false;
+    return Boolean(el.closest(
+      "button, a, input, textarea, select, label, #b-canvas, .lang-switch, .b-adv-overlay, .b-deg-box, .b-chips, .b-toolbar, .b-addbar, .b-presets"
+    ));
+  }
+
+  function willChangeChap(dir) {
+    if (dir > 0) return STEPS[(curIdx + 1) % STEPS.length].chap !== STEPS[curIdx].chap;
+    if (curIdx > 0) return STEPS[curIdx - 1].chap !== STEPS[curIdx].chap;
+    return false;
+  }
+
+  function resetSlideVisual(el, animate) {
+    if (!el) return;
+    el.classList.remove("slide-dragging");
+    if (animate) {
+      el.classList.add("slide-snapback");
+      el.style.transform = "";
+      el.style.opacity = "";
+      setTimeout(() => el.classList.remove("slide-snapback"), 270);
+    } else {
+      el.classList.remove("slide-snapback");
+      el.style.transform = "";
+      el.style.opacity = "";
+    }
+  }
+
+  stage.addEventListener("dragstart", e => {
+    if (!isEditableTarget(e.target)) e.preventDefault();
+  });
+
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") {
+      activeTouches.add(e.pointerId);
+      if (activeTouches.size > 1) {
+        multiTouch = true;
+        if (slideEl) resetSlideVisual(slideEl, true);
+        activeId = null;
+        axis = null;
+        slideEl = null;
+        currentOffset = 0;
+        return;
+      }
+    }
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!e.isPrimary || isBlocked(e.target) || isEditableTarget(e.target)) return;
+    activeId = e.pointerId;
+    isTouch = e.pointerType !== "mouse";
+    startX = lastX = e.clientX;
+    startY = lastY = e.clientY;
+    currentOffset = 0;
+    startAt = performance.now();
+    axis = null;
+    slideEl = document.getElementById("slide-" + STEPS[curIdx].chap);
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (activeId === null || e.pointerId !== activeId || !slideEl) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    if (!axis) {
+      if (Math.hypot(dx, dy) < 10) return;
+      axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      if (axis === "x") {
+        slideEl.classList.remove("slide-snapback", "enter-next", "enter-prev", "anim");
+        slideEl.classList.add("slide-dragging");
+      }
+    }
+
+    if (axis === "x") {
+      const dir = dx < 0 ? 1 : -1;
+      let offset = dx;
+      if (dir < 0 && curIdx === 0) {
+        offset = dx * 0.22;
+      } else if (!willChangeChap(dir)) {
+        offset = Math.max(-44, Math.min(44, dx * 0.28));
+      } else {
+        const maxW = stage.clientWidth || 1000;
+        offset = Math.max(-maxW * 0.85, Math.min(maxW * 0.85, dx));
+      }
+      currentOffset = offset;
+      slideEl.style.transform = `translate3d(${offset}px, 0, 0)`;
+    }
+  });
+
+  function finishDrag(e, cancelled) {
+    if (e.pointerType !== "mouse") {
+      activeTouches.delete(e.pointerId);
+    }
+    const wasMulti = multiTouch;
+    if (activeTouches.size === 0) multiTouch = false;
+
+    if (activeId === null || e.pointerId !== activeId) return;
+    const el = slideEl;
+    const dx = lastX - startX;
+    const dy = lastY - startY;
+    const offset = currentOffset;
+    const dt = Math.max(1, performance.now() - startAt);
+    const curAxis = axis;
+    const touch = isTouch;
+    activeId = null;
+    axis = null;
+    slideEl = null;
+    currentOffset = 0;
+
+    if (!el) return;
+    if (cancelled || wasMulti) {
+      resetSlideVisual(el, false);
+      return;
+    }
+
+    // 觸控螢幕輕觸（非滑動、非長按、非互動元件）直接切換至下一頁
+    if (!curAxis) {
+      resetSlideVisual(el, false);
+      if (touch && dt < 450 && Math.hypot(dx, dy) < 10 && !isBlocked(e.target) && !isEditableTarget(e.target)) {
+        goNext();
+      }
+      return;
+    }
+
+    if (curAxis === "x") {
+      const vel = Math.abs(dx) / dt;
+      const threshold = Math.min(90, (stage.clientWidth || 1000) * 0.1);
+      const triggered = Math.abs(dx) >= threshold || (vel > 0.35 && Math.abs(dx) >= 28);
+      if (triggered) {
+        const dir = dx < 0 ? 1 : -1;
+        if (dir > 0) {
+          const dragPx = willChangeChap(1) ? offset : 0;
+          resetSlideVisual(el, false);
+          goNext(dragPx);
+          return;
+        } else if (curIdx > 0) {
+          const dragPx = willChangeChap(-1) ? offset : 0;
+          resetSlideVisual(el, false);
+          goPrev(dragPx);
+          return;
+        }
+      }
+      resetSlideVisual(el, true);
+    } else if (curAxis === "y" && touch) {
+      const vel = Math.abs(dy) / dt;
+      if (Math.abs(dy) >= 55 || (vel > 0.35 && Math.abs(dy) >= 28)) {
+        if (dy < 0) goNext();
+        else goPrev();
+      }
+    }
+  }
+
+  window.addEventListener("pointerup", e => finishDrag(e, false));
+  window.addEventListener("pointercancel", e => finishDrag(e, true));
+  window.addEventListener("blur", () => {
+    activeTouches.clear();
+    multiTouch = false;
+    if (activeId !== null && slideEl) {
+      const el = slideEl;
+      activeId = null; axis = null; slideEl = null; currentOffset = 0;
+      resetSlideVisual(el, true);
+    }
+  });
 })();
 
 goToIndex(0);
